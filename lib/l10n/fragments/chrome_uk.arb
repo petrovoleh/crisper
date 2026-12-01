@@ -1,0 +1,14 @@
+{
+  "@@locale": "uk",
+  "chromeImportTooltip": "Імпорт рецепта з TikTok / Reels / YouTube",
+  "chromeScanTooltip": "AI Скан холодильника або чека",
+  "chromeProfileLabel": "Профіль та налаштування",
+  "navFridge": "Холодильник",
+  "navRecipes": "Рецепти",
+  "navCooking": "Готування",
+  "navBalance": "Баланс",
+  "navSubtitleFridge": "Інвентар холодильника",
+  "navSubtitleRecipes": "Підбір рецептів",
+  "navSubtitleCooking": "Режим готування",
+  "navSubtitleBalance": "Баланс Zero Waste"
+}

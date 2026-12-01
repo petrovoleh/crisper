@@ -1,0 +1,45 @@
+{
+  "@@locale": "en",
+  "storeMealAll": "All meals",
+  "storeFilterZeroWaste": "Best match (Zero-Waste)",
+  "storeFilterQuick": "Quick (< 25 min)",
+  "storeFilterRescue": "Rescue expiring",
+  "storeFilterSaved": "Saved",
+  "storeFilterImported": "Imported & AI",
+  "storeSortExpiry": "By freshness (expiring first)",
+  "storeSortAlpha": "Alphabetical (A–Z)",
+  "storeSortQuantity": "By quantity",
+  "storeAllFresh": "All products are fresh",
+  "storeCooked": "Cooked: {title}",
+  "@storeCooked": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "storeGrams": "{amount} g",
+  "@storeGrams": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "storeMissingInPantry": "Not in pantry",
+  "storeNeededFor": "Needed for: {title}",
+  "@storeNeededFor": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "storeAddedManually": "Added manually",
+  "storeRestockReason": "To restock home supplies",
+  "storeFromShoppingList": "From shopping list",
+  "storeAddedToday": "Added: today",
+  "storeForWeeklyMenu": "For the weekly menu",
+  "storePlannedFor": "Planned: {title}",
+  "@storePlannedFor": {
+    "placeholders": {
+      "title": {}
+    }
+  }
+}

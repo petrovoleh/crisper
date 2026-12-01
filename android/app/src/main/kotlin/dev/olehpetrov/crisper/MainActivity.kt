@@ -93,6 +93,9 @@ class MainActivity : FlutterActivity() {
         if (intent?.action == Intent.ACTION_SEND && intent.type == "text/plain") {
             return intent.getStringExtra(Intent.EXTRA_TEXT)
         }
+        if (intent?.action == Intent.ACTION_VIEW) {
+            return intent.dataString
+        }
         return null
     }
 

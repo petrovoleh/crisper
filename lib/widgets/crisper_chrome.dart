@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../theme/crisper_theme.dart';
+import '../l10n/l10n.dart';
 
 class CrisperTopBar extends StatelessWidget {
   const CrisperTopBar({
@@ -50,11 +51,14 @@ class CrisperTopBar extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Crisper',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: CrisperTypography.headlineSm(p.primary)
                                 .copyWith(height: 1.05),
                           ),
@@ -72,7 +76,7 @@ class CrisperTopBar extends StatelessWidget {
                       ),
                     ),
                     Tooltip(
-                      message: 'Імпорт рецепта з TikTok / Reels / YouTube',
+                      message: context.l10n.chromeImportTooltip,
                       child: Material(
                         color: p.peachChipBg,
                         borderRadius: BorderRadius.circular(999),
@@ -111,14 +115,14 @@ class CrisperTopBar extends StatelessWidget {
                     ),
                     const SizedBox(width: 7),
                     _HeaderIconButton(
-                      tooltip: 'AI Скан холодильника або чека',
+                      tooltip: context.l10n.chromeScanTooltip,
                       icon: Icons.document_scanner_outlined,
                       onTap: onScanTap,
                     ),
                     const SizedBox(width: 7),
                     Semantics(
                       button: true,
-                      label: 'Профіль та налаштування',
+                      label: context.l10n.chromeProfileLabel,
                       child: InkWell(
                         onTap: onProfileTap,
                         borderRadius: BorderRadius.circular(999),
@@ -200,11 +204,12 @@ class CrisperBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    const items = [
-      (Icons.kitchen_outlined, Icons.kitchen_rounded, 'Холодильник'),
-      (Icons.menu_book_outlined, Icons.menu_book_rounded, 'Рецепти'),
-      (Icons.timer_outlined, Icons.timer_rounded, 'Готування'),
-      (Icons.eco_outlined, Icons.eco_rounded, 'Баланс'),
+    final l10n = context.l10n;
+    final items = [
+      (Icons.kitchen_outlined, Icons.kitchen_rounded, l10n.navFridge),
+      (Icons.menu_book_outlined, Icons.menu_book_rounded, l10n.navRecipes),
+      (Icons.timer_outlined, Icons.timer_rounded, l10n.navCooking),
+      (Icons.eco_outlined, Icons.eco_rounded, l10n.navBalance),
     ];
 
     return Container(
@@ -273,6 +278,8 @@ class CrisperBottomNav extends StatelessWidget {
                       const SizedBox(height: 3),
                       Text(
                         item.$3,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: CrisperTypography.labelSm(color).copyWith(
                           fontWeight:
                               selected ? FontWeight.w700 : FontWeight.w500,

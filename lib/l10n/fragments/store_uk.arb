@@ -1,0 +1,23 @@
+{
+  "@@locale": "uk",
+  "storeMealAll": "Усі прийоми",
+  "storeFilterZeroWaste": "Найвищий збіг (Zero-Waste)",
+  "storeFilterQuick": "Швидкі (< 25 хв)",
+  "storeFilterRescue": "Рятують термінові",
+  "storeFilterSaved": "Збережені",
+  "storeFilterImported": "Імпорт & AI",
+  "storeSortExpiry": "За свіжістю (спочатку термінові)",
+  "storeSortAlpha": "За алфавітом (А–Я)",
+  "storeSortQuantity": "За кількістю",
+  "storeAllFresh": "Усі продукти свіжі",
+  "storeCooked": "Приготовано: {title}",
+  "storeGrams": "{amount} г",
+  "storeMissingInPantry": "Відсутній у коморі",
+  "storeNeededFor": "Потрібний для: {title}",
+  "storeAddedManually": "Додано вручну",
+  "storeRestockReason": "Для поповнення домашніх запасів",
+  "storeFromShoppingList": "Зі списку покупок",
+  "storeAddedToday": "Дод: сьогодні",
+  "storeForWeeklyMenu": "Для тижневого меню",
+  "storePlannedFor": "Заплановано: {title}"
+}

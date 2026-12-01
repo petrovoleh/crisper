@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
+import '../l10n/l10n.dart';
 import '../models/kitchen_models.dart';
 import '../state/kitchen_store.dart';
 import '../theme/crisper_theme.dart';
@@ -32,15 +34,15 @@ class BalanceScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Додати у список покупок',
+                    context.l10n.balanceAddToShoppingTitle,
                     style: CrisperTypography.headlineSm(p.ink),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: nameCtrl,
                     decoration: InputDecoration(
-                      labelText: 'Назва продукту',
-                      hintText: 'Наприклад: Вершки 20% або Гірчиця',
+                      labelText: context.l10n.balanceProductName,
+                      hintText: context.l10n.balanceProductHint,
                       filled: true,
                       fillColor: p.card,
                       border: OutlineInputBorder(
@@ -54,9 +56,11 @@ class BalanceScreen extends ConsumerWidget {
                       Expanded(
                         child: TextField(
                           controller: amtCtrl,
-                          keyboardType: TextInputType.number,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
                           decoration: InputDecoration(
-                            labelText: 'Кількість',
+                            labelText: context.l10n.balanceQuantity,
                             filled: true,
                             fillColor: p.card,
                             border: OutlineInputBorder(
@@ -70,16 +74,28 @@ class BalanceScreen extends ConsumerWidget {
                         child: DropdownButtonFormField<String>(
                           initialValue: unit,
                           decoration: InputDecoration(
-                            labelText: 'Одиниця',
+                            labelText: context.l10n.balanceUnit,
                             filled: true,
                             fillColor: p.card,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          items: const ['шт', 'г', 'мл', 'уп']
+                          items: const [
+                            'шт',
+                            'г',
+                            'кг',
+                            'мл',
+                            'л',
+                            'уп',
+                            'ст. л.',
+                            'ч. л.',
+                          ]
                               .map(
-                                (u) => DropdownMenuItem(value: u, child: Text(u)),
+                                (u) => DropdownMenuItem(
+                                  value: u,
+                                  child: Text(L10n.unit(u)),
+                                ),
                               )
                               .toList(),
                           onChanged: (v) {
@@ -93,7 +109,7 @@ class BalanceScreen extends ConsumerWidget {
                   DropdownButtonFormField<PantryCategory>(
                     initialValue: cat,
                     decoration: InputDecoration(
-                      labelText: 'Категорія',
+                      labelText: context.l10n.balanceCategory,
                       filled: true,
                       fillColor: p.card,
                       border: OutlineInputBorder(
@@ -118,7 +134,11 @@ class BalanceScreen extends ConsumerWidget {
                             .read(kitchenProvider.notifier)
                             .addCustomShoppingItem(
                               name: nameCtrl.text,
-                              amount: double.tryParse(amtCtrl.text) ?? 1,
+                              amount:
+                                  double.tryParse(
+                                    amtCtrl.text.trim().replaceAll(',', '.'),
+                                  ) ??
+                                  1,
                               unit: unit,
                               category: cat,
                             );
@@ -128,7 +148,7 @@ class BalanceScreen extends ConsumerWidget {
                         backgroundColor: p.primaryAction,
                         foregroundColor: p.onPrimary,
                       ),
-                      child: const Text('Додати до списку'),
+                      child: Text(context.l10n.balanceAddToList),
                     ),
                   ),
                 ],
@@ -168,7 +188,7 @@ class BalanceScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Ваш кулінарний баланс',
+                    context.l10n.balanceTitle,
                     style: CrisperTypography.headlineLg(p.ink),
                   ),
                   const SizedBox(height: 4),
@@ -180,28 +200,41 @@ class BalanceScreen extends ConsumerWidget {
                         color: p.primary,
                       ),
                       const SizedBox(width: 5),
-                      Text(
-                        'Листопад 2026',
-                        style: CrisperTypography.bodyMd(p.muted),
+                      Flexible(
+                        child: Text(
+                          _monthLabel(context),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: CrisperTypography.bodyMd(p.muted),
+                        ),
                       ),
                     ],
                   ),
                 ],
               ),
             ),
-            OutlinedButton.icon(
-              onPressed: () => _openPlanner(context),
-              style: OutlinedButton.styleFrom(
-                backgroundColor: p.surfaceContainer,
-                side: BorderSide(color: p.border),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(999),
+            const SizedBox(width: 8),
+            Flexible(
+              child: OutlinedButton.icon(
+                onPressed: () => _openPlanner(context),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: p.surfaceContainer,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  side: BorderSide(color: p.border),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(999),
+                  ),
                 ),
-              ),
-              icon: Icon(Icons.menu_book_rounded, size: 16, color: p.primary),
-              label: Text(
-                'Меню 7 дн.',
-                style: CrisperTypography.labelMd(p.ink),
+                icon: Icon(Icons.menu_book_rounded, size: 16, color: p.primary),
+                label: Text(
+                  context.l10n.balanceMenu7Days,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: CrisperTypography.labelMd(p.ink),
+                ),
               ),
             ),
           ],
@@ -224,29 +257,34 @@ class BalanceScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'ZERO-WASTE ІНДЕКС',
+                          context.l10n.balanceIndex,
                           style: CrisperTypography.labelSm(p.terracotta),
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          'Екологічний вплив кухні',
+                          context.l10n.balanceEcoImpact,
                           style: CrisperTypography.headlineSm(p.ink),
                         ),
                       ],
                     ),
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 11,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: p.sageChipBg,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      '↗ Топ 5% кухарів',
-                      style: CrisperTypography.labelSm(p.sageChipText),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 11,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: p.sageChipBg,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        context.l10n.balanceTopCooks,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: CrisperTypography.labelSm(p.sageChipText),
+                      ),
                     ),
                   ),
                 ],
@@ -285,7 +323,7 @@ class BalanceScreen extends ConsumerWidget {
                                 ),
                               ),
                               Text(
-                                'БАЛАНС',
+                                context.l10n.balanceLabel,
                                 style: CrisperTypography.labelSm(p.muted)
                                     .copyWith(fontSize: 9),
                               ),
@@ -300,7 +338,7 @@ class BalanceScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Врятовано від смітника',
+                            context.l10n.balanceRescuedFromBin,
                             style: CrisperTypography.labelMd(p.ink),
                           ),
                           const SizedBox(height: 2),
@@ -313,7 +351,7 @@ class BalanceScreen extends ConsumerWidget {
                                       .copyWith(fontWeight: FontWeight.w700),
                                 ),
                                 TextSpan(
-                                  text: 'КГ їжі',
+                                  text: context.l10n.balanceKgFood,
                                   style: CrisperTypography.bodyMd(p.muted),
                                 ),
                               ],
@@ -321,7 +359,7 @@ class BalanceScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '⊕ +${s.rescuedKgThisWeek} кг цього тижня',
+                            context.l10n.balanceKgThisWeek('${s.rescuedKgThisWeek}'),
                             style: CrisperTypography.labelSm(p.primary),
                           ),
                         ],
@@ -362,12 +400,12 @@ class BalanceScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'Збережено бюджет',
+                            context.l10n.balanceBudgetSaved,
                             style: CrisperTypography.labelSm(p.muted),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${s.savedUahTotal} ₴',
+                            context.l10n.balanceMoney(s.savedUahTotal),
                             style: CrisperTypography.tabular(
                               p.ink,
                               fontSize: 22,
@@ -376,7 +414,7 @@ class BalanceScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'уникнуто повторних покупок',
+                            context.l10n.balanceAvoidedRepurchases,
                             style: CrisperTypography.bodySm(p.muted)
                                 .copyWith(fontSize: 11),
                           ),
@@ -411,12 +449,12 @@ class BalanceScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'Зниження CO₂',
+                            context.l10n.balanceCo2,
                             style: CrisperTypography.labelSm(p.muted),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '~${s.co2SavedKg.round()} кг',
+                            context.l10n.balanceKg(s.co2SavedKg.round()),
                             style: CrisperTypography.tabular(
                               p.ink,
                               fontSize: 22,
@@ -425,7 +463,7 @@ class BalanceScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'еквівалент 120 км на авто',
+                            context.l10n.balanceCarEquivalent,
                             style: CrisperTypography.bodySm(p.muted)
                                 .copyWith(fontSize: 11),
                           ),
@@ -452,7 +490,7 @@ class BalanceScreen extends ConsumerWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        '«Неймовірна турбота: жодного шматочка сиру та зелені не було втрачено.»',
+                        context.l10n.balanceQuote,
                         style: CrisperTypography.bodySm(p.ink).copyWith(
                           fontStyle: FontStyle.italic,
                         ),
@@ -470,19 +508,33 @@ class BalanceScreen extends ConsumerWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Врятовані продукти',
-              style: CrisperTypography.headlineSm(p.ink),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: p.sageChipBg,
-                borderRadius: BorderRadius.circular(999),
-              ),
+            Expanded(
               child: Text(
-                '${st.rescuedLogs.length} страв з залишків',
-                style: CrisperTypography.labelSm(p.sageChipText),
+                context.l10n.balanceRescuedProducts,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: CrisperTypography.headlineSm(p.ink),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: p.sageChipBg,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  context.l10n.balanceDishesFromLeftovers(
+                    st.rescuedLogs.length,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: CrisperTypography.labelSm(p.sageChipText),
+                ),
               ),
             ),
           ],
@@ -517,13 +569,13 @@ class BalanceScreen extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
-                        'Головний тріумф місяця',
+                        context.l10n.balanceMonthTriumph,
                         style: CrisperTypography.labelSm(
                           const Color(0xFFA1D2AD),
                         ),
                       ),
                       Text(
-                        'Ароматний банановий хліб з пеканом',
+                        context.l10n.balanceTriumphDish,
                         style: CrisperTypography.titleLg(Colors.white),
                       ),
                     ],
@@ -621,18 +673,18 @@ class BalanceScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Розумний список покупок',
+                    context.l10n.balanceSmartShopping,
                     style: CrisperTypography.headlineSm(p.ink),
                   ),
                   Text(
-                    'Створено автоматично за вашими звичками та планом',
+                    context.l10n.balanceSmartShoppingSub,
                     style: CrisperTypography.bodySm(p.muted),
                   ),
                 ],
               ),
             ),
             IconButton.filledTonal(
-              tooltip: 'Додати позицію у список покупок',
+              tooltip: context.l10n.balanceAddItemTooltip,
               onPressed: () => _openAddShoppingModal(context, ref),
               icon: const Icon(Icons.add_rounded),
             ),
@@ -646,7 +698,7 @@ class BalanceScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Text(
-                    'Список покупок порожній — усе необхідне вже є у холодильнику!',
+                    context.l10n.balanceShoppingEmpty,
                     textAlign: TextAlign.center,
                     style: CrisperTypography.bodyMd(p.muted),
                   ),
@@ -750,7 +802,7 @@ class BalanceScreen extends ConsumerWidget {
                               ),
                               IconButton(
                                 visualDensity: VisualDensity.compact,
-                                tooltip: 'Видалити зі списку',
+                                tooltip: context.l10n.balanceRemoveFromList,
                                 onPressed: () => ref
                                     .read(kitchenProvider.notifier)
                                     .removeShoppingItem(item.id),
@@ -782,14 +834,14 @@ class BalanceScreen extends ConsumerWidget {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            'Перенесено $moved куплених продуктів прямо у ваш холодильник!',
+                            context.l10n.balanceMovedToFridge(moved),
                           ),
                         ),
                       );
                     },
                     icon: const Icon(Icons.kitchen_rounded, size: 18),
                     label: Text(
-                      'Перенести куплене ($checkedCount) у холодильник',
+                      context.l10n.balanceMoveCheckedToFridge(checkedCount),
                     ),
                   ),
                 ),
@@ -808,7 +860,7 @@ class BalanceScreen extends ConsumerWidget {
               SharePlus.instance.share(
                 ShareParams(
                   text:
-                      '🌿 Мій кулінарний баланс у Crisper: ${s.zeroWasteScore}% Zero-Waste! Врятовано ${s.rescuedKgTotal} кг свіжих продуктів та збережено ${s.savedUahTotal} ₴.',
+                      context.l10n.balanceShareText('${s.rescuedKgTotal}', context.l10n.balanceMoney(s.savedUahTotal), s.zeroWasteScore),
                 ),
               );
             },
@@ -821,7 +873,7 @@ class BalanceScreen extends ConsumerWidget {
             ),
             icon: const Icon(Icons.ios_share_rounded, size: 18),
             label: Text(
-              'Поділитися підсумками місяця',
+              context.l10n.balanceShareMonth,
               style: CrisperTypography.labelLg(p.onPrimary),
             ),
           ),
@@ -841,7 +893,7 @@ class BalanceScreen extends ConsumerWidget {
             ),
             icon: Icon(Icons.event_available_outlined, size: 19, color: p.primary),
             label: Text(
-              'Синхронізувати з календарем (Меню на тиждень)',
+              context.l10n.balanceSyncCalendar,
               style: CrisperTypography.labelMd(p.ink),
             ),
           ),
@@ -873,11 +925,11 @@ class BalanceScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Мінімум відходів — максимум смаку',
+                      context.l10n.balanceMottoTitle,
                       style: CrisperTypography.titleMd(p.ink),
                     ),
                     Text(
-                      'Ви зберегли понад 85% свіжих покупок за цей сезон. Так тримати!',
+                      context.l10n.balanceMottoBody,
                       style: CrisperTypography.bodySm(p.muted),
                     ),
                   ],
@@ -934,4 +986,11 @@ class _BalanceRingPainter extends CustomPainter {
     return oldDelegate.progress != progress ||
         oldDelegate.activeColor != activeColor;
   }
+}
+
+/// Current month and year in the active UI language (e.g. "November 2026").
+String _monthLabel(BuildContext context) {
+  final locale = Localizations.localeOf(context).toString();
+  final text = DateFormat('LLLL y', locale).format(DateTime.now());
+  return text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
 }

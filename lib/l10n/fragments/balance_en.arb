@@ -1,0 +1,91 @@
+{
+  "@@locale": "en",
+  "balanceAddToShoppingTitle": "Add to shopping list",
+  "balanceProductName": "Product name",
+  "balanceProductHint": "E.g.: Cream 20% or Mustard",
+  "balanceQuantity": "Quantity",
+  "balanceUnit": "Unit",
+  "balanceCategory": "Category",
+  "balanceAddToList": "Add to list",
+  "balanceTitle": "Your cooking balance",
+  "balanceMenu7Days": "7-day menu",
+  "balanceIndex": "ZERO-WASTE INDEX",
+  "balanceEcoImpact": "Kitchen eco-impact",
+  "balanceTopCooks": "↗ Top 5% of cooks",
+  "balanceLabel": "BALANCE",
+  "balanceRescuedFromBin": "Rescued from the bin",
+  "balanceKgFood": "KG of food",
+  "balanceKgThisWeek": "⊕ +{kg} kg this week",
+  "@balanceKgThisWeek": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "balanceBudgetSaved": "Budget saved",
+  "balanceMoney": "₴{amount}",
+  "@balanceMoney": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceAvoidedRepurchases": "repeat purchases avoided",
+  "balanceCo2": "CO₂ reduction",
+  "balanceKg": "~{kg} kg",
+  "@balanceKg": {
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceCarEquivalent": "equivalent to 120 km by car",
+  "balanceQuote": "“Incredible care: not a single bit of cheese or greens was wasted.”",
+  "balanceRescuedProducts": "Rescued products",
+  "balanceDishesFromLeftovers": "{count, plural, =1{1 dish from leftovers} other{{count} dishes from leftovers}}",
+  "@balanceDishesFromLeftovers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceMonthTriumph": "Top triumph of the month",
+  "balanceTriumphDish": "Fragrant banana bread with pecans",
+  "balanceSmartShopping": "Smart shopping list",
+  "balanceSmartShoppingSub": "Created automatically from your habits and plan",
+  "balanceAddItemTooltip": "Add an item to the shopping list",
+  "balanceShoppingEmpty": "Shopping list is empty — everything you need is already in the fridge!",
+  "balanceRemoveFromList": "Remove from list",
+  "balanceMovedToFridge": "{count, plural, =1{Moved 1 purchased product to your fridge!} other{Moved {count} purchased products to your fridge!}}",
+  "@balanceMovedToFridge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceMoveCheckedToFridge": "Move purchased ({count}) to the fridge",
+  "@balanceMoveCheckedToFridge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceShareText": "🌿 My cooking balance in Crisper: {score}% Zero-Waste! Rescued {kg} kg of fresh food and saved {money}.",
+  "@balanceShareText": {
+    "placeholders": {
+      "kg": {},
+      "money": {},
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceShareMonth": "Share monthly results",
+  "balanceSyncCalendar": "Sync with calendar (Weekly menu)",
+  "balanceMottoTitle": "Minimum waste — maximum flavor",
+  "balanceMottoBody": "You’ve kept over 85% of your fresh groceries this season. Keep it up!"
+}

@@ -1,9 +1,12 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/kitchen_models.dart';
 import '../../services/ingredient_normalizer.dart';
 import '../../state/kitchen_store.dart';
 import '../../theme/crisper_theme.dart';
+import 'package:intl/intl.dart';
+import '../../l10n/l10n.dart';
 
 class PantryItemEditorSheet extends ConsumerStatefulWidget {
   const PantryItemEditorSheet({
@@ -28,13 +31,15 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
   );
   late final TextEditingController _amountCtrl = TextEditingController(
     text: widget.existing != null
-        ? widget.existing!.amountGramsOrPcs.toInt().toString()
+        ? IngredientNormalizer.formatCompactAmount(
+            widget.existing!.amountGramsOrPcs,
+          )
         : '200',
   );
   late final TextEditingController _noteCtrl = TextEditingController(
     text: widget.existing?.detailNote ?? '',
   );
-  late String _unit = widget.existing?.unit ?? 'г';
+  late String _unit = L10n.canonicalUnit(widget.existing?.unit ?? 'г');
   late PantryCategory _category =
       widget.existing?.category ?? PantryCategory.crisperDrawer;
   late int _daysLeft = widget.existing?.daysLeft ?? 5;
@@ -61,7 +66,7 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Додано ${parsed.length} позицій у холодильник із розумними строками свіжості!',
+          context.l10n.sheetsAddedItems(parsed.length),
         ),
       ),
     );
@@ -70,7 +75,8 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
   void _save() {
     final name = _nameCtrl.text.trim();
     if (name.isEmpty) return;
-    final amount = double.tryParse(_amountCtrl.text.trim()) ?? 100;
+    final amount =
+        double.tryParse(_amountCtrl.text.trim().replaceAll(',', '.')) ?? 100;
     final key = widget.existing?.canonicalKey ??
         IngredientNormalizer.canonicalize(
           name,
@@ -82,14 +88,14 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
           'manual_${DateTime.now().millisecondsSinceEpoch}',
       name: name,
       canonicalKey: key,
-      amountGramsOrPcs: amount.clamp(1, 10000),
-      unit: _unit,
+      amountGramsOrPcs: amount.clamp(0.1, 10000),
+      unit: L10n.canonicalUnit(_unit),
       detailNote: _noteCtrl.text.trim().isEmpty
-          ? 'Домашній запас'
+          ? context.l10n.sheetsHomeSupply
           : _noteCtrl.text.trim(),
       category: _category,
       daysLeft: _daysLeft,
-      addedLabel: widget.existing?.addedLabel ?? 'Дод: сьогодні',
+      addedLabel: widget.existing?.addedLabel ?? L10n.current.storeAddedToday,
       imageAsset: widget.existing?.imageAsset,
     );
 
@@ -124,15 +130,17 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  widget.existing == null
-                      ? 'Додати продукт у холодильник'
-                      : 'Редагувати інгредієнт',
-                  style: CrisperTypography.headlineSm(p.ink),
+                Expanded(
+                  child: Text(
+                    widget.existing == null
+                        ? context.l10n.sheetsAddProductTitle
+                        : context.l10n.sheetsEditProductTitle,
+                    style: CrisperTypography.headlineSm(p.ink),
+                  ),
                 ),
                 if (widget.existing != null)
                   IconButton(
-                    tooltip: 'Видалити з холодильника',
+                    tooltip: context.l10n.sheetsDeleteFromFridge,
                     onPressed: () {
                       ref
                           .read(kitchenProvider.notifier)
@@ -146,16 +154,16 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
             if (widget.existing == null) ...[
               const SizedBox(height: 10),
               SegmentedButton<bool>(
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: false,
                     icon: Icon(Icons.add_box_outlined, size: 16),
-                    label: Text('Один продукт'),
+                    label: Text(context.l10n.sheetsSingleProduct),
                   ),
                   ButtonSegment(
                     value: true,
                     icon: Icon(Icons.mic_none_rounded, size: 16),
-                    label: Text('Списком / Голос'),
+                    label: Text(context.l10n.sheetsAsListVoice),
                   ),
                 ],
                 selected: {_batchMode},
@@ -176,7 +184,7 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Надиктуйте на клавіатурі або напишіть через кому — Crisper сам розбере кількості, полиці та строки зберігання.',
+                        context.l10n.sheetsVoiceHint,
                         style: CrisperTypography.bodySm(p.sageChipText),
                       ),
                     ),
@@ -190,8 +198,7 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
                 maxLines: 4,
                 style: CrisperTypography.bodyMd(p.ink),
                 decoration: InputDecoration(
-                  hintText:
-                      'Напр.: молоко 1 л, два авокадо, сир фета 180 г, 300 г курячого філе',
+                  hintText: context.l10n.sheetsVoiceExample,
                   filled: true,
                   fillColor: p.card,
                   border: OutlineInputBorder(
@@ -202,9 +209,7 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
               const SizedBox(height: 8),
               ActionChip(
                 avatar: Icon(Icons.bolt_rounded, size: 16, color: p.primary),
-                label: const Text(
-                  'Приклад: молоко 1 л, два авокадо, сир фета 180 г',
-                ),
+                label: Text(context.l10n.sheetsSampleText),
                 onPressed: () {
                   setState(() {
                     _batchCtrl.text =
@@ -227,7 +232,7 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
                   ),
                   icon: const Icon(Icons.playlist_add_check_rounded),
                   label: Text(
-                    'Розібрати та додати у холодильник',
+                    context.l10n.sheetsParseAndAdd,
                     style: CrisperTypography.labelLg(p.onPrimary),
                   ),
                 ),
@@ -264,8 +269,8 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
                 controller: _nameCtrl,
                 style: CrisperTypography.bodyMd(p.ink),
                 decoration: InputDecoration(
-                  labelText: 'Назва продукту',
-                  hintText: 'Наприклад: Вершки 20% або Авокадо',
+                  labelText: context.l10n.sheetsProductName,
+                  hintText: context.l10n.sheetsProductNameHint,
                   filled: true,
                   fillColor: p.card,
                   border: OutlineInputBorder(
@@ -280,10 +285,12 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
                     flex: 2,
                     child: TextField(
                       controller: _amountCtrl,
-                      keyboardType: TextInputType.number,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
                       style: CrisperTypography.tabular(p.ink),
                       decoration: InputDecoration(
-                        labelText: 'Кількість',
+                        labelText: context.l10n.sheetsQuantity,
                         filled: true,
                         fillColor: p.card,
                         border: OutlineInputBorder(
@@ -297,15 +304,30 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
                     child: DropdownButtonFormField<String>(
                       initialValue: _unit,
                       decoration: InputDecoration(
-                        labelText: 'Од.',
+                        labelText: context.l10n.sheetsUnit,
                         filled: true,
                         fillColor: p.card,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      items: const ['г', 'мл', 'шт', 'уп', 'кг']
-                          .map((u) => DropdownMenuItem(value: u, child: Text(u)))
+                      items: <String>{
+                        'г',
+                        'кг',
+                        'мл',
+                        'л',
+                        'шт',
+                        'уп',
+                        'ст. л.',
+                        'ч. л.',
+                        _unit,
+                      }
+                          .map(
+                            (u) => DropdownMenuItem(
+                              value: u,
+                              child: Text(L10n.unit(u)),
+                            ),
+                          )
                           .toList(),
                       onChanged: (v) {
                         if (v != null) setState(() => _unit = v);
@@ -318,7 +340,7 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
               DropdownButtonFormField<PantryCategory>(
                 initialValue: _category,
                 decoration: InputDecoration(
-                  labelText: 'Зона зберігання',
+                  labelText: context.l10n.sheetsStorageZone,
                   filled: true,
                   fillColor: p.card,
                   border: OutlineInputBorder(
@@ -338,32 +360,41 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Термін свіжості:',
-                    style: CrisperTypography.labelMd(p.ink),
+                  Flexible(
+                    child: Text(
+                      context.l10n.sheetsFreshnessTerm,
+                      style: CrisperTypography.labelMd(p.ink),
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
-                    _daysLeft == 0 ? 'Використати сьогодні' : '$_daysLeft дн.',
+                    _daysLeft == 0 ? context.l10n.sheetsUseToday : context.l10n.sheetsDaysShort(_daysLeft),
                     style: CrisperTypography.labelMd(
                       _daysLeft <= 2 ? p.terracotta : p.primary,
                     ),
                   ),
                 ],
               ),
-              Slider(
-                value: _daysLeft.toDouble().clamp(0, 30),
-                min: 0,
-                max: 30,
-                divisions: 30,
-                activeColor: _daysLeft <= 2 ? p.terracotta : p.primaryAction,
-                onChanged: (v) => setState(() => _daysLeft = v.round()),
+              Builder(
+                builder: (context) {
+                  final sliderMax = math.max(30, _daysLeft).toDouble();
+                  return Slider(
+                    value: _daysLeft.toDouble().clamp(0, sliderMax),
+                    min: 0,
+                    max: sliderMax,
+                    divisions: sliderMax.round(),
+                    activeColor:
+                        _daysLeft <= 2 ? p.terracotta : p.primaryAction,
+                    onChanged: (v) => setState(() => _daysLeft = v.round()),
+                  );
+                },
               ),
               TextField(
                 controller: _noteCtrl,
                 style: CrisperTypography.bodyMd(p.ink),
                 decoration: InputDecoration(
-                  labelText: 'Примітка (необов\'язково)',
-                  hintText: 'Баночка, пучок, фермерське...',
+                  labelText: context.l10n.sheetsNoteOptional,
+                  hintText: context.l10n.sheetsNoteHint,
                   filled: true,
                   fillColor: p.card,
                   border: OutlineInputBorder(
@@ -385,7 +416,7 @@ class _PantryItemEditorSheetState extends ConsumerState<PantryItemEditorSheet> {
                     ),
                   ),
                   child: Text(
-                    'Зберегти продукт',
+                    context.l10n.sheetsSaveProduct,
                     style: CrisperTypography.labelLg(p.onPrimary),
                   ),
                 ),
@@ -409,8 +440,20 @@ class WeeklyMealPlannerSheet extends ConsumerStatefulWidget {
 class _WeeklyMealPlannerSheetState
     extends ConsumerState<WeeklyMealPlannerSheet> {
   int _selectedDay = 0;
-  static const _dayShort = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
-  static const _dayNums = ['25', '26', '27', '28', '29', '30', '01'];
+
+  static List<DateTime> _currentWeekDates() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final monday = today.subtract(Duration(days: today.weekday - 1));
+    return List.generate(7, (i) => monday.add(Duration(days: i)));
+  }
+
+  static String _shortDayLabel(DateTime date, String localeTag) {
+    final raw = DateFormat.E(localeTag).format(date).replaceAll('.', '').trim();
+    if (raw.isEmpty) return '';
+    final capped = raw[0].toUpperCase() + raw.substring(1);
+    return capped.length > 3 ? capped.substring(0, 3) : capped;
+  }
 
   Future<void> _pickRecipeForSlot(MealSlot slot) async {
     final st = ref.read(kitchenProvider);
@@ -426,7 +469,7 @@ class _WeeklyMealPlannerSheetState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Оберіть страву на ${slot.label.toLowerCase()}',
+                  context.l10n.sheetsChooseDishForSlot(slot.label.toLowerCase()),
                   style: CrisperTypography.headlineSm(p.ink),
                 ),
                 const SizedBox(height: 10),
@@ -443,7 +486,7 @@ class _WeeklyMealPlannerSheetState
                           style: CrisperTypography.titleMd(p.ink),
                         ),
                         subtitle: Text(
-                          '${m.matchPercent}% збіг • ${m.recipe.cookMinutes} хв',
+                          context.l10n.sheetsMatchMeta(m.matchPercent, m.recipe.cookMinutes),
                           style: CrisperTypography.bodySm(p.muted),
                         ),
                         trailing: const Icon(Icons.add_circle_outline),
@@ -503,11 +546,11 @@ class _WeeklyMealPlannerSheetState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Тижневий планувальник меню',
+                            context.l10n.sheetsPlannerTitle,
                             style: CrisperTypography.headlineSm(p.ink),
                           ),
                           Text(
-                            '25 лист. – 1 груд. • Zero-Waste графік',
+                            '${DateFormat('d MMM', Localizations.localeOf(context).toString()).format(DateTime.now())} • ${context.l10n.sheetsPlannerSubtitle}',
                             style: CrisperTypography.bodySm(p.muted),
                           ),
                         ],
@@ -517,15 +560,15 @@ class _WeeklyMealPlannerSheetState
                       onPressed: () {
                         ref.read(kitchenProvider.notifier).autoFillWeeklyPlan();
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
+                          SnackBar(
                             content: Text(
-                              'Тиждень автоматично сплановано з продуктів у холодильнику!',
+                              context.l10n.sheetsWeekPlanned,
                             ),
                           ),
                         );
                       },
                       icon: const Icon(Icons.auto_awesome_rounded, size: 16),
-                      label: const Text('Авто-план'),
+                      label: Text(context.l10n.sheetsAutoPlan),
                     ),
                   ],
                 ),
@@ -539,6 +582,9 @@ class _WeeklyMealPlannerSheetState
                   itemCount: 7,
                   separatorBuilder: (_, _) => const SizedBox(width: 8),
                   itemBuilder: (context, d) {
+                    final weekDates = _currentWeekDates();
+                    final localeTag = Localizations.localeOf(context).toString();
+                    final dayDate = weekDates[d];
                     final active = d == _selectedDay;
                     final hasMeals = st.mealPlan.any((e) => e.dayIndex == d);
                     return InkWell(
@@ -557,14 +603,14 @@ class _WeeklyMealPlannerSheetState
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              _dayShort[d],
+                              _shortDayLabel(dayDate, localeTag),
                               style: CrisperTypography.labelSm(
                                 active ? p.onPrimary : p.muted,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              _dayNums[d],
+                              dayDate.day.toString().padLeft(2, '0'),
                               style: CrisperTypography.tabular(
                                 active ? p.onPrimary : p.ink,
                                 fontWeight: FontWeight.w700,
@@ -650,8 +696,8 @@ class _WeeklyMealPlannerSheetState
                                             visualDensity:
                                                 VisualDensity.compact,
                                             tooltip: entry.isCooked
-                                                ? 'Приготовано!'
-                                                : 'Позначити приготованим',
+                                                ? context.l10n.sheetsCooked
+                                                : context.l10n.sheetsMarkCooked,
                                             onPressed: () {
                                               ref
                                                   .read(
@@ -700,7 +746,7 @@ class _WeeklyMealPlannerSheetState
                                     onPressed: () => _pickRecipeForSlot(slot),
                                     icon: const Icon(Icons.add_rounded, size: 18),
                                     label: Text(
-                                      'Додати страву на ${slot.label.toLowerCase()}',
+                                      context.l10n.sheetsAddDishForSlot(slot.label.toLowerCase()),
                                     ),
                                   ),
                                 ] else ...[
@@ -720,10 +766,22 @@ class _WeeklyMealPlannerSheetState
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        '${recipe.cookMinutes} хв • ${st.matchForRecipe(recipe).matchPercent}% продуктів є вдома',
-                                        style: CrisperTypography.bodySm(p.muted),
+                                      Expanded(
+                                        child: Text(
+                                          context.l10n.sheetsRecipePlanMeta(
+                                            recipe.cookMinutes,
+                                            st
+                                                .matchForRecipe(recipe)
+                                                .matchPercent,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: CrisperTypography.bodySm(
+                                            p.muted,
+                                          ),
+                                        ),
                                       ),
+                                      const SizedBox(width: 8),
                                       FilledButton.tonal(
                                         onPressed: () {
                                           Navigator.of(context).pop();
@@ -731,7 +789,7 @@ class _WeeklyMealPlannerSheetState
                                               .read(kitchenProvider.notifier)
                                               .startCookingRecipe(recipe);
                                         },
-                                        child: const Text('Готувати'),
+                                        child: Text(context.l10n.sheetsCook),
                                       ),
                                     ],
                                   ),
@@ -762,8 +820,8 @@ class _WeeklyMealPlannerSheetState
                           SnackBar(
                             content: Text(
                               count > 0
-                                  ? 'Додано $count відсутні інгредієнти у Розумний список покупок!'
-                                  : 'Усі інгредієнти для тижневого плану вже є у вашому холодильнику!',
+                                  ? context.l10n.sheetsAddedMissing(count)
+                                  : context.l10n.sheetsAllIngredientsInFridge,
                             ),
                           ),
                         );
@@ -777,7 +835,7 @@ class _WeeklyMealPlannerSheetState
                       ),
                       icon: const Icon(Icons.shopping_bag_outlined, size: 18),
                       label: Text(
-                        'Сформувати дельта-список покупок на тиждень',
+                        context.l10n.sheetsGenerateWeeklyShopping,
                         style: CrisperTypography.labelLg(p.onPrimary),
                       ),
                     ),
@@ -856,11 +914,11 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Профіль та Кухня Crisper',
+                        context.l10n.sheetsProfileTitle,
                         style: CrisperTypography.headlineSm(p.ink),
                       ),
                       Text(
-                        'Гостьовий офлайн-режим • Дані захищено локально',
+                        context.l10n.sheetsGuestMode,
                         style: CrisperTypography.bodySm(p.muted),
                       ),
                     ],
@@ -870,26 +928,26 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
             ),
             const SizedBox(height: 18),
             Text(
-              'Тема оформлення (Warm Culinary Editorial)',
+              context.l10n.sheetsThemeSection,
               style: CrisperTypography.labelMd(p.ink),
             ),
             const SizedBox(height: 8),
             SegmentedButton<ThemeMode>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: ThemeMode.light,
                   icon: Icon(Icons.wb_sunny_outlined, size: 17),
-                  label: Text('Світла'),
+                  label: Text(context.l10n.sheetsThemeLight),
                 ),
                 ButtonSegment(
                   value: ThemeMode.dark,
                   icon: Icon(Icons.dark_mode_outlined, size: 17),
-                  label: Text('Темна'),
+                  label: Text(context.l10n.sheetsThemeDark),
                 ),
                 ButtonSegment(
                   value: ThemeMode.system,
                   icon: Icon(Icons.brightness_auto_outlined, size: 17),
-                  label: Text('Авто'),
+                  label: Text(context.l10n.sheetsThemeAuto),
                 ),
               ],
               selected: {s.themeMode},
@@ -901,7 +959,7 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Харчові вподобання',
+              context.l10n.sheetsDietPreferences,
               style: CrisperTypography.labelMd(p.ink),
             ),
             const SizedBox(height: 8),
@@ -923,7 +981,7 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Алергії та харчові виключення',
+              context.l10n.sheetsAllergiesSection,
               style: CrisperTypography.labelMd(p.ink),
             ),
             const SizedBox(height: 8),
@@ -931,12 +989,12 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final entry in const [
-                  ('lactose', 'Без лактози'),
-                  ('gluten', 'Без глютену'),
-                  ('eggs', 'Без яєць'),
-                  ('nuts', 'Без горіхів'),
-                  ('seafood', 'Без риби'),
+                for (final entry in [
+                  ('lactose', context.l10n.sheetsAllergyLactose),
+                  ('gluten', context.l10n.sheetsAllergyGluten),
+                  ('eggs', context.l10n.sheetsAllergyEggs),
+                  ('nuts', context.l10n.sheetsAllergyNuts),
+                  ('seafood', context.l10n.sheetsAllergySeafood),
                 ])
                   FilterChip(
                     label: Text(entry.$2),
@@ -959,11 +1017,14 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Базова кількість порцій для сім\'ї',
-                  style: CrisperTypography.labelMd(p.ink),
+                Expanded(
+                  child: Text(
+                    context.l10n.sheetsServingsFamily,
+                    style: CrisperTypography.labelMd(p.ink),
+                  ),
                 ),
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
                       onPressed: () {
@@ -1010,9 +1071,9 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
                     .updateSettings(s.copyWith(geminiApiKey: v.trim()));
               },
               decoration: InputDecoration(
-                labelText: 'Gemini 2.5 Flash API Key (опціонально)',
+                labelText: context.l10n.sheetsGeminiApiKeyLabel,
                 helperText:
-                    'Без ключа працює вбудований локальний AI-двигун Crisper.',
+                    context.l10n.sheetsGeminiApiKeySub,
                 filled: true,
                 fillColor: p.card,
                 border: OutlineInputBorder(
@@ -1032,13 +1093,13 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
                       if (!context.mounted) return;
                       Navigator.of(context).pop();
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Демо-дані кухні успішно відновлено!'),
+                        SnackBar(
+                          content: Text(context.l10n.sheetsDemoRestored),
                         ),
                       );
                     },
                     icon: const Icon(Icons.refresh_rounded, size: 18),
-                    label: const Text('Скинути демо-дані'),
+                    label: Text(context.l10n.sheetsResetDemo),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -1049,7 +1110,7 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
                       backgroundColor: p.primaryAction,
                       foregroundColor: p.onPrimary,
                     ),
-                    child: const Text('Готово'),
+                    child: Text(context.l10n.sheetsDone),
                   ),
                 ),
               ],

@@ -1,5 +1,13 @@
 {
   "@@locale": "uk",
   "appTitle": "Crisper",
-  "aiLanguageName": "Ukrainian"
+  "aiLanguageName": "Ukrainian",
+  "unitG": "г",
+  "unitKg": "кг",
+  "unitMl": "мл",
+  "unitL": "л",
+  "unitPcs": "шт",
+  "unitPack": "уп",
+  "unitTbsp": "ст. л.",
+  "unitTsp": "ч. л."
 }

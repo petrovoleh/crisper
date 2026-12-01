@@ -1,0 +1,18 @@
+{
+  "@@locale": "uk",
+  "importRecipeParsed": "Рецепт «{title}» успішно розібрано!",
+  "importFailedPage": "Не вдалося завантажити сторінку (перевірте інтернет або вставте текст рецепта прямо сюди).",
+  "importTitle": "Імпорт рецепта із соцмереж",
+  "importSubtitle": "TikTok • Instagram Reels • YouTube Shorts • Сайти",
+  "importSpeechFeature": "Навіть без опису! Сам читає розшифровку голосу/субтитри відео й відновлює інгредієнти.",
+  "importInputHint": "Вставте посилання з TikTok, Instagram Reels, YouTube / Shorts, кулінарного сайту або текст рецепта...",
+  "importPasteTooltip": "Вставити з буфера",
+  "importQuickCheckTitle": "Швидка перевірка у 1 дотик (реальні кулінарні відео):",
+  "importSampleLazyDumplings": "TikTok: Ліниві вареники",
+  "importSampleSyrnyky": "Instagram Reels: Сирники",
+  "importSampleVoiceOnly": "Shorts без опису (лише голос)",
+  "importSampleYoutubeSyrnyky": "YouTube Shorts: Сирники",
+  "importSampleRecipeText": "Текст рецепта",
+  "importLoading": "Завантажуємо опис та розбираємо рецепт...",
+  "importParseButton": "Розібрати рецепт та звірити з холодильником"
+}

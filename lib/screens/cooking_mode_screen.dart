@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import '../models/kitchen_models.dart';
+import '../services/recipe_share_service.dart';
 import '../state/kitchen_store.dart';
 import '../theme/crisper_theme.dart';
 import '../widgets/crisper_chrome.dart';
+import '../l10n/l10n.dart';
 
 class CookingModeScreen extends ConsumerWidget {
   const CookingModeScreen({super.key});
@@ -28,7 +31,7 @@ class CookingModeScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Оберіть рецепт для готування',
+                  context.l10n.cookingChooseRecipe,
                   style: CrisperTypography.headlineSm(p.ink),
                 ),
                 const SizedBox(height: 10),
@@ -52,7 +55,7 @@ class CookingModeScreen extends ConsumerWidget {
                           style: CrisperTypography.titleMd(p.ink),
                         ),
                         subtitle: Text(
-                          '${r.cookMinutes} хв • ${r.steps.length} кроки',
+                          context.l10n.cookingRecipeMeta(r.cookMinutes, r.steps.length),
                           style: CrisperTypography.bodySm(p.muted),
                         ),
                         onTap: () {
@@ -73,13 +76,34 @@ class CookingModeScreen extends ConsumerWidget {
     );
   }
 
+  void _shareRecipe(BuildContext context, Recipe recipe) {
+    final url = RecipeShareService.buildShareUrl(recipe);
+    SharePlus.instance.share(
+      ShareParams(
+        text: context.l10n.recipesShareText(
+          recipe.title,
+          recipe.cookMinutes,
+          url,
+        ),
+        subject: recipe.title,
+      ),
+    );
+  }
+
   void _openFinishDeductSheet(
     BuildContext context,
     WidgetRef ref,
     Recipe recipe,
   ) {
     final st = ref.read(kitchenProvider);
-    final ownedKeys = st.pantry.map((e) => e.canonicalKey).toSet();
+    final servingsFactor = recipe.defaultServings > 0
+        ? st.cookingServings / recipe.defaultServings
+        : 1.0;
+    final scaledRescuedGrams = (recipe.rescuedGrams * servingsFactor).round();
+    final ownedKeys = st.pantry
+        .where((e) => e.amountGramsOrPcs > 0)
+        .map((e) => e.canonicalKey)
+        .toSet();
     final initialSelected = recipe.ingredients
         .map((e) => e.canonicalKey)
         .where(ownedKeys.contains)
@@ -90,11 +114,13 @@ class CookingModeScreen extends ConsumerWidget {
       isScrollControlled: true,
       builder: (ctx) {
         final selectedKeys = {...initialSelected};
+        int? selectedRating = recipe.userRating;
+        bool isBookmarked = recipe.isBookmarked;
         return StatefulBuilder(
           builder: (ctx, setModalState) {
             final p = ctx.palette;
             return SafeArea(
-              child: Padding(
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 22),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -112,13 +138,103 @@ class CookingModeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Страву приготовано! Списати продукти?',
+                      context.l10n.cookingDoneTitle,
                       style: CrisperTypography.headlineSm(p.ink),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Crisper автоматично оновить залишки у холодильнику та додасть +${recipe.rescuedGrams} г до вашого Zero-Waste балансу.',
+                      context.l10n.cookingDoneBody(scaledRescuedGrams),
                       style: CrisperTypography.bodySm(p.muted),
+                    ),
+                    const SizedBox(height: 14),
+                    // Rate, save to favorites, or share recipe card
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: p.surfaceLow,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: p.border),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      context.l10n.cookingRateTitle,
+                                      style: CrisperTypography.titleMd(p.ink),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      context.l10n.cookingRateSubtitle,
+                                      style: CrisperTypography.bodySm(p.muted),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: context.l10n.recipesShareRecipe,
+                                onPressed: () => _shareRecipe(ctx, recipe),
+                                icon: Icon(
+                                  Icons.share_outlined,
+                                  color: p.ink,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: recipe.title,
+                                onPressed: () {
+                                  ref
+                                      .read(kitchenProvider.notifier)
+                                      .toggleBookmark(recipe.id);
+                                  setModalState(() {
+                                    isBookmarked = !isBookmarked;
+                                  });
+                                },
+                                icon: Icon(
+                                  isBookmarked
+                                      ? Icons.bookmark_rounded
+                                      : Icons.bookmark_border_rounded,
+                                  color: isBookmarked ? p.terracotta : p.ink,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: List.generate(5, (index) {
+                              final star = index + 1;
+                              final filled =
+                                  selectedRating != null && star <= selectedRating!;
+                              return IconButton(
+                                key: ValueKey('finish_star_$star'),
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () {
+                                  final next =
+                                      selectedRating == star ? null : star;
+                                  ref
+                                      .read(kitchenProvider.notifier)
+                                      .rateRecipe(recipe.id, next);
+                                  setModalState(() {
+                                    selectedRating = next;
+                                  });
+                                },
+                                icon: Icon(
+                                  filled
+                                      ? Icons.star_rounded
+                                      : Icons.star_border_rounded,
+                                  size: 32,
+                                  color: filled ? p.terracotta : p.muted,
+                                ),
+                              );
+                            }),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 12),
                     for (final ing in recipe.ingredients)
@@ -132,7 +248,7 @@ class CookingModeScreen extends ConsumerWidget {
                             style: CrisperTypography.titleMd(p.ink),
                           ),
                           subtitle: Text(
-                            'Використано: ${ing.scaledLabel(st.cookingServings, recipe.defaultServings)}',
+                            context.l10n.cookingUsed(ing.scaledLabel(st.cookingServings, recipe.defaultServings)),
                             style: CrisperTypography.bodySm(p.muted),
                           ),
                           onChanged: (v) {
@@ -161,7 +277,7 @@ class CookingModeScreen extends ConsumerWidget {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                'Смачного! Врятовано +${recipe.rescuedGrams} г продуктів, баланс оновлено.',
+                                context.l10n.cookingEnjoy(scaledRescuedGrams),
                               ),
                             ),
                           );
@@ -175,7 +291,7 @@ class CookingModeScreen extends ConsumerWidget {
                         ),
                         icon: const Icon(Icons.celebration_outlined, size: 19),
                         label: Text(
-                          'Завершити та оновити холодильник',
+                          context.l10n.cookingFinishUpdate,
                           style: CrisperTypography.labelLg(p.onPrimary),
                         ),
                       ),
@@ -195,6 +311,12 @@ class CookingModeScreen extends ConsumerWidget {
     final p = context.palette;
     final st = ref.watch(kitchenProvider);
     final recipe = st.activeRecipe;
+    final match = st.matchForRecipe(recipe);
+    final zeroWasteRating = (match.matchPercent / 10).round().clamp(1, 10);
+    final servingsFactor = recipe.defaultServings > 0
+        ? st.cookingServings / recipe.defaultServings
+        : 1.0;
+    final scaledRescuedGrams = (recipe.rescuedGrams * servingsFactor).round();
     final stepIdx = st.cookingStepIndex.clamp(0, recipe.steps.length - 1);
     final step = recipe.steps[stepIdx];
     final progress = (stepIdx + 1) / recipe.steps.length;
@@ -211,23 +333,30 @@ class CookingModeScreen extends ConsumerWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Icon(Icons.soup_kitchen_outlined, size: 18, color: p.primary),
-                const SizedBox(width: 6),
-                Text(
-                  'Режим Готування • Екран активний',
-                  style: CrisperTypography.labelMd(p.muted),
-                ),
-              ],
+            Expanded(
+              child: Row(
+                children: [
+                  Icon(Icons.soup_kitchen_outlined, size: 18, color: p.primary),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      context.l10n.cookingModeActive,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: CrisperTypography.labelMd(p.muted),
+                    ),
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(width: 6),
             TextButton.icon(
               style: TextButton.styleFrom(
                 visualDensity: VisualDensity.compact,
               ),
               onPressed: () => _showRecipeSwitcher(context, ref),
               icon: const Icon(Icons.swap_horiz_rounded, size: 17),
-              label: const Text('Інша страва'),
+              label: Text(context.l10n.cookingOtherDish),
             ),
           ],
         ),
@@ -257,6 +386,26 @@ class CookingModeScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: Material(
+                    color: p.card.withValues(alpha: 0.88),
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: () => _shareRecipe(context, recipe),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Icon(
+                          Icons.share_outlined,
+                          size: 19,
+                          color: p.ink,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -276,7 +425,7 @@ class CookingModeScreen extends ConsumerWidget {
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
-                              '🌿 Zero-Waste 10/10',
+                              '🌿 Zero-Waste $zeroWasteRating/10',
                               style: CrisperTypography.labelSm(Colors.white),
                             ),
                           ),
@@ -290,7 +439,7 @@ class CookingModeScreen extends ConsumerWidget {
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
-                              'Сезонне',
+                              context.l10n.cookingSeasonal,
                               style: CrisperTypography.labelSm(Colors.white),
                             ),
                           ),
@@ -329,26 +478,26 @@ class CookingModeScreen extends ConsumerWidget {
             children: [
               _CookingMetricCell(
                 icon: Icons.schedule_rounded,
-                value: '${recipe.cookMinutes} хв',
-                label: 'Загалом',
+                value: context.l10n.modelMinutes(recipe.cookMinutes),
+                label: context.l10n.cookingTotal,
                 valueColor: p.ink,
               ),
               _CookingMetricCell(
                 icon: Icons.local_fire_department_outlined,
                 value: '${recipe.caloriesPerServing}',
-                label: 'ккал / порт.',
+                label: context.l10n.cookingKcalPerServing,
                 valueColor: p.ink,
               ),
               _CookingMetricCell(
                 icon: Icons.savings_outlined,
-                value: '${recipe.rescuedGrams} г',
-                label: 'Врятовано',
+                value: context.l10n.storeGrams(scaledRescuedGrams),
+                label: context.l10n.cookingRescued,
                 valueColor: p.terracotta,
               ),
               _CookingMetricCell(
                 icon: Icons.soup_kitchen_outlined,
-                value: recipe.difficulty,
-                label: 'Рівень',
+                value: recipe.localizedDifficulty,
+                label: context.l10n.cookingLevel,
                 valueColor: p.ink,
               ),
             ],
@@ -369,7 +518,7 @@ class CookingModeScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Інгредієнти',
+                          context.l10n.cookingIngredients,
                           style: CrisperTypography.headlineSm(p.ink),
                         ),
                         InkWell(
@@ -383,8 +532,8 @@ class CookingModeScreen extends ConsumerWidget {
                                     e.canonicalKey,
                                   ),
                                 )
-                                ? '✓ Усе підготовлено (скинути)'
-                                : 'Відмічайте підготовлене • Усі ✓',
+                                ? context.l10n.cookingAllPrepared
+                                : context.l10n.cookingMarkPrepared,
                             style: CrisperTypography.bodySm(p.primary),
                           ),
                         ),
@@ -513,7 +662,7 @@ class CookingModeScreen extends ConsumerWidget {
                                             BorderRadius.circular(999),
                                       ),
                                       child: Text(
-                                        'ВИКОРИСТАТИ ТЕРМІНОВО',
+                                        context.l10n.cookingUseUrgently,
                                         style: CrisperTypography.labelSm(
                                           Colors.white,
                                         ).copyWith(fontSize: 9.5),
@@ -521,14 +670,14 @@ class CookingModeScreen extends ConsumerWidget {
                                     ),
                                     const SizedBox(height: 3),
                                     Text(
-                                      '⚠️ Залишилось: ${pItem.daysLeftBadge}',
+                                      context.l10n.cookingLeft(pItem.daysLeftBadge),
                                       style: CrisperTypography.bodySm(
                                         p.terracotta,
                                       ),
                                     ),
                                   ] else if (pItem != null) ...[
                                     Text(
-                                      '✓ Є в наявності • ${ing.prepNote}',
+                                      context.l10n.cookingInStock(ing.prepNote),
                                       style: CrisperTypography.bodySm(
                                         p.primary,
                                       ),
@@ -536,7 +685,7 @@ class CookingModeScreen extends ConsumerWidget {
                                   ] else ...[
                                     Text(
                                       ing.prepNote.isEmpty
-                                          ? 'Перевірте комору'
+                                          ? context.l10n.cookingCheckPantry
                                           : ing.prepNote,
                                       style: CrisperTypography.bodySm(p.muted),
                                     ),
@@ -575,7 +724,7 @@ class CookingModeScreen extends ConsumerWidget {
                         style: CrisperTypography.bodySm(p.muted),
                         children: [
                           TextSpan(
-                            text: 'З полички спецій: ',
+                            text: context.l10n.cookingSpiceShelf,
                             style: CrisperTypography.labelSm(p.ink),
                           ),
                           TextSpan(text: recipe.spiceShelfNote),
@@ -625,7 +774,7 @@ class CookingModeScreen extends ConsumerWidget {
                         children: [
                           Flexible(
                             child: Text(
-                              'Порада Су-шефа щодо замін',
+                              context.l10n.cookingSubstituteTip,
                               style: CrisperTypography.titleMd(p.ink),
                             ),
                           ),
@@ -640,7 +789,7 @@ class CookingModeScreen extends ConsumerWidget {
                               border: Border.all(color: p.border),
                             ),
                             child: Text(
-                              'Розумна комора',
+                              context.l10n.cookingSmartPantry,
                               style: CrisperTypography.labelSm(p.ink)
                                   .copyWith(fontSize: 10),
                             ),
@@ -684,25 +833,35 @@ class CookingModeScreen extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: p.terracotta,
-                          shape: BoxShape.circle,
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color: p.terracotta,
+                            shape: BoxShape.circle,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        'РЕЖИМ ФОКУСУ : КРОК ${stepIdx + 1} З ${recipe.steps.length}',
-                        style: CrisperTypography.labelSm(p.terracotta),
-                      ),
-                    ],
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            context.l10n.cookingFocusStep(
+                              stepIdx + 1,
+                              recipe.steps.length,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: CrisperTypography.labelSm(p.terracotta),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
-                    '${(progress * 100).round()}% завершено',
+                    context.l10n.cookingPercentDone((progress * 100).round()),
                     style: CrisperTypography.tabular(
                       p.ink,
                       fontSize: 12,
@@ -799,10 +958,10 @@ class CookingModeScreen extends ConsumerWidget {
                         Flexible(
                           child: Text(
                             st.timerSecondsLeft == 0
-                                ? 'Таймер завершено!'
+                                ? context.l10n.cookingTimerDone
                                 : step.hasEstimatedTimer
-                                    ? 'Орієнтовний час кроку (оцінка Crisper)'
-                                    : 'Рекомендований час за рецептом',
+                                    ? context.l10n.cookingTimerEstimated
+                                    : context.l10n.cookingTimerRecipe,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: CrisperTypography.labelMd(p.ink),
@@ -850,7 +1009,7 @@ class CookingModeScreen extends ConsumerWidget {
                               size: 20,
                             ),
                             label: Text(
-                              st.isTimerRunning ? 'Пауза' : 'Старт',
+                              st.isTimerRunning ? context.l10n.cookingPause : context.l10n.cookingStart,
                               style: CrisperTypography.labelLg(
                                 st.isTimerRunning ? Colors.white : p.ink,
                               ),
@@ -871,14 +1030,14 @@ class CookingModeScreen extends ConsumerWidget {
                               ),
                             ),
                             child: Text(
-                              '+ 1 хв',
+                              context.l10n.cookingPlusMinute,
                               style: CrisperTypography.labelMd(p.ink),
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         IconButton.outlined(
-                          tooltip: 'Скинути таймер',
+                          tooltip: context.l10n.cookingResetTimer,
                           onPressed: () => ref
                               .read(kitchenProvider.notifier)
                               .resetStepTimer(),
@@ -893,7 +1052,7 @@ class CookingModeScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Center(
                   child: Text(
-                    '← Свайп по картці вліво або вправо для зміни кроку →',
+                    context.l10n.cookingSwipeHint,
                     style: CrisperTypography.labelSm(p.muted).copyWith(
                       fontWeight: FontWeight.w500,
                       fontSize: 10.5,
@@ -937,8 +1096,8 @@ class CookingModeScreen extends ConsumerWidget {
             ),
             label: Text(
               isLastStep
-                  ? 'Завершити та списати продукти'
-                  : 'Наступний крок (Крок ${stepIdx + 2}: ${recipe.steps[stepIdx + 1].shortTitle})',
+                  ? context.l10n.cookingFinishDeduct
+                  : context.l10n.cookingNextStep(recipe.steps[stepIdx + 1].shortTitle, stepIdx + 2),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: CrisperTypography.labelLg(p.onPrimary),
@@ -961,8 +1120,8 @@ class CookingModeScreen extends ConsumerWidget {
                           .setCookingStep(stepIdx - 1)
                     : null,
                 icon: const Icon(Icons.arrow_back_rounded, size: 16),
-                label: const Text(
-                  'Попередній крок',
+                label: Text(
+                  context.l10n.cookingPrevStep,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -976,8 +1135,8 @@ class CookingModeScreen extends ConsumerWidget {
                 ),
                 onPressed: () => _openFinishDeductSheet(context, ref, recipe),
                 icon: const Icon(Icons.done_all_rounded, size: 16),
-                label: const Text(
-                  'Завершити готування',
+                label: Text(
+                  context.l10n.cookingFinish,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

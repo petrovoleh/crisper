@@ -1,7 +1,46 @@
+import '../l10n/l10n.dart';
 import '../models/kitchen_models.dart';
 
 class IngredientNormalizer {
   static const List<(List<String>, String)> _rules = [
+    (['тофу', 'tofu'], 'tofu'),
+    (
+      [
+        'вівсяне молок',
+        'кокосове молок',
+        'мигдальне молок',
+        'мигдалеве молок',
+        'соєве молок',
+        'рослинне молок',
+        'oat milk',
+        'coconut milk',
+        'almond milk',
+        'soy milk',
+        'plant milk',
+      ],
+      'plant_milk',
+    ),
+    (['арахісов', 'арахіс', 'peanut butter', 'peanut'], 'peanuts'),
+    (
+      [
+        'мигдал',
+        'волоськ',
+        'кеш\'ю',
+        'кешю',
+        'фундук',
+        'пекан',
+        'фісташк',
+        'горіх',
+        'almond',
+        'walnut',
+        'cashew',
+        'hazelnut',
+        'pecan',
+        'pistachio',
+        'nuts',
+      ],
+      'nuts',
+    ),
     (['кисломолоч', 'творог', 'домашній сир'], 'cottage_cheese'),
     (['пармезан', 'parmigiano', 'parmesan'], 'parmesan'),
     (['чеддер', 'cheddar'], 'cheddar'),
@@ -208,7 +247,7 @@ class IngredientNormalizer {
     if (_meatKeys.contains(key)) return true;
     final l = rawName.toLowerCase();
     return RegExp(
-      r'(?:курк|куряч|індич|ялович|телят|свинин|бекон|ковбас|сосиск|шинк|фарш)',
+      r'(?:курк|куряч|індич|ялович|телят|свинин|бекон|ковбас|сосиск|шинк|фарш|баранин|chicken|turkey|beef|veal|steak|pork|bacon|sausage|ham\b|mince|ground\s+meat|lamb)',
     ).hasMatch(l);
   }
 
@@ -216,20 +255,33 @@ class IngredientNormalizer {
     if (_fishSeafoodKeys.contains(key)) return true;
     final l = rawName.toLowerCase();
     return RegExp(
-      r'(?:лосос|сьомг|форел|риб|тунец|оселед|креветк|морепродукт|міді|кальмар)',
+      r'(?:лосос|сьомг|форел|риб|тунец|тунц|оселед|креветк|морепродукт|міді|кальмар|salmon|trout|tuna|cod|herring|fish|shrimp|prawn|seafood|mussel|squid)',
     ).hasMatch(l);
   }
 
   static bool containsGluten(String key, [String rawName = '']) {
     if (_glutenKeys.contains(key)) return true;
     final l = rawName.toLowerCase();
-    return RegExp(r'(?:борошн|пшенич|манк|макарон|паст|спагет|хліб|батон|лаваш)').hasMatch(l);
+    if (l.contains('без глютен') || l.contains('gluten-free') || l.contains('gluten free')) {
+      return false;
+    }
+    return RegExp(
+      r'(?:борошн|пшенич|манк|макарон|паст|спагет|пенне|фузіл|хліб|батон|лаваш|тортиль|flour|wheat|semolina|pasta|spaghetti|penne|noodle|bread|tortilla|pita)',
+    ).hasMatch(l);
   }
 
   static bool containsLactose(String key, [String rawName = '']) {
+    if (key == 'plant_milk' || key == 'tofu' || key == 'peanuts') return false;
     if (_dairyKeys.contains(key)) return true;
     final l = rawName.toLowerCase();
-    return RegExp(r'(?:молок|вершк|сметан|сир|творог|йогурт|кефір|масло вершк)').hasMatch(l);
+    if (RegExp(
+      r'(?:безлактоз|без\s+лактоз|lactose[- ]free|вівсяне\s+молок|кокосове\s+молок|мигдал\w*\s+молок|соєве\s+молок|oat\s+milk|coconut\s+milk|almond\s+milk|soy\s+milk|peanut\s+butter|арахісов\w*\s+масл|тофу|tofu)',
+    ).hasMatch(l)) {
+      return false;
+    }
+    return RegExp(
+      r'(?:молок|вершк|сметан|сир|творог|йогурт|кефір|масло\s+вершк|milk|cream|yogurt|yoghurt|cheese|kefir|butter|curd)',
+    ).hasMatch(l);
   }
 
   static bool isHighProtein(String key) => _highProteinKeys.contains(key);
@@ -243,13 +295,13 @@ class IngredientNormalizer {
     return switch (allergyCode) {
       'lactose' => containsLactose(canonicalKey, rawName),
       'gluten' => containsGluten(canonicalKey, rawName),
-      'eggs' => canonicalKey == 'eggs' || l.contains('яйц') || l.contains('жовт'),
-      'nuts' => l.contains('горіх') ||
-          l.contains('мигдал') ||
-          l.contains('арахіс') ||
-          l.contains('пекан') ||
-          l.contains('кеш\'ю') ||
-          l.contains('фундук'),
+      'eggs' => canonicalKey == 'eggs' ||
+          RegExp(r'(?:яйц|яєц|жовт|білк|egg|yolk)').hasMatch(l),
+      'nuts' => canonicalKey == 'nuts' ||
+          canonicalKey == 'peanuts' ||
+          RegExp(
+            r'(?:горіх|мигдал|арахіс|пекан|кеш\x27?ю|фундук|фісташк|волоськ|almond|peanut|walnut|cashew|hazelnut|pecan|pistachio|\bnuts?\b)',
+          ).hasMatch(l),
       'seafood' => isFishOrSeafood(canonicalKey, rawName),
       _ => false,
     };
@@ -313,64 +365,91 @@ class IngredientNormalizer {
   ) {
     final normalized = rawInput
         .replaceAllMapped(
-          RegExp(r'(?<![а-яіїєґa-z])(пів\s*кіло|півкіло)(?![а-яіїєґa-z])', caseSensitive: false),
+          RegExp(
+            r'(?<![а-яіїєґa-z])(пів\s*кіло|півкіло|half\s+a\s+kilo)(?![а-яіїєґa-z])',
+            caseSensitive: false,
+          ),
           (_) => '500 г',
         )
         .replaceAllMapped(
-          RegExp(r'(?<![а-яіїєґa-z])(один|одна|одне|одну)(?=\s+[а-яіїєґa-z])', caseSensitive: false),
+          RegExp(
+            r'(?<![а-яіїєґa-z])(один|одна|одне|одну|one)(?=\s+[а-яіїєґa-z])',
+            caseSensitive: false,
+          ),
           (_) => '1',
         )
         .replaceAllMapped(
-          RegExp(r'(?<![а-яіїєґa-z])(два|дві|пару)(?=\s+[а-яіїєґa-z])', caseSensitive: false),
+          RegExp(
+            r'(?<![а-яіїєґa-z])(два|дві|пару|two|couple\s+of)(?=\s+[а-яіїєґa-z])',
+            caseSensitive: false,
+          ),
           (_) => '2',
         )
         .replaceAllMapped(
-          RegExp(r'(?<![а-яіїєґa-z])(три)(?=\s+[а-яіїєґa-z])', caseSensitive: false),
+          RegExp(
+            r'(?<![а-яіїєґa-z])(три|three)(?=\s+[а-яіїєґa-z])',
+            caseSensitive: false,
+          ),
           (_) => '3',
         )
         .replaceAllMapped(
-          RegExp(r'(?<![а-яіїєґa-z])(чотири)(?=\s+[а-яіїєґa-z])', caseSensitive: false),
+          RegExp(
+            r'(?<![а-яіїєґa-z])(чотири|four)(?=\s+[а-яіїєґa-z])',
+            caseSensitive: false,
+          ),
           (_) => '4',
         )
         .replaceAllMapped(
-          RegExp(r'(?<![а-яіїєґa-z])(п\x27ять|пять)(?=\s+[а-яіїєґa-z])', caseSensitive: false),
+          RegExp(
+            r'(?<![а-яіїєґa-z])(п\x27ять|пять|five)(?=\s+[а-яіїєґa-z])',
+            caseSensitive: false,
+          ),
           (_) => '5',
         );
 
     final parts = normalized
-        .replaceAll(RegExp(r'^(?:додай|додати|купив|купила)\s+', caseSensitive: false), '')
-        .split(RegExp(r'[,;\n]+|\s+(?:та|і|й)\s+'))
+        .replaceAllMapped(RegExp(r'(\d),(\d)'), (m) => '${m[1]}.${m[2]}')
+        .replaceAll(
+          RegExp(
+            r'^(?:додай|додати|купив|купила|add|bought)\s+',
+            caseSensitive: false,
+          ),
+          '',
+        )
+        .split(RegExp(r'[,;\n]+|\s+(?:та|і|й|and)\s+', caseSensitive: false))
         .map((s) => s.trim())
         .where((s) => s.length >= 2)
         .toList();
 
     final ts = DateTime.now().millisecondsSinceEpoch;
     final out = <PantryItem>[];
+    const unitRx = r'(кг|kg|г|гр|g|gr|мл|ml|л|l|шт\.?|pcs?|уп\.?|packs?)';
     for (int i = 0; i < parts.length; i++) {
       final chunk = parts[i];
       double amount = 1;
       String unit = 'шт';
       String name = chunk;
 
-      // Pattern A: "200 г сиру фета" or "2 авокадо"
+      // Pattern A: "200 г сиру фета" or "2 avocados" or "300 g chicken"
       final lead = RegExp(
-        r'^(\d+(?:[.,]\d+)?)\s*(кг|г|гр|мл|л|шт\.?|уп\.?)?\s+(.+)$',
+        '^(\\d+(?:[.,]\\d+)?)\\s*$unitRx?\\s+(.+)\$',
         caseSensitive: false,
       ).firstMatch(chunk);
 
-      // Pattern B: "сир фета 200 г" or "молоко 1 л"
+      // Pattern B: "сир фета 200 г" or "milk 1 l"
       final trail = RegExp(
-        r'^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(кг|г|гр|мл|л|шт\.?|уп\.?)?$',
+        '^(.+?)\\s+(\\d+(?:[.,]\\d+)?)\\s*$unitRx?\$',
         caseSensitive: false,
       ).firstMatch(chunk);
 
       if (lead != null) {
         amount = double.tryParse(lead.group(1)!.replaceAll(',', '.')) ?? 1;
-        unit = _normalizeQuickUnit(lead.group(2), amount);
-        if (lead.group(2)?.toLowerCase() == 'кг') {
+        final rawU = lead.group(2)?.toLowerCase();
+        unit = _normalizeQuickUnit(rawU, amount);
+        if (rawU == 'кг' || rawU == 'kg') {
           amount *= 1000;
           unit = 'г';
-        } else if (lead.group(2)?.toLowerCase() == 'л') {
+        } else if (rawU == 'л' || rawU == 'l') {
           amount *= 1000;
           unit = 'мл';
         }
@@ -378,18 +457,21 @@ class IngredientNormalizer {
       } else if (trail != null) {
         name = trail.group(1)!.trim();
         amount = double.tryParse(trail.group(2)!.replaceAll(',', '.')) ?? 1;
-        unit = _normalizeQuickUnit(trail.group(3), amount);
-        if (trail.group(3)?.toLowerCase() == 'кг') {
+        final rawU = trail.group(3)?.toLowerCase();
+        unit = _normalizeQuickUnit(rawU, amount);
+        if (rawU == 'кг' || rawU == 'kg') {
           amount *= 1000;
           unit = 'г';
-        } else if (trail.group(3)?.toLowerCase() == 'л') {
+        } else if (rawU == 'л' || rawU == 'l') {
           amount *= 1000;
           unit = 'мл';
         }
       } else {
         // Default sensible amount/unit when user only named the item ("молоко, шпинат, сир фета")
         final keyGuess = canonicalize(name, existingPantry);
-        if (keyGuess == 'milk' || keyGuess == 'kefir') {
+        if (keyGuess == 'milk' ||
+            keyGuess == 'plant_milk' ||
+            keyGuess == 'kefir') {
           amount = 900;
           unit = 'мл';
         } else if (keyGuess == 'heavy_cream' || keyGuess == 'olive_oil') {
@@ -426,10 +508,10 @@ class IngredientNormalizer {
           canonicalKey: key,
           amountGramsOrPcs: amount,
           unit: unit,
-          detailNote: 'Швидке додавання',
+          detailNote: L10n.current.sheetsHomeSupply,
           category: cat,
           daysLeft: days,
-          addedLabel: 'Дод: сьогодні',
+          addedLabel: L10n.current.storeAddedToday,
         ),
       );
     }
@@ -441,9 +523,9 @@ class IngredientNormalizer {
       return amount >= 30 ? 'г' : 'шт';
     }
     final l = raw.toLowerCase().replaceAll('.', '');
-    if (l == 'гр' || l == 'г') return 'г';
-    if (l == 'мл') return 'мл';
-    if (l == 'уп') return 'уп';
+    if (l == 'гр' || l == 'г' || l == 'g' || l == 'gr') return 'г';
+    if (l == 'мл' || l == 'ml') return 'мл';
+    if (l == 'уп' || l == 'pack' || l == 'packs') return 'уп';
     return 'шт';
   }
 }

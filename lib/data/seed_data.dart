@@ -1,4 +1,5 @@
 import '../models/kitchen_models.dart';
+import 'curated_recipes/curated_catalog.dart';
 
 class SeedData {
   static List<PantryItem> initialPantry() => const [
@@ -165,12 +166,15 @@ class SeedData {
         ),
       ];
 
-  static List<Recipe> initialRecipes() => const [
-        Recipe(
+  static List<Recipe> initialRecipes() => [
+        const Recipe(
           id: 'r_spinach_pasta',
           title: 'Тепла паста з тушкованим шпинатом, томатами чері та пармезаном',
+          titleEn: 'Warm Penne Pasta with Sautéed Spinach, Cherry Tomatoes, and Parmesan',
           description:
               'Швидка середземноморська вечеря на один сотейник. Солодкі томати розкривають сік, а пармезан огортає кожен завиток пасти кремовою текстурою.',
+          descriptionEn:
+              'Quick 20-minute one-skillet Mediterranean dinner. Sweet cherry tomatoes burst with rich juices while grated parmesan coats every pasta quill in velvety creaminess.',
           cookMinutes: 20,
           difficulty: 'Легко',
           defaultServings: 2,
@@ -178,90 +182,133 @@ class SeedData {
           rescuedGrams: 120,
           imageAsset: 'assets/images/img_01.jpg',
           tags: ['vegetarian', 'dinner', 'lunch', 'quick'],
+          authorHandle: 'klopotenko.com',
+          sourceUrl: 'https://klopotenko.com/pasta-zi-shpinatom/',
           spiceShelfNote:
               'Оливкова олія холодного віджиму (2 ст. л.), 2 зубчики часнику, пластівці чилі за смаком, морська сіль.',
+          spiceShelfNoteEn:
+              'Extra virgin olive oil (2 tbsp), 2 garlic cloves, chili flakes to taste, sea salt.',
           sousChefAdvice:
               'Немає витриманого пармезану? Замість нього чудово підійде грецька фета або шматочок зрілого чеддеру з вашої молочної полички. Солоність сиру підкреслить солодкість томатів!',
+          sousChefAdviceEn:
+              'No parmesan on hand? Greek feta or sharp cheddar from your cheese drawer makes a fantastic savory substitute that highlights the sweetness of the tomatoes!',
           ingredients: [
             RecipeIngredient(
               name: 'Паста пенне',
+              nameEn: 'Penne pasta',
               canonicalKey: 'pasta',
               baseAmount: 180,
               unit: 'г',
               prepNote: 'Є в наявності у запасах',
+              prepNoteEn: 'Pantry staple',
             ),
             RecipeIngredient(
               name: 'Свіжий шпинат',
+              nameEn: 'Fresh spinach',
               canonicalKey: 'spinach',
               baseAmount: 120,
               unit: 'г',
               prepNote: 'Промитий та обсушений',
+              prepNoteEn: 'Washed and patted dry',
             ),
             RecipeIngredient(
               name: 'Томати чері',
+              nameEn: 'Cherry tomatoes',
               canonicalKey: 'cherry_tomatoes',
               baseAmount: 150,
               unit: 'г',
               prepNote: 'Розрізані навпіл для соковитості',
+              prepNoteEn: 'Halved for juiciness',
             ),
             RecipeIngredient(
               name: 'Пармезан',
+              nameEn: 'Parmesan cheese',
               canonicalKey: 'parmesan',
               baseAmount: 30,
               unit: 'г',
               prepNote: 'Дрібно натертий',
+              prepNoteEn: 'Finely grated',
               substituteKey: 'cheddar',
+              substituteTip: 'Можна замінити на чеддер або бринзу.',
+              substituteTipEn: 'Can be replaced with sharp cheddar or feta.',
             ),
           ],
           steps: [
             CookingStep(
               shortTitle: 'Підготовка та паста',
+              shortTitleEn: 'Boiling penne',
               instruction:
                   'Відваріть пасту пенне у підсоленій киплячій воді до стану al dente. Збережіть пів склянки води від варіння.',
+              instructionEn:
+                  'Boil penne pasta in salted water until al dente. Reserve half a cup of starchy pasta water.',
               detailTip:
                   'Крохмальна вода допоможе утворити шовковисту емульсію з оливковою олією та пармезаном.',
+              detailTipEn:
+                  'Starchy cooking water binds olive oil and parmesan into a glossy, velvety emulsion.',
               heatLabel: 'Сильний вогонь',
+              heatLabelEn: 'High heat',
               timerSeconds: 540,
               stepImageAsset: 'assets/images/img_11.jpg',
             ),
             CookingStep(
               shortTitle: 'Томати та часник',
+              shortTitleEn: 'Blistering tomatoes & garlic',
               instruction:
                   'Опустіть томати чері та подрібнений часник у розігріту олію. Тушкуйте до появи соку.',
+              instructionEn:
+                  'Add halved cherry tomatoes and minced garlic to shimmering hot oil. Sauté until skins burst and release juice.',
               detailTip:
                   'Притисніть томати лопаткою, щоб вони тріснули та утворили ароматний соус разом із часником і дрібкою чилі.',
+              detailTipEn:
+                  'Gently press tomatoes with a spatula so they burst into aromatic sauce with garlic and chili flakes.',
               heatLabel: 'Середній вогонь',
+              heatLabelEn: 'Medium heat',
               timerSeconds: 225,
               stepImageAsset: 'assets/images/img_12.jpg',
             ),
             CookingStep(
               shortTitle: 'Паста та Шпинат',
+              shortTitleEn: 'Tossing pasta & spinach',
               instruction:
                   'Додайте відварену пасту, свіжий шпинат і 3 ст. л. води від пасти. Перемішуйте, доки шпинат ніжно зів\'яне.',
+              instructionEn:
+                  'Add boiled pasta, fresh spinach leaves, and 3 tbsp pasta water. Toss gently until spinach wilts tenderly.',
               detailTip:
                   'Шпинат готується буквально за 60 секунд від тепла пасти — не перетримайте, щоб зберегти яскравий смарагдовий колір.',
+              detailTipEn:
+                  'Spinach wilts in 60 seconds from the heat of the pasta alone — keep it bright green and tender.',
               heatLabel: 'Слабкий вогонь',
+              heatLabelEn: 'Low heat',
               timerSeconds: 90,
               stepImageAsset: 'assets/images/img_05.jpg',
             ),
             CookingStep(
               shortTitle: 'Фінальна подача з пармезаном',
+              shortTitleEn: 'Finishing with parmesan',
               instruction:
                   'Зніміть сотейник з вогню, всипте натертий пармезан, свіжий базилік та інтенсивно перемішайте до кремовості.',
+              instructionEn:
+                  'Remove skillet from heat, stir in grated parmesan and fresh basil, tossing vigorously until creamy.',
               detailTip:
                   'Подавайте одразу у теплих тарілках, скропивши краплею Extra Virgin оливкової олії.',
+              detailTipEn:
+                  'Serve immediately in warm bowls, drizzled with a touch of Extra Virgin olive oil.',
               heatLabel: 'Без вогню',
+              heatLabelEn: 'Off heat',
               timerSeconds: 90,
               isTimerEstimated: true,
               stepImageAsset: 'assets/images/img_01.jpg',
             ),
           ],
         ),
-        Recipe(
+        const Recipe(
           id: 'r_chicken_zucchini',
           title: 'Куряче філе у вершково-базиліковому соусі з цукіні гриль',
+          titleEn: 'Pan-Seared Creamy Basil Chicken with Grilled Zucchini',
           description:
               'Соковите золотисте філе на пательні в ніжному трав\'яному соусі зі стрічками молодого цукіні гриль.',
+          descriptionEn:
+              'Golden pan-seared chicken breast medallions in fragrant herb cream sauce served with ribbons of blistered grilled zucchini.',
           cookMinutes: 25,
           difficulty: 'Середньо',
           defaultServings: 2,
@@ -269,91 +316,128 @@ class SeedData {
           rescuedGrams: 260,
           imageAsset: 'assets/images/img_02.jpg',
           tags: ['highProtein', 'glutenFree', 'dinner', 'lunch', 'quick'],
+          authorHandle: 'klopotenko.com',
+          sourceUrl: 'https://klopotenko.com/kuryache-file-z-tsukini/',
           sousChefAdvice:
               'Замість вершків використайте 3 ст. л. грецького йогурту, який вже є на верхній полиці вашого холодильника!',
+          sousChefAdviceEn:
+              'Instead of heavy cream, spoon in 3 tbsp Greek yogurt from your top fridge shelf for an equally velvety, light sauce!',
           ingredients: [
             RecipeIngredient(
               name: 'Куряче філе',
+              nameEn: 'Chicken breast fillet',
               canonicalKey: 'chicken_fillet',
               baseAmount: 350,
               unit: 'г',
               prepNote: 'Нарізане медальйонами',
+              prepNoteEn: 'Sliced into medallions',
             ),
             RecipeIngredient(
               name: 'Цукіні',
+              nameEn: 'Young zucchini',
               canonicalKey: 'zucchini',
               baseAmount: 250,
               unit: 'г',
               prepNote: 'Тонкі поздовжні слайси',
+              prepNoteEn: 'Thin ribbons',
             ),
             RecipeIngredient(
               name: 'Базилік',
+              nameEn: 'Fresh basil',
               canonicalKey: 'basil',
               baseAmount: 25,
               unit: 'г',
               prepNote: 'Свіже листя',
+              prepNoteEn: 'Fresh leaves',
             ),
             RecipeIngredient(
               name: 'Часник',
+              nameEn: 'Garlic',
               canonicalKey: 'garlic',
               baseAmount: 2,
               unit: 'шт',
               prepNote: 'Зубчики, дрібно посічені',
+              prepNoteEn: 'Minced cloves',
             ),
             RecipeIngredient(
               name: 'Пармезан',
+              nameEn: 'Parmesan cheese',
               canonicalKey: 'parmesan',
               baseAmount: 25,
               unit: 'г',
               prepNote: 'Дрібно натертий у соус',
+              prepNoteEn: 'Finely grated',
             ),
             RecipeIngredient(
               name: 'Вершки 20%',
+              nameEn: 'Heavy cream 20%',
               canonicalKey: 'heavy_cream',
               baseAmount: 120,
               unit: 'мл',
               prepNote: 'Кімнатної температури',
+              prepNoteEn: 'Room temperature',
               substituteKey: 'greek_yogurt',
               substituteTip:
                   'Замість вершків використайте 3 ст. л. грецького йогурту, який вже є на верхній полиці вашого холодильника!',
+              substituteTipEn:
+                  'Use 3 tbsp Greek yogurt from your pantry as a lighter velvety alternative!',
             ),
           ],
           steps: [
             CookingStep(
               shortTitle: 'Обсмаження курячого філе',
+              shortTitleEn: 'Searing chicken breast',
               instruction:
                   'Приправте філе сіллю та перцем. Обсмажте на розігрітій пательні до рум\'яної скоринки з обох боків.',
+              instructionEn:
+                  'Season chicken with salt and pepper. Sear in a hot skillet until golden brown on both sides.',
               detailTip: 'Не перевертайте філе перші 4 хвилини для ідеальної карамелізації.',
+              detailTipEn: 'Do not flip chicken for the first 4 minutes for deep golden caramelization.',
               heatLabel: 'Середньо-сильний',
+              heatLabelEn: 'Medium-high',
               timerSeconds: 420,
               stepImageAsset: 'assets/images/img_02.jpg',
             ),
             CookingStep(
               shortTitle: 'Цукіні гриль',
+              shortTitleEn: 'Grilling zucchini ribbons',
               instruction:
                   'На тій же пательні швидко підрум\'яньте стрічки молодого цукіні по 1.5 хвилини з кожного боку.',
+              instructionEn:
+                  'In the same skillet, quickly sear zucchini ribbons for 1.5 minutes per side.',
               detailTip: 'Цукіні мають залишитися пружними всередині.',
+              detailTipEn: 'Keep zucchini tender-crisp in the center.',
               heatLabel: 'Сильний вогонь',
+              heatLabelEn: 'High heat',
               timerSeconds: 180,
               stepImageAsset: 'assets/images/img_07.jpg',
             ),
             CookingStep(
               shortTitle: 'Вершково-базиліковий соус',
+              shortTitleEn: 'Herb cream reduction',
               instruction:
                   'Зменште вогонь, додайте часник, грецький йогурт (або вершки), натертий пармезан та подрібнений базилік. Поверніть курку на 2 хв.',
+              instructionEn:
+                  'Reduce heat, add garlic, cream or yogurt, grated parmesan, and chopped basil. Return chicken and warm 2 minutes.',
               detailTip:
                   'Якщо готуєте з грецьким йогуртом — додавайте його на мінімальному вогні, щоб соус був оксамитовим.',
+              detailTipEn:
+                  'If using Greek yogurt, keep burner on low heat to keep the sauce smooth and velvety.',
               heatLabel: 'Мінімальний вогонь',
+              heatLabelEn: 'Low heat',
               timerSeconds: 120,
               stepImageAsset: 'assets/images/img_09.jpg',
             ),
           ],
         ),
-        Recipe(
+        const Recipe(
           id: 'r_spinach_frittata',
           title: 'Сніданкова фріттата зі шпинатом та чеддером',
+          titleEn: 'Breakfast Spinach and Cheddar Frittata',
           description:
               'Ситний варіант для повільного ранку або легкої вечері. Допомагає утилізувати залишки шпинату та будь-які сирні шматочки.',
+          descriptionEn:
+              'Hearty open omelette packed with wilted green spinach and sharp melted cheddar for a slow morning or light dinner.',
           cookMinutes: 15,
           difficulty: 'Дуже просто',
           defaultServings: 3,
@@ -361,83 +445,117 @@ class SeedData {
           rescuedGrams: 180,
           imageAsset: 'assets/images/img_03.jpg',
           tags: ['vegetarian', 'glutenFree', 'highProtein', 'breakfast', 'quick'],
+          authorHandle: 'klopotenko.com',
+          sourceUrl: 'https://klopotenko.com/fritata-zi-shpinatom/',
           sousChefAdvice:
               'Замість вершкового масла змастіть чавунну пательню 1 ст. л. оливкової олії та додайте ложку грецького йогурту прямо у яєчну суміш для пишності!',
+          sousChefAdviceEn:
+              'Whisk a tablespoon of Greek yogurt directly into the eggs — it creates an exceptionally fluffy, soufflé-like puff!',
           ingredients: [
             RecipeIngredient(
               name: 'Яйця (4 шт)',
+              nameEn: 'Fresh eggs (4 pcs)',
               canonicalKey: 'eggs',
               baseAmount: 4,
               unit: 'шт',
               prepNote: 'Злегка збиті вінчиком',
+              prepNoteEn: 'Whisked lightly',
             ),
             RecipeIngredient(
               name: 'Шпинат свіжий',
+              nameEn: 'Fresh spinach',
               canonicalKey: 'spinach',
               baseAmount: 80,
               unit: 'г',
               prepNote: 'Крупно порваний руками',
+              prepNoteEn: 'Coarsely torn',
             ),
             RecipeIngredient(
               name: 'Чеддер',
+              nameEn: 'Sharp cheddar',
               canonicalKey: 'cheddar',
               baseAmount: 70,
               unit: 'г',
               prepNote: 'Натертий на крупній тертці',
+              prepNoteEn: 'Coarsely grated',
             ),
             RecipeIngredient(
               name: 'Грецький йогурт',
+              nameEn: 'Greek yogurt',
               canonicalKey: 'greek_yogurt',
               baseAmount: 45,
               unit: 'г',
               prepNote: 'Для ніжної суфле-текстури',
+              prepNoteEn: 'For fluffy texture',
             ),
             RecipeIngredient(
               name: 'Вершкове масло',
+              nameEn: 'Butter',
               canonicalKey: 'butter',
               baseAmount: 15,
               unit: 'г',
               prepNote: 'Для змащування пательні',
+              prepNoteEn: 'For greasing skillet',
               substituteKey: 'olive_oil',
               substituteTip:
                   'Замість вершкового масла чудово підійде 1 ст. л. вашої оливкової олії Extra Virgin.',
+              substituteTipEn:
+                  'Extra virgin olive oil works equally well for greasing.',
             ),
           ],
           steps: [
             CookingStep(
               shortTitle: 'Яєчно-сирна основа',
+              shortTitleEn: 'Whisking egg custard',
               instruction:
                   'Збийте фермерські яйця з ложкою грецького йогурту, дрібкою солі та половиною тертого чеддеру.',
+              instructionEn:
+                  'Whisk eggs with a spoonful of Greek yogurt, sea salt, and half the grated cheddar.',
               detailTip: 'Не збивайте в піну — лише об\'єднайте жовтки та білки.',
+              detailTipEn: 'Do not froth into foam; just integrate whites and yolks gently.',
               heatLabel: 'Підготовка',
+              heatLabelEn: 'Prep',
               timerSeconds: 120,
               isTimerEstimated: true,
             ),
             CookingStep(
               shortTitle: 'Припускання шпинату',
+              shortTitleEn: 'Wilting spinach',
               instruction:
                   'Розігрійте пательню з краплею олії, викладіть свіжий шпинат на 1 хвилину до зменшення об\'єму.',
+              instructionEn:
+                  'Heat pan with a drop of oil, sauté fresh spinach for 1 minute until wilted.',
               detailTip: 'Зайва волога має випаруватись перед заливанням яєць.',
+              detailTipEn: 'Let excess moisture evaporate before pouring eggs.',
               heatLabel: 'Середній вогонь',
+              heatLabelEn: 'Medium heat',
               timerSeconds: 60,
               stepImageAsset: 'assets/images/img_05.jpg',
             ),
             CookingStep(
               shortTitle: 'Томління під кришкою',
+              shortTitleEn: 'Covered skillet baking',
               instruction:
                   'Влийте яєчну суміш, посипте рештою чеддеру, накрийте кришкою і готуйте на слабкому вогні до пружної серединки.',
+              instructionEn:
+                  'Pour in egg mixture, scatter remaining cheddar, cover tightly, and cook on low heat until center is set.',
               detailTip: 'Дайте фріттаті відпочити 2 хвилини перед нарізанням.',
+              detailTipEn: 'Rest 2 minutes before slicing into triangles.',
               heatLabel: 'Слабкий вогонь',
+              heatLabelEn: 'Low heat',
               timerSeconds: 360,
               stepImageAsset: 'assets/images/img_03.jpg',
             ),
           ],
         ),
-        Recipe(
+        const Recipe(
           id: 'r_roasted_broccoli_bowl',
           title: 'Теплий середземноморський боул з броколі, перцем та йогуртовим соусом',
+          titleEn: 'Warm Mediterranean Bowl with Roasted Broccoli and Garlic Yogurt',
           description:
               'Запечені до карамельних країв суцвіття броколі та солодкий перець на подушці з пряного часникового грецького йогурту.',
+          descriptionEn:
+              'Charred sweet broccoli florets and roasted bell peppers served over a bed of cool spiced garlic Greek yogurt.',
           cookMinutes: 22,
           difficulty: 'Легко',
           defaultServings: 2,
@@ -445,60 +563,83 @@ class SeedData {
           rescuedGrams: 300,
           imageAsset: 'assets/images/img_08.jpg',
           tags: ['vegetarian', 'glutenFree', 'dinner', 'lunch', 'quick'],
+          authorHandle: 'klopotenko.com',
+          sourceUrl: 'https://klopotenko.com/teplyj-salat-z-brokoli/',
           sousChefAdvice:
               'Ідеальний рецепт для 100% порятунку відкритої баночки грецького йогурту сьогодні!',
+          sousChefAdviceEn:
+              'The ideal recipe to rescue an open jar of Greek yogurt today!',
           ingredients: [
             RecipeIngredient(
               name: 'Броколі суцвіття',
+              nameEn: 'Broccoli florets',
               canonicalKey: 'broccoli',
               baseAmount: 300,
               unit: 'г',
               prepNote: 'Розділені на дрібні суцвіття',
+              prepNoteEn: 'Divided into bite-sized florets',
             ),
             RecipeIngredient(
               name: 'Перець солодкий',
+              nameEn: 'Sweet bell pepper',
               canonicalKey: 'bell_pepper',
               baseAmount: 200,
               unit: 'г',
               prepNote: 'Нарізаний смужками',
+              prepNoteEn: 'Sliced into ribbons',
             ),
             RecipeIngredient(
               name: 'Грецький йогурт',
+              nameEn: 'Greek yogurt',
               canonicalKey: 'greek_yogurt',
               baseAmount: 150,
               unit: 'г',
               prepNote: 'Охолоджений для соусу',
+              prepNoteEn: 'Chilled for dipping bed',
             ),
             RecipeIngredient(
               name: 'Часник',
+              nameEn: 'Garlic',
               canonicalKey: 'garlic',
               baseAmount: 1,
               unit: 'шт',
               prepNote: 'Зубчик натертий у йогурт',
+              prepNoteEn: 'Minced clove',
             ),
           ],
           steps: [
             CookingStep(
               shortTitle: 'Карамелізація овочів',
+              shortTitleEn: 'Sautéing vegetables',
               instruction:
                   'Обсмажте броколі та солодкий перець на сильній пательні з оливковою олією до золотистих підпалин.',
+              instructionEn:
+                  'Sear broccoli florets and bell peppers in shimmering olive oil over high heat until charred on edges.',
               detailTip: 'Не накривайте кришкою, щоб овочі залишились хрумкими (crisp-tender).',
+              detailTipEn: 'Do not cover so vegetables retain their crisp-tender snap.',
               heatLabel: 'Сильний вогонь',
+              heatLabelEn: 'High heat',
               timerSeconds: 480,
               stepImageAsset: 'assets/images/img_10.jpg',
             ),
             CookingStep(
               shortTitle: 'Пряна йогуртова подушка',
+              shortTitleEn: 'Garlic yogurt bed',
               instruction:
                   'Змішайте грецький йогурт із натертим часником, дрібкою солі та свіжим базиліком. Розподіліть по тарілці й викладіть гарячі овочі зверху.',
+              instructionEn:
+                  'Stir Greek yogurt with crushed garlic, sea salt, and fresh basil. Spread across shallow bowls and heap hot vegetables on top.',
               detailTip: 'Контраст холодного йогурту й гарячих овочів створює ресторанну подачу.',
+              detailTipEn: 'The contrast of cool yogurt and steaming blistered vegetables delivers restaurant elegance.',
               heatLabel: 'Подача',
+              heatLabelEn: 'Serve',
               timerSeconds: 90,
               isTimerEstimated: true,
               stepImageAsset: 'assets/images/img_04.jpg',
             ),
           ],
         ),
+        ...curatedCatalog,
       ];
 
   static List<RescuedItemLog> initialRescuedLogs() => const [

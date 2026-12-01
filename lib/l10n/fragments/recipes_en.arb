@@ -1,0 +1,113 @@
+{
+  "@@locale": "en",
+  "recipesAiCreated": "AI Sous-Chef created for you: “{title}”!",
+  "@recipesAiCreated": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "recipesSmartMatch": "SMART MATCH",
+  "recipesPlan": "Plan",
+  "recipesHeadline": "What to cook today?",
+  "recipesFoundSummary": "{count, plural, =1{Found 1 recipe} other{Found {count} recipes}} from your {pantryCount} available ingredients.",
+  "@recipesFoundSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "pantryCount": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportTitle": "Import videos from TikTok, Reels and YouTube",
+  "recipesImportSubtitle": "Paste a link — we’ll turn the video into a step-by-step recipe",
+  "recipesPasteLink": "Paste a link from TikTok / Reels",
+  "recipesWatchExpiry": "Mind the expiry dates",
+  "recipesUseAsap": "{items} should be used as soon as possible",
+  "@recipesUseAsap": {
+    "placeholders": {
+      "items": {}
+    }
+  },
+  "recipesAnd": " and ",
+  "recipesNow": "{label} • Now",
+  "@recipesNow": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "recipesEmptyTitle": "Nothing in this category yet",
+  "recipesEmptyBody": "Try another filter, save a favorite dish or import a recipe from TikTok / Reels.",
+  "recipesUniqueTitle": "Want something unique?",
+  "recipesUniqueBody": "AI will create a personal dish using just the leftovers in your fridge — no trip to the store needed.",
+  "recipesAiComposing": "AI Sous-Chef is composing a dish...",
+  "recipesAiGenerate": "Generate a signature recipe from the AI Sous-Chef",
+  "recipesAiSpeed": "⚡ Generation takes just 1–3 seconds",
+  "recipesFullMatch": "100% from your products",
+  "recipesPartialMatch": "{percent}% match ({owned} of {total} available)",
+  "@recipesPartialMatch": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "owned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesRescues": "⚠️ Rescues: {items}",
+  "@recipesRescues": {
+    "placeholders": {
+      "items": {}
+    }
+  },
+  "recipesActions": "Recipe actions",
+  "recipesLinkCopied": "Link to the original video copied!",
+  "recipesDeleted": "Recipe “{title}” deleted.",
+  "@recipesDeleted": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "recipesCopyLink": "Copy link",
+  "recipesDelete": "Delete recipe",
+  "recipesServings": "{count, plural, =1{1 serving} other{{count} servings}}",
+  "@recipesServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesZeroWaste": "ZERO WASTE",
+  "recipesPantryAnalysis": "PANTRY ANALYSIS:",
+  "recipesMissingChip": "✕ {name} (+ list)",
+  "@recipesMissingChip": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "recipesAddedToShopping": "“{name}” added to the Smart shopping list!",
+  "@recipesAddedToShopping": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "recipesAiTip": "AI Sous-Chef tip",
+  "recipesAllInFridge": "All in your fridge",
+  "recipesAiSubstitute": "AI Sous-Chef has a substitute",
+  "recipesToBuy": "To buy: {count} ingr.",
+  "@recipesToBuy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesCook": "Cook",
+  "recipesView": "View"
+}

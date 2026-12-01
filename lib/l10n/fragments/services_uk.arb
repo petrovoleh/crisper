@@ -1,0 +1,8 @@
+{
+  "@@locale": "uk",
+  "svcDefaultProduct": "Продукт",
+  "svcAiScan": "AI Скан",
+  "svcBarcodeScan": "Штрих-код {code}",
+  "svcDefaultImportedRecipe": "Імпортований рецепт",
+  "svcImportedFromWeb": "Імпортовано з кулінарного сайту."
+}

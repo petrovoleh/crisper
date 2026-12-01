@@ -1,8 +1,686 @@
 {
   "@@locale": "en",
+  "balanceAddToShoppingTitle": "Add to shopping list",
+  "balanceProductName": "Product name",
+  "balanceProductHint": "E.g.: Cream 20% or Mustard",
+  "balanceQuantity": "Quantity",
+  "balanceUnit": "Unit",
+  "balanceCategory": "Category",
+  "balanceAddToList": "Add to list",
+  "balanceTitle": "Your cooking balance",
+  "balanceMenu7Days": "7-day menu",
+  "balanceIndex": "ZERO-WASTE INDEX",
+  "balanceEcoImpact": "Kitchen eco-impact",
+  "balanceTopCooks": "↗ Top 5% of cooks",
+  "balanceLabel": "BALANCE",
+  "balanceRescuedFromBin": "Rescued from the bin",
+  "balanceKgFood": "KG of food",
+  "balanceKgThisWeek": "⊕ +{kg} kg this week",
+  "@balanceKgThisWeek": {
+    "placeholders": {
+      "kg": {}
+    }
+  },
+  "balanceBudgetSaved": "Budget saved",
+  "balanceMoney": "₴{amount}",
+  "@balanceMoney": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceAvoidedRepurchases": "repeat purchases avoided",
+  "balanceCo2": "CO₂ reduction",
+  "balanceKg": "~{kg} kg",
+  "@balanceKg": {
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceCarEquivalent": "equivalent to 120 km by car",
+  "balanceQuote": "“Incredible care: not a single bit of cheese or greens was wasted.”",
+  "balanceRescuedProducts": "Rescued products",
+  "balanceDishesFromLeftovers": "{count, plural, =1{1 dish from leftovers} other{{count} dishes from leftovers}}",
+  "@balanceDishesFromLeftovers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceMonthTriumph": "Top triumph of the month",
+  "balanceTriumphDish": "Fragrant banana bread with pecans",
+  "balanceSmartShopping": "Smart shopping list",
+  "balanceSmartShoppingSub": "Created automatically from your habits and plan",
+  "balanceAddItemTooltip": "Add an item to the shopping list",
+  "balanceShoppingEmpty": "Shopping list is empty — everything you need is already in the fridge!",
+  "balanceRemoveFromList": "Remove from list",
+  "balanceMovedToFridge": "{count, plural, =1{Moved 1 purchased product to your fridge!} other{Moved {count} purchased products to your fridge!}}",
+  "@balanceMovedToFridge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceMoveCheckedToFridge": "Move purchased ({count}) to the fridge",
+  "@balanceMoveCheckedToFridge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceShareText": "🌿 My cooking balance in Crisper: {score}% Zero-Waste! Rescued {kg} kg of fresh food and saved {money}.",
+  "@balanceShareText": {
+    "placeholders": {
+      "kg": {},
+      "money": {},
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceShareMonth": "Share monthly results",
+  "balanceSyncCalendar": "Sync with calendar (Weekly menu)",
+  "balanceMottoTitle": "Minimum waste — maximum flavor",
+  "balanceMottoBody": "You’ve kept over 85% of your fresh groceries this season. Keep it up!",
+  "chromeImportTooltip": "Import a recipe from TikTok / Reels / YouTube",
+  "chromeScanTooltip": "AI scan of your fridge or receipt",
+  "chromeProfileLabel": "Profile & settings",
+  "navFridge": "Fridge",
+  "navRecipes": "Recipes",
+  "navCooking": "Cooking",
+  "navBalance": "Balance",
+  "navSubtitleFridge": "Fridge Inventory",
+  "navSubtitleRecipes": "Recipe Matcher",
+  "navSubtitleCooking": "Cooking Mode Hub",
+  "navSubtitleBalance": "Zero Waste Balance",
+  "cookingChooseRecipe": "Choose a recipe to cook",
+  "cookingRecipeMeta": "{minutes} min • {steps, plural, =1{1 step} other{{steps} steps}}",
+  "@cookingRecipeMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingDoneTitle": "Dish cooked! Deduct the products?",
+  "cookingDoneBody": "Crisper will automatically update your fridge stock and add +{grams} g to your Zero-Waste balance.",
+  "@cookingDoneBody": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingUsed": "Used: {amount}",
+  "@cookingUsed": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "cookingEnjoy": "Enjoy! Rescued +{grams} g of food, balance updated.",
+  "@cookingEnjoy": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingFinishUpdate": "Finish and update fridge",
+  "cookingModeActive": "Cooking Mode • Screen stays on",
+  "cookingOtherDish": "Another dish",
+  "cookingSeasonal": "Seasonal",
+  "cookingTotal": "Total",
+  "cookingKcalPerServing": "kcal / serving",
+  "cookingRescued": "Rescued",
+  "cookingLevel": "Level",
+  "cookingIngredients": "Ingredients",
+  "cookingAllPrepared": "✓ All prepared (reset)",
+  "cookingMarkPrepared": "Tick off what’s prepared • All ✓",
+  "cookingUseUrgently": "USE URGENTLY",
+  "cookingLeft": "⚠️ Left: {badge}",
+  "@cookingLeft": {
+    "placeholders": {
+      "badge": {}
+    }
+  },
+  "cookingInStock": "✓ In stock • {note}",
+  "@cookingInStock": {
+    "placeholders": {
+      "note": {}
+    }
+  },
+  "cookingCheckPantry": "Check your pantry",
+  "cookingSpiceShelf": "From the spice shelf: ",
+  "cookingSubstituteTip": "Sous-Chef’s substitution tip",
+  "cookingSmartPantry": "Smart pantry",
+  "cookingFocusStep": "FOCUS MODE : STEP {current} OF {total}",
+  "@cookingFocusStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPercentDone": "{percent}% done",
+  "@cookingPercentDone": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingTimerDone": "Timer finished!",
+  "cookingTimerEstimated": "Estimated step time (Crisper estimate)",
+  "cookingTimerRecipe": "Recommended time from the recipe",
+  "cookingPause": "Pause",
+  "cookingStart": "Start",
+  "cookingPlusMinute": "+ 1 min",
+  "cookingResetTimer": "Reset timer",
+  "cookingSwipeHint": "← Swipe the card left or right to change step →",
+  "cookingFinishDeduct": "Finish and deduct products",
+  "cookingNextStep": "Next step (Step {number}: {title})",
+  "@cookingNextStep": {
+    "placeholders": {
+      "title": {},
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPrevStep": "Previous step",
+  "cookingFinish": "Finish cooking",
   "appTitle": "Crisper",
   "aiLanguageName": "English (US)",
   "@aiLanguageName": {
     "description": "Name of this language, written in English, used to instruct the AI model which language to respond in."
+  },
+  "unitG": "g",
+  "unitKg": "kg",
+  "unitMl": "ml",
+  "unitL": "l",
+  "unitPcs": "pcs",
+  "unitPack": "pack",
+  "unitTbsp": "tbsp",
+  "unitTsp": "tsp",
+  "fridgeSortTitle": "Sort ingredients",
+  "fridgeZeroWasteBadge": "Zero waste • {count, plural, =1{1 product} other{{count} products}} in stock",
+  "@fridgeZeroWasteBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fridgeHeadline": "Cook with what you have.",
+  "fridgeHeadlineItalic": "Nothing wasted.",
+  "fridgeImportBannerTitle": "Spotted a tasty recipe on TikTok?",
+  "fridgeImportBannerBody": "Paste the link — Crisper will extract the ingredients, amounts and steps and match them with your fridge.",
+  "fridgeImportBannerButton": "Import a recipe from TikTok / Reels",
+  "fridgeUseSoon": "USE SOON",
+  "fridgeItemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@fridgeItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fridgeFindRescueRecipe": "Find a recipe with them ({count, plural, =1{1 dish} other{{count} dishes}})",
+  "@fridgeFindRescueRecipe": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fridgeSearchHint": "Search your ingredients...",
+  "fridgeSortTooltip": "Sort",
+  "fridgeAll": "All",
+  "fridgeHumidity": "Optimal humidity 85%",
+  "fridgeShelves": "Fridge shelves",
+  "fridgeShelfCount": "{count} items",
+  "@fridgeShelfCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fridgeItemRemoved": "“{name}” removed from the fridge",
+  "@fridgeItemRemoved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "fridgeAdd": "Add",
+  "fridgeAddList": "As list",
+  "fridgeReceiptPhoto": "Receipt / Photo",
+  "importRecipeParsed": "Recipe “{title}” successfully parsed!",
+  "@importRecipeParsed": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "importFailedPage": "Could not load page (check internet or paste recipe text directly here).",
+  "importTitle": "Import recipe from social media",
+  "importSubtitle": "TikTok • Instagram Reels • YouTube Shorts • Websites",
+  "importSpeechFeature": "Even without a description! Reads video voice transcription/subtitles and restores ingredients.",
+  "importInputHint": "Paste link from TikTok, Instagram Reels, YouTube / Shorts, food blog or recipe text...",
+  "importPasteTooltip": "Paste from clipboard",
+  "importQuickCheckTitle": "Quick 1-tap check (real cooking videos):",
+  "importSampleLazyDumplings": "TikTok: Lazy dumplings",
+  "importSampleSyrnyky": "Instagram Reels: Syrnyky",
+  "importSampleVoiceOnly": "Shorts voice only (no description)",
+  "importSampleYoutubeSyrnyky": "YouTube Shorts: Syrnyky",
+  "importSampleRecipeText": "Recipe text",
+  "importLoading": "Loading description and parsing recipe...",
+  "importParseButton": "Parse recipe & match with fridge",
+  "modelCatCrisper": "Crisper drawer",
+  "modelCatDairy": "Dairy & Cheese",
+  "modelCatMeat": "Meat & Fish",
+  "modelCatPantry": "Pantry & Spices",
+  "modelCatFreezer": "Freezer",
+  "modelToday": "Today",
+  "modelDaysLeft": "{count, plural, =1{1 day} other{{count} days}}",
+  "@modelDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelStageBaking": "Baking",
+  "modelStageSimmering": "Simmering",
+  "modelStageBoiling": "Boiling",
+  "modelStageFrying": "Frying",
+  "modelStageShaping": "Shaping",
+  "modelStageResting": "Resting",
+  "modelStageServing": "Serving",
+  "modelStagePrep": "Prep & mixing",
+  "modelStageCooking": "Cooking",
+  "modelSeconds": "{count} sec",
+  "@modelSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutes": "{count} min",
+  "@modelMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSourceCurated": "Crisper Editorial",
+  "modelSourceAiChef": "AI Sous-Chef",
+  "modelSourceWeb": "Cooking blog",
+  "modelDefaultSpiceShelf": "Extra virgin olive oil (2 tbsp), sea salt and freshly ground pepper to taste.",
+  "modelDifficultyEasy": "Easy",
+  "modelDifficultyMedium": "Medium",
+  "modelDifficultyHard": "Hard",
+  "modelSlotBreakfast": "Breakfast",
+  "modelSlotLunch": "Lunch",
+  "modelSlotDinner": "Dinner",
+  "modelDietOmnivore": "Omnivore",
+  "modelDietVegetarian": "Vegetarian",
+  "modelDietPescatarian": "Pescatarian",
+  "modelDietGlutenFree": "Gluten-free",
+  "modelDietHighProtein": "High-protein",
+  "recipesAiCreated": "AI Sous-Chef created for you: “{title}”!",
+  "@recipesAiCreated": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "recipesSmartMatch": "SMART MATCH",
+  "recipesPlan": "Plan",
+  "recipesHeadline": "What to cook today?",
+  "recipesFoundSummary": "{count, plural, =1{Found 1 recipe} other{Found {count} recipes}} from your {pantryCount} available ingredients.",
+  "@recipesFoundSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "pantryCount": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportTitle": "Import videos from TikTok, Reels and YouTube",
+  "recipesImportSubtitle": "Paste a link — we’ll turn the video into a step-by-step recipe",
+  "recipesPasteLink": "Paste a link from TikTok / Reels",
+  "recipesWatchExpiry": "Mind the expiry dates",
+  "recipesUseAsap": "{items} should be used as soon as possible",
+  "@recipesUseAsap": {
+    "placeholders": {
+      "items": {}
+    }
+  },
+  "recipesAnd": " and ",
+  "recipesNow": "{label} • Now",
+  "@recipesNow": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "recipesEmptyTitle": "Nothing in this category yet",
+  "recipesEmptyBody": "Try another filter, save a favorite dish or import a recipe from TikTok / Reels.",
+  "recipesUniqueTitle": "Want something unique?",
+  "recipesUniqueBody": "AI will create a personal dish using just the leftovers in your fridge — no trip to the store needed.",
+  "recipesAiComposing": "AI Sous-Chef is composing a dish...",
+  "recipesAiGenerate": "Generate a signature recipe from the AI Sous-Chef",
+  "recipesAiSpeed": "⚡ Generation takes just 1–3 seconds",
+  "recipesFullMatch": "100% from your products",
+  "recipesPartialMatch": "{percent}% match ({owned} of {total} available)",
+  "@recipesPartialMatch": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "owned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesRescues": "⚠️ Rescues: {items}",
+  "@recipesRescues": {
+    "placeholders": {
+      "items": {}
+    }
+  },
+  "recipesActions": "Recipe actions",
+  "recipesLinkCopied": "Link to the original video copied!",
+  "recipesDeleted": "Recipe “{title}” deleted.",
+  "@recipesDeleted": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "recipesCopyLink": "Copy link",
+  "recipesDelete": "Delete recipe",
+  "recipesServings": "{count, plural, =1{1 serving} other{{count} servings}}",
+  "@recipesServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesZeroWaste": "ZERO WASTE",
+  "recipesPantryAnalysis": "PANTRY ANALYSIS:",
+  "recipesMissingChip": "✕ {name} (+ list)",
+  "@recipesMissingChip": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "recipesAddedToShopping": "“{name}” added to the Smart shopping list!",
+  "@recipesAddedToShopping": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "recipesAiTip": "AI Sous-Chef tip",
+  "recipesAllInFridge": "All in your fridge",
+  "recipesAiSubstitute": "AI Sous-Chef has a substitute",
+  "recipesToBuy": "To buy: {count} ingr.",
+  "@recipesToBuy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesCook": "Cook",
+  "recipesView": "View",
+  "scannerTitle": "AI Kitchen Scanner",
+  "scannerSubtitle": "Fridge shelf, receipt, or barcode recognition",
+  "scannerModeFridge": "Fridge",
+  "scannerModeReceipt": "Receipt",
+  "scannerModeBarcode": "Barcode",
+  "scannerBarcodeHint": "Enter or scan EAN-13 barcode (Open Food Facts)",
+  "scannerFind": "Find",
+  "scannerBarcodeDemoMilk": "Milk (4820000451123)",
+  "scannerPinMushrooms": "✓ Mushrooms 96%",
+  "scannerPinCream": "✓ Cream 93%",
+  "scannerAnalyzing": "AI is analyzing photo...",
+  "scannerScanDemoReceipt": "AI Scan demo receipt",
+  "scannerScanShelf": "AI Scan shelf",
+  "scannerCameraTooltip": "Take photo with camera",
+  "scannerGalleryTooltip": "Choose from gallery",
+  "scannerPlaceholderTitle": "Tap “AI Scan shelf”, take a photo or enter a barcode",
+  "scannerPlaceholderBody": "In a few seconds, AI will recognize products, weights, and estimated freshness.",
+  "scannerFoundProducts": "{count, plural, =1{Found 1 product} other{Found {count} products}}",
+  "@scannerFoundProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerSwipeHint": "Swipe left to remove",
+  "scannerConfirm": "Confirm?",
+  "scannerAddedSuccess": "{count, plural, =1{Added 1 product to your fridge!} other{Added {count} products to your fridge!}}",
+  "@scannerAddedSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerAddButton": "Add {count} to fridge",
+  "@scannerAddButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "svcDefaultProduct": "Product",
+  "svcAiScan": "AI Scan",
+  "svcBarcodeScan": "Barcode {code}",
+  "@svcBarcodeScan": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "svcDefaultImportedRecipe": "Imported recipe",
+  "svcImportedFromWeb": "Imported from a cooking website.",
+  "sheetsAddedItems": "{count, plural, =1{Added 1 item to fridge with smart freshness dates!} other{Added {count} items to fridge with smart freshness dates!}}",
+  "@sheetsAddedItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsHomeSupply": "Home supply",
+  "sheetsAddProductTitle": "Add product to fridge",
+  "sheetsEditProductTitle": "Edit ingredient",
+  "sheetsDeleteFromFridge": "Delete from fridge",
+  "sheetsSingleProduct": "Single product",
+  "sheetsAsListVoice": "List / Voice",
+  "sheetsVoiceHint": "Dictate using keyboard or write separated by comma — Crisper will parse quantities, shelves and shelf life.",
+  "sheetsVoiceExample": "E.g.: milk 1L, two avocados, feta cheese 180g, 300g chicken fillet",
+  "sheetsSampleText": "Example: milk 1L, two avocados, feta cheese 180g",
+  "sheetsParseAndAdd": "Parse and add to fridge",
+  "sheetsProductName": "Product name",
+  "sheetsProductNameHint": "E.g.: Cream 20% or Avocado",
+  "sheetsQuantity": "Quantity",
+  "sheetsUnit": "Unit",
+  "sheetsStorageZone": "Storage zone",
+  "sheetsFreshnessTerm": "Freshness period:",
+  "sheetsUseToday": "Use today",
+  "sheetsDaysShort": "{count} d.",
+  "@sheetsDaysShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsNoteOptional": "Note (optional)",
+  "sheetsNoteHint": "Jar, bunch, farm fresh...",
+  "sheetsSaveProduct": "Save product",
+  "sheetsChooseDishForSlot": "Choose a dish for {slot}",
+  "@sheetsChooseDishForSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "sheetsMatchMeta": "{percent}% match • {minutes} min",
+  "@sheetsMatchMeta": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsPlannerTitle": "Weekly Meal Planner",
+  "sheetsPlannerSubtitle": "Zero-Waste schedule",
+  "sheetsWeekPlanned": "Week automatically planned from items in the fridge!",
+  "sheetsAutoPlan": "Auto-plan",
+  "sheetsCooked": "Cooked!",
+  "sheetsMarkCooked": "Mark as cooked",
+  "sheetsAddDishForSlot": "Add dish for {slot}",
+  "@sheetsAddDishForSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "sheetsRecipePlanMeta": "{minutes} min • {percent}% ingredients at home",
+  "@sheetsRecipePlanMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsCook": "Cook",
+  "sheetsAddedMissing": "{count, plural, =1{Added 1 missing ingredient to Smart shopping list!} other{Added {count} missing ingredients to Smart shopping list!}}",
+  "@sheetsAddedMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsAllIngredientsInFridge": "All ingredients for the weekly plan are already in your fridge!",
+  "sheetsGenerateWeeklyShopping": "Generate weekly delta shopping list",
+  "sheetsProfileTitle": "Profile & Crisper Kitchen",
+  "sheetsGuestMode": "Guest offline mode • Data protected locally",
+  "sheetsThemeSection": "Visual theme (Warm Culinary Editorial)",
+  "sheetsThemeLight": "Light",
+  "sheetsThemeDark": "Dark",
+  "sheetsThemeAuto": "Auto",
+  "sheetsDietPreferences": "Dietary preferences",
+  "sheetsAllergiesSection": "Allergies & dietary exclusions",
+  "sheetsAllergyLactose": "Lactose-free",
+  "sheetsAllergyGluten": "Gluten-free",
+  "sheetsAllergyEggs": "Egg-free",
+  "sheetsAllergyNuts": "Nut-free",
+  "sheetsAllergySeafood": "Seafood-free",
+  "sheetsServingsFamily": "Base servings for household",
+  "sheetsGeminiApiKeyLabel": "Gemini 2.5 Flash API Key (optional)",
+  "sheetsGeminiApiKeySub": "Without a key, Crisper’s built-in local AI engine is used.",
+  "sheetsDemoRestored": "Kitchen demo data successfully restored!",
+  "sheetsResetDemo": "Reset demo data",
+  "sheetsDone": "Done",
+  "storeMealAll": "All meals",
+  "storeFilterZeroWaste": "Best match (Zero-Waste)",
+  "storeFilterQuick": "Quick (< 25 min)",
+  "storeFilterRescue": "Rescue expiring",
+  "storeFilterSaved": "Saved",
+  "storeFilterImported": "Imported & AI",
+  "storeSortExpiry": "By freshness (expiring first)",
+  "storeSortAlpha": "Alphabetical (A–Z)",
+  "storeSortQuantity": "By quantity",
+  "storeAllFresh": "All products are fresh",
+  "storeCooked": "Cooked: {title}",
+  "@storeCooked": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "storeGrams": "{amount} g",
+  "@storeGrams": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "storeMissingInPantry": "Not in pantry",
+  "storeNeededFor": "Needed for: {title}",
+  "@storeNeededFor": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "storeAddedManually": "Added manually",
+  "storeRestockReason": "To restock home supplies",
+  "storeFromShoppingList": "From shopping list",
+  "storeAddedToday": "Added: today",
+  "storeForWeeklyMenu": "For the weekly menu",
+  "storePlannedFor": "Planned: {title}",
+  "@storePlannedFor": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "cookingRateTitle": "Rate this recipe",
+  "cookingRateSubtitle": "Your rating shapes future recommendations",
+  "cookingRatedToast": "Rated {stars}★ — taste profile updated",
+  "@cookingRatedToast": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesMatchesTaste": "Matches your taste",
+  "recipesRateTooltip": "Rate recipe",
+  "recipesShareRecipe": "Share recipe link",
+  "recipesCopyRecipeLink": "Copy recipe link",
+  "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
+  "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
+  "@recipesShareText": {
+    "placeholders": {
+      "title": {},
+      "minutes": {
+        "type": "int"
+      },
+      "url": {}
+    }
+  },
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "@importSharedRecipeOpened": {
+    "placeholders": {
+      "title": {}
+    }
   }
 }

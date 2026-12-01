@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/kitchen_models.dart';
+import '../services/ingredient_normalizer.dart';
 import '../state/kitchen_store.dart';
 import '../theme/crisper_theme.dart';
 import '../widgets/crisper_chrome.dart';
 import 'modals/planner_and_profile_sheets.dart';
 import 'modals/scanner_sheet.dart';
 import 'modals/social_import_sheet.dart';
+import '../l10n/l10n.dart';
 
 class FridgeScreen extends ConsumerStatefulWidget {
   const FridgeScreen({super.key});
@@ -35,15 +37,6 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
     );
   }
 
-  static String _pluralize(int n, String one, String few, String many) {
-    final mod100 = n % 100;
-    final mod10 = n % 10;
-    if (mod100 >= 11 && mod100 <= 14) return '$n $many';
-    if (mod10 == 1) return '$n $one';
-    if (mod10 >= 2 && mod10 <= 4) return '$n $few';
-    return '$n $many';
-  }
-
   void _openScanner([String mode = 'fridge']) {
     showModalBottomSheet<void>(
       context: context,
@@ -66,7 +59,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Сортування інгредієнтів',
+                  ctx.l10n.fridgeSortTitle,
                   style: CrisperTypography.headlineSm(p.ink),
                 ),
                 const SizedBox(height: 8),
@@ -133,9 +126,13 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
               children: [
                 Icon(Icons.eco_outlined, size: 14, color: p.sageChipText),
                 const SizedBox(width: 5),
-                Text(
-                  'Нуль відходів • ${st.pantry.length} продуктів у наявності',
-                  style: CrisperTypography.labelSm(p.sageChipText),
+                Flexible(
+                  child: Text(
+                    context.l10n.fridgeZeroWasteBadge(st.pantry.length),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: CrisperTypography.labelSm(p.sageChipText),
+                  ),
                 ),
               ],
             ),
@@ -143,11 +140,11 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Готуй з того, що є.',
+          context.l10n.fridgeHeadline,
           style: CrisperTypography.headlineLg(p.ink),
         ),
         Text(
-          'Без зайвого.',
+          context.l10n.fridgeHeadlineItalic,
           style: CrisperTypography.displayItalic(p.muted),
         ),
         const SizedBox(height: 16),
@@ -171,30 +168,34 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
             children: [
               Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.16),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      '🎬 TikTok • Instagram Reels • YouTube',
-                      style: CrisperTypography.labelSm(p.onPrimary),
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        '🎬 TikTok • Instagram Reels • YouTube',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: CrisperTypography.labelSm(p.onPrimary),
+                      ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               Text(
-                'Побачили смачний рецепт у TikTok?',
+                context.l10n.fridgeImportBannerTitle,
                 style: CrisperTypography.headlineSm(p.onPrimary),
               ),
               const SizedBox(height: 4),
               Text(
-                'Вставте посилання — Crisper сам витягне список продуктів, грамовки, кроки та звірить із вашим холодильником.',
+                context.l10n.fridgeImportBannerBody,
                 style: CrisperTypography.bodySm(
                   p.onPrimary.withValues(alpha: 0.86),
                 ),
@@ -224,7 +225,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                     color: Color(0xFFB33B1A),
                   ),
                   label: Text(
-                    'Імпортувати рецепт із TikTok / Reels',
+                    context.l10n.fridgeImportBannerButton,
                     style: CrisperTypography.labelLg(const Color(0xFF144227))
                         .copyWith(fontWeight: FontWeight.w700),
                   ),
@@ -257,31 +258,33 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 9,
-                          height: 9,
-                          decoration: BoxDecoration(
-                            color: p.terracotta,
-                            shape: BoxShape.circle,
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 9,
+                            height: 9,
+                            decoration: BoxDecoration(
+                              color: p.terracotta,
+                              shape: BoxShape.circle,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'ВИКОРИСТАТИ СКОРО',
-                          style: CrisperTypography.labelLg(p.terracotta)
-                              .copyWith(letterSpacing: 0.7),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      _pluralize(
-                        expiring.length,
-                        'позиція',
-                        'позиції',
-                        'позицій',
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              context.l10n.fridgeUseSoon,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: CrisperTypography.labelLg(p.terracotta)
+                                  .copyWith(letterSpacing: 0.7),
+                            ),
+                          ),
+                        ],
                       ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      context.l10n.fridgeItemsCount(expiring.length),
                       style: CrisperTypography.labelSm(p.muted),
                     ),
                   ],
@@ -386,7 +389,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                     ),
                     icon: const Icon(Icons.auto_awesome_rounded, size: 18),
                     label: Text(
-                      'Знайти рецепт з ними (${_pluralize(rescueRecipeCount, 'страва', 'страви', 'страв')})',
+                      context.l10n.fridgeFindRescueRecipe(rescueRecipeCount),
                       style: CrisperTypography.labelLg(p.onPrimary),
                     ),
                   ),
@@ -410,11 +413,11 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                 ref.read(kitchenProvider.notifier).setPantrySearch(v),
             style: CrisperTypography.bodyMd(p.ink),
             decoration: InputDecoration(
-              hintText: 'Пошук серед ваших інгредієнтів...',
+              hintText: context.l10n.fridgeSearchHint,
               hintStyle: CrisperTypography.bodyMd(p.muted),
               prefixIcon: Icon(Icons.search_rounded, color: p.muted, size: 21),
               suffixIcon: IconButton(
-                tooltip: 'Сортування',
+                tooltip: context.l10n.fridgeSortTooltip,
                 onPressed: _openSortSheet,
                 icon: Icon(Icons.tune_rounded, color: p.muted, size: 20),
               ),
@@ -432,7 +435,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
             scrollDirection: Axis.horizontal,
             children: [
               _CategoryPill(
-                label: 'Усе',
+                label: context.l10n.fridgeAll,
                 countBadge: '${st.pantry.length}',
                 active: st.selectedCategory == null,
                 onTap: () =>
@@ -458,20 +461,31 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Icon(Icons.spa_outlined, size: 20, color: p.primary),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Шухляда свіжості',
-                    style: CrisperTypography.headlineSm(p.ink),
-                  ),
-                ],
+              Expanded(
+                child: Row(
+                  children: [
+                    Icon(Icons.spa_outlined, size: 20, color: p.primary),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        context.l10n.modelCatCrisper,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: CrisperTypography.headlineSm(p.ink),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              Text(
-                'Оптимальна вологість 85%',
-                style: CrisperTypography.labelSm(p.muted).copyWith(
-                  fontWeight: FontWeight.w500,
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  context.l10n.fridgeHumidity,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: CrisperTypography.labelSm(p.muted).copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],
@@ -544,7 +558,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                       children: [
                         Flexible(
                           child: Text(
-                            '${item.amountGramsOrPcs.toInt()} ${item.unit}',
+                            '${IngredientNormalizer.formatCompactAmount(item.amountGramsOrPcs)} ${L10n.unit(item.unit)}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: CrisperTypography.tabular(
@@ -574,10 +588,15 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Полиці холодильника',
-              style: CrisperTypography.headlineSm(p.ink),
+            Expanded(
+              child: Text(
+                context.l10n.fridgeShelves,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: CrisperTypography.headlineSm(p.ink),
+              ),
             ),
+            const SizedBox(width: 8),
             Text(
               't° +3.5°C',
               style: CrisperTypography.tabular(
@@ -616,18 +635,29 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: [
-                              Icon(shelfCat.icon, size: 18, color: p.primary),
-                              const SizedBox(width: 8),
-                              Text(
-                                shelfCat.label,
-                                style: CrisperTypography.labelLg(p.ink),
-                              ),
-                            ],
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Icon(
+                                  shelfCat.icon,
+                                  size: 18,
+                                  color: p.primary,
+                                ),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(
+                                    shelfCat.label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: CrisperTypography.labelLg(p.ink),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
+                          const SizedBox(width: 8),
                           Text(
-                            '${shelfItems.length} позиц.',
+                            context.l10n.fridgeShelfCount(shelfItems.length),
                             style: CrisperTypography.bodySm(p.muted),
                           ),
                         ],
@@ -658,7 +688,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    '«${item.name}» прибрано з холодильника',
+                                    context.l10n.fridgeItemRemoved(item.name),
                                   ),
                                 ),
                               );
@@ -766,7 +796,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                   ),
                   icon: const Icon(Icons.add_circle_outline_rounded, size: 19),
                   label: Text(
-                    'Додати',
+                    context.l10n.fridgeAdd,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: CrisperTypography.labelLg(p.onPrimary),
@@ -792,7 +822,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                   ),
                   icon: Icon(Icons.mic_none_rounded, size: 18, color: p.terracotta),
                   label: Text(
-                    'Списком',
+                    context.l10n.fridgeAddList,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: CrisperTypography.labelMd(p.ink),
@@ -822,7 +852,7 @@ class _FridgeScreenState extends ConsumerState<FridgeScreen> {
                     color: p.primary,
                   ),
                   label: Text(
-                    'Чек / Фото',
+                    context.l10n.fridgeReceiptPhoto,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: CrisperTypography.labelMd(p.ink),

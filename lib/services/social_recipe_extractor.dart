@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/kitchen_models.dart';
+import '../l10n/l10n.dart';
 import 'ingredient_normalizer.dart';
 
 class RecipeImportException implements Exception {
@@ -1100,10 +1101,10 @@ class SocialRecipeExtractor {
     if (payload.ldJsonRecipe != null) {
       final ld = payload.ldJsonRecipe!;
       final title = _unescapeHtml(
-        (ld['name'] as String?) ?? 'Імпортований рецепт',
+        (ld['name'] as String?) ?? L10n.current.svcDefaultImportedRecipe,
       );
       final desc = _unescapeHtml(
-        (ld['description'] as String?) ?? 'Імпортовано з кулінарного сайту.',
+        (ld['description'] as String?) ?? L10n.current.svcImportedFromWeb,
       );
       String? img = payload.coverImageUrl;
       final ldImg = ld['image'];
@@ -2369,8 +2370,10 @@ class SocialRecipeExtractor {
     final usedNames = <String>{};
 
     for (final entry in _proseFoodVocabulary) {
-      // Dart's \w is ASCII-only, so expand it to cover Cyrillic letters too
-      final pattern = entry.$1.replaceAll(r'\w', '[а-яіїєґёa-z]');
+      // Dart's \w and \b are ASCII-only, so expand both to cover Cyrillic letters too
+      final pattern = entry.$1
+          .replaceAll(r'\w', '[а-яіїєґёa-z]')
+          .replaceAll(r'\b', '(?![а-яіїєґёa-z0-9])');
       final match = RegExp(
         '$wordStart$pattern',
         caseSensitive: false,

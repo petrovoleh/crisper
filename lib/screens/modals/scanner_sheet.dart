@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../models/kitchen_models.dart';
 import '../../services/ai_kitchen_service.dart';
+import '../../services/ingredient_normalizer.dart';
 import '../../state/kitchen_store.dart';
 import '../../theme/crisper_theme.dart';
+import '../../l10n/l10n.dart';
 
 class AiScannerSheet extends ConsumerStatefulWidget {
   const AiScannerSheet({super.key, this.initialMode = 'fridge'});
@@ -101,14 +103,6 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
     });
   }
 
-  static String _pluralProducts(int n) {
-    final mod100 = n % 100;
-    final mod10 = n % 10;
-    if (mod100 >= 11 && mod100 <= 14) return '$n продуктів';
-    if (mod10 == 1) return '$n продукт';
-    if (mod10 >= 2 && mod10 <= 4) return '$n продукти';
-    return '$n продуктів';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -144,11 +138,11 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'AI Сканер Кухні',
+                            context.l10n.scannerTitle,
                             style: CrisperTypography.headlineMd(p.ink),
                           ),
                           Text(
-                            'Розпізнавання полиці холодильника, чека або штрих-коду',
+                            context.l10n.scannerSubtitle,
                             style: CrisperTypography.bodySm(p.muted),
                           ),
                         ],
@@ -166,21 +160,21 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                 child: Row(
                   children: [
                     _ModeTab(
-                      label: 'Холодильник',
+                      label: context.l10n.scannerModeFridge,
                       icon: Icons.kitchen_outlined,
                       active: _mode == 'fridge',
                       onTap: () => setState(() => _mode = 'fridge'),
                     ),
                     const SizedBox(width: 8),
                     _ModeTab(
-                      label: 'Чек',
+                      label: context.l10n.scannerModeReceipt,
                       icon: Icons.receipt_long_outlined,
                       active: _mode == 'receipt',
                       onTap: () => setState(() => _mode = 'receipt'),
                     ),
                     const SizedBox(width: 8),
                     _ModeTab(
-                      label: 'Штрих-код',
+                      label: context.l10n.scannerModeBarcode,
                       icon: Icons.qr_code_scanner_rounded,
                       active: _mode == 'barcode',
                       onTap: () => setState(() => _mode = 'barcode'),
@@ -206,7 +200,7 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Введіть або скануйте EAN-13 штрих-код (Open Food Facts)',
+                              context.l10n.scannerBarcodeHint,
                               style: CrisperTypography.labelMd(p.ink),
                             ),
                             const SizedBox(height: 10),
@@ -246,7 +240,7 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                                     ),
                                   ),
                                   icon: const Icon(Icons.search_rounded, size: 18),
-                                  label: const Text('Знайти'),
+                                  label: Text(context.l10n.scannerFind),
                                 ),
                               ],
                             ),
@@ -256,7 +250,7 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                               runSpacing: 6,
                               children: [
                                 ActionChip(
-                                  label: const Text('Молоко (4820000451123)'),
+                                  label: Text(context.l10n.scannerBarcodeDemoMilk),
                                   onPressed: () {
                                     _barcodeCtrl.text = '4820000451123';
                                     _runBarcodeLookup();
@@ -310,15 +304,15 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                               ),
                             ),
                             if (_detected.isNotEmpty && !_isScanning) ...[
-                              const Positioned(
+                              Positioned(
                                 top: 24,
                                 left: 26,
-                                child: _DetectionPin(label: '✓ Печериці 96%'),
+                                child: _DetectionPin(label: context.l10n.scannerPinMushrooms),
                               ),
-                              const Positioned(
+                              Positioned(
                                 top: 64,
                                 right: 24,
-                                child: _DetectionPin(label: '✓ Вершки 93%'),
+                                child: _DetectionPin(label: context.l10n.scannerPinCream),
                               ),
                             ],
                             Positioned(
@@ -354,16 +348,16 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                                             ),
                                       label: Text(
                                         _isScanning
-                                            ? 'AI аналізує фото...'
+                                            ? context.l10n.scannerAnalyzing
                                             : (_mode == 'receipt'
-                                                ? 'AI Скан демо-чека'
-                                                : 'AI Скан полиці'),
+                                                ? context.l10n.scannerScanDemoReceipt
+                                                : context.l10n.scannerScanShelf),
                                       ),
                                     ),
                                   ),
                                   const SizedBox(width: 8),
                                   IconButton.filledTonal(
-                                    tooltip: 'Зробити фото камерою',
+                                    tooltip: context.l10n.scannerCameraTooltip,
                                     onPressed: _isScanning
                                         ? null
                                         : () => _runPhotoOrDemoScan(
@@ -373,7 +367,7 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                                   ),
                                   const SizedBox(width: 6),
                                   IconButton.filledTonal(
-                                    tooltip: 'Обрати з галереї',
+                                    tooltip: context.l10n.scannerGalleryTooltip,
                                     onPressed: _isScanning
                                         ? null
                                         : () => _runPhotoOrDemoScan(
@@ -408,13 +402,13 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Натисніть «AI Скан полиці», зробіть фото або введіть штрих-код',
+                              context.l10n.scannerPlaceholderTitle,
                               textAlign: TextAlign.center,
                               style: CrisperTypography.titleMd(p.ink),
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'AI за кілька секунд розпізнає продукти, вагу та орієнтовний термін свіжості.',
+                              context.l10n.scannerPlaceholderBody,
                               textAlign: TextAlign.center,
                               style: CrisperTypography.bodySm(p.muted),
                             ),
@@ -425,13 +419,24 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Знайдено ${_pluralProducts(_detected.length)}',
-                            style: CrisperTypography.headlineSm(p.ink),
+                          Expanded(
+                            child: Text(
+                              context.l10n.scannerFoundProducts(
+                                _detected.length,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: CrisperTypography.headlineSm(p.ink),
+                            ),
                           ),
-                          Text(
-                            'Свайп вліво — прибрати',
-                            style: CrisperTypography.bodySm(p.muted),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              context.l10n.scannerSwipeHint,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: CrisperTypography.bodySm(p.muted),
+                            ),
                           ),
                         ],
                       ),
@@ -495,10 +500,16 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                                   children: [
                                     Text(
                                       item.name,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: CrisperTypography.titleMd(p.ink),
                                     ),
                                     const SizedBox(height: 2),
-                                    Row(
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 4,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
                                       children: [
                                         Text(
                                           '~${item.daysLeftBadge}',
@@ -506,8 +517,7 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                                             p.muted,
                                           ),
                                         ),
-                                        if (uncertain) ...[
-                                          const SizedBox(width: 8),
+                                        if (uncertain)
                                           GestureDetector(
                                             onTap: () => _confirmUncertain(idx),
                                             child: Container(
@@ -522,7 +532,7 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                                                     BorderRadius.circular(999),
                                               ),
                                               child: Text(
-                                                'Підтвердити?',
+                                                context.l10n.scannerConfirm,
                                                 style:
                                                     CrisperTypography.labelSm(
                                                       p.peachChipText,
@@ -530,7 +540,6 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                                               ),
                                             ),
                                           ),
-                                        ],
                                       ],
                                     ),
                                   ],
@@ -538,32 +547,47 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                               ),
                               IconButton(
                                 visualDensity: VisualDensity.compact,
+                                padding: const EdgeInsets.all(4),
+                                constraints: const BoxConstraints(
+                                  minWidth: 30,
+                                  minHeight: 30,
+                                ),
                                 onPressed: () => _adjustDetectedAmount(idx, -1),
                                 icon: const Icon(
                                   Icons.remove_circle_outline,
-                                  size: 20,
+                                  size: 19,
                                 ),
                               ),
                               Text(
-                                '${item.amountGramsOrPcs.toInt()} ${item.unit}',
+                                '${IngredientNormalizer.formatCompactAmount(item.amountGramsOrPcs)} ${L10n.unit(item.unit)}',
                                 style: CrisperTypography.tabular(p.ink),
                               ),
                               IconButton(
                                 visualDensity: VisualDensity.compact,
+                                padding: const EdgeInsets.all(4),
+                                constraints: const BoxConstraints(
+                                  minWidth: 30,
+                                  minHeight: 30,
+                                ),
                                 onPressed: () => _adjustDetectedAmount(idx, 1),
                                 icon: const Icon(
                                   Icons.add_circle_outline,
-                                  size: 20,
+                                  size: 19,
                                 ),
                               ),
                               IconButton(
                                 visualDensity: VisualDensity.compact,
+                                padding: const EdgeInsets.all(4),
+                                constraints: const BoxConstraints(
+                                  minWidth: 30,
+                                  minHeight: 30,
+                                ),
                                 onPressed: () {
                                   setState(() => _detected.removeAt(idx));
                                 },
                                 icon: Icon(
                                   Icons.delete_outline_rounded,
-                                  size: 20,
+                                  size: 19,
                                   color: p.muted,
                                 ),
                               ),
@@ -600,7 +624,7 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                'Додано ${clean.length} продукти у ваш холодильник!',
+                                context.l10n.scannerAddedSuccess(clean.length),
                               ),
                             ),
                           );
@@ -614,7 +638,7 @@ class _AiScannerSheetState extends ConsumerState<AiScannerSheet> {
                         ),
                         icon: const Icon(Icons.check_circle_outline_rounded),
                         label: Text(
-                          'Додати ${_detected.length} у холодильник',
+                          context.l10n.scannerAddButton(_detected.length),
                           style: CrisperTypography.labelLg(p.onPrimary),
                         ),
                       ),

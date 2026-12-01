@@ -1,0 +1,23 @@
+{
+  "@@locale": "uk",
+  "fridgeSortTitle": "Сортування інгредієнтів",
+  "fridgeZeroWasteBadge": "Нуль відходів • {count, plural, one{{count} продукт} few{{count} продукти} many{{count} продуктів} other{{count} продукту}} у наявності",
+  "fridgeHeadline": "Готуй з того, що є.",
+  "fridgeHeadlineItalic": "Без зайвого.",
+  "fridgeImportBannerTitle": "Побачили смачний рецепт у TikTok?",
+  "fridgeImportBannerBody": "Вставте посилання — Crisper сам витягне список продуктів, грамовки, кроки та звірить із вашим холодильником.",
+  "fridgeImportBannerButton": "Імпортувати рецепт із TikTok / Reels",
+  "fridgeUseSoon": "ВИКОРИСТАТИ СКОРО",
+  "fridgeItemsCount": "{count, plural, one{{count} позиція} few{{count} позиції} many{{count} позицій} other{{count} позиції}}",
+  "fridgeFindRescueRecipe": "Знайти рецепт з ними ({count, plural, one{{count} страва} few{{count} страви} many{{count} страв} other{{count} страви}})",
+  "fridgeSearchHint": "Пошук серед ваших інгредієнтів...",
+  "fridgeSortTooltip": "Сортування",
+  "fridgeAll": "Усе",
+  "fridgeHumidity": "Оптимальна вологість 85%",
+  "fridgeShelves": "Полиці холодильника",
+  "fridgeShelfCount": "{count} позиц.",
+  "fridgeItemRemoved": "«{name}» прибрано з холодильника",
+  "fridgeAdd": "Додати",
+  "fridgeAddList": "Списком",
+  "fridgeReceiptPhoto": "Чек / Фото"
+}

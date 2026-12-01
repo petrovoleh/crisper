@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
+import '../l10n/l10n.dart';
 import '../models/kitchen_models.dart';
 import 'ingredient_normalizer.dart';
 import 'social_recipe_extractor.dart';
@@ -23,7 +24,7 @@ class AiKitchenService {
         final b64 = base64Encode(imageBytes);
         final prompt = '''
 Проаналізуй це фото холодильника або чека з супермаркету.
-Поверни ТІЛЬКИ JSON масив об'єктів українською мовою без markdown:
+Поверни ТІЛЬКИ JSON масив об'єктів ${L10n.current.aiLanguageName} без markdown:
 [{"name":"Назва продукту","canonicalKey":"english_snake_case","amountGramsOrPcs":200,"unit":"г","detailNote":"Упаковка","category":"crisperDrawer|dairyCheese|meatFish|pantrySpices|freezer","daysLeft":4,"confidence":0.95}]
 ''';
         final resp = await http
@@ -58,19 +59,25 @@ class AiKitchenService {
             final nowId = DateTime.now().millisecondsSinceEpoch;
             return rawList.asMap().entries.map((entry) {
               final m = entry.value as Map<String, dynamic>;
+              final rawName =
+                  (m['name'] as String?) ?? L10n.current.svcDefaultProduct;
               return PantryItem(
                 id: 'scan_${nowId}_${entry.key}',
-                name: (m['name'] as String?) ?? 'Продукт',
-                canonicalKey: (m['canonicalKey'] as String?) ?? 'custom_item',
+                name: rawName,
+                canonicalKey: IngredientNormalizer.canonicalize(
+                  (m['canonicalKey'] as String?)?.isNotEmpty == true
+                      ? '${m['canonicalKey']} $rawName'
+                      : rawName,
+                ),
                 amountGramsOrPcs:
                     (m['amountGramsOrPcs'] as num?)?.toDouble() ?? 200,
-                unit: (m['unit'] as String?) ?? 'г',
-                detailNote: (m['detailNote'] as String?) ?? 'AI Скан',
+                unit: L10n.canonicalUnit((m['unit'] as String?) ?? 'г'),
+                detailNote: (m['detailNote'] as String?) ?? L10n.current.svcAiScan,
                 category: PantryCategory.fromName(
                   (m['category'] as String?) ?? 'crisperDrawer',
                 ),
                 daysLeft: (m['daysLeft'] as num?)?.toInt() ?? 5,
-                addedLabel: 'Дод: сьогодні',
+                addedLabel: L10n.current.storeAddedToday,
                 confidence: (m['confidence'] as num?)?.toDouble() ?? 0.92,
               );
             }).toList();
@@ -95,7 +102,7 @@ class AiKitchenService {
           detailNote: 'Чек Сільпо',
           category: PantryCategory.crisperDrawer,
           daysLeft: 2,
-          addedLabel: 'Дод: сьогодні',
+          addedLabel: L10n.current.storeAddedToday,
           confidence: 0.98,
         ),
         PantryItem(
@@ -107,7 +114,7 @@ class AiKitchenService {
           detailNote: 'У розсолі',
           category: PantryCategory.dairyCheese,
           daysLeft: 10,
-          addedLabel: 'Дод: сьогодні',
+          addedLabel: L10n.current.storeAddedToday,
           confidence: 0.95,
         ),
         PantryItem(
@@ -119,7 +126,7 @@ class AiKitchenService {
           detailNote: 'Пакет',
           category: PantryCategory.dairyCheese,
           daysLeft: 5,
-          addedLabel: 'Дод: сьогодні',
+          addedLabel: L10n.current.storeAddedToday,
           confidence: 0.94,
         ),
         PantryItem(
@@ -131,7 +138,7 @@ class AiKitchenService {
           detailNote: 'Упаковка',
           category: PantryCategory.meatFish,
           daysLeft: 3,
-          addedLabel: 'Дод: сьогодні',
+          addedLabel: L10n.current.storeAddedToday,
           confidence: 0.64,
         ),
       ];
@@ -147,7 +154,7 @@ class AiKitchenService {
         detailNote: 'Лоток',
         category: PantryCategory.crisperDrawer,
         daysLeft: 3,
-        addedLabel: 'Дод: сьогодні',
+        addedLabel: L10n.current.storeAddedToday,
         imageAsset: 'assets/images/img_07.jpg',
         confidence: 0.96,
       ),
@@ -160,7 +167,7 @@ class AiKitchenService {
         detailNote: 'На полиці',
         category: PantryCategory.dairyCheese,
         daysLeft: 4,
-        addedLabel: 'Дод: сьогодні',
+        addedLabel: L10n.current.storeAddedToday,
         confidence: 0.93,
       ),
       PantryItem(
@@ -172,7 +179,7 @@ class AiKitchenService {
         detailNote: 'Пачка',
         category: PantryCategory.dairyCheese,
         daysLeft: 16,
-        addedLabel: 'Дод: сьогодні',
+        addedLabel: L10n.current.storeAddedToday,
         confidence: 0.91,
       ),
       PantryItem(
@@ -184,7 +191,7 @@ class AiKitchenService {
         detailNote: 'Відкрита банка',
         category: PantryCategory.dairyCheese,
         daysLeft: 2,
-        addedLabel: 'Дод: сьогодні',
+        addedLabel: L10n.current.storeAddedToday,
         confidence: 0.62,
       ),
     ];
@@ -205,7 +212,7 @@ class AiKitchenService {
         detailNote: 'Штрих-код $code',
         category: PantryCategory.dairyCheese,
         daysLeft: 5,
-        addedLabel: 'Дод: сьогодні',
+        addedLabel: L10n.current.storeAddedToday,
         confidence: 1.0,
       ),
       '8076809513753': PantryItem(
@@ -217,7 +224,7 @@ class AiKitchenService {
         detailNote: 'Штрих-код $code',
         category: PantryCategory.pantrySpices,
         daysLeft: 180,
-        addedLabel: 'Дод: сьогодні',
+        addedLabel: L10n.current.storeAddedToday,
         confidence: 1.0,
       ),
     };
@@ -240,19 +247,27 @@ class AiKitchenService {
               (product['product_name_uk'] as String?) ??
               (product['product_name'] as String?) ??
               'Продукт ($code)';
+          final cleanProductName = name.trim().isEmpty
+              ? '${L10n.current.svcDefaultProduct} ($code)'
+              : name.trim();
+          final canonical = IngredientNormalizer.canonicalize(cleanProductName);
+          final inferredCat = IngredientNormalizer.inferCategory(
+            canonical,
+            cleanProductName,
+          );
           return PantryItem(
             id: 'bc_$ts',
-            name: name.trim().isEmpty ? 'Продукт ($code)' : name.trim(),
-            canonicalKey: name.toLowerCase().replaceAll(
-              RegExp(r'[^a-zа-яіїєґ0-9]+'),
-              '_',
-            ),
+            name: cleanProductName,
+            canonicalKey: canonical,
             amountGramsOrPcs: 1,
             unit: 'уп',
             detailNote: 'OpenFoodFacts',
-            category: PantryCategory.pantrySpices,
-            daysLeft: 14,
-            addedLabel: 'Дод: сьогодні',
+            category: inferredCat,
+            daysLeft: IngredientNormalizer.inferDefaultShelfDays(
+              canonical,
+              inferredCat,
+            ),
+            addedLabel: L10n.current.storeAddedToday,
             confidence: 0.99,
           );
         }
@@ -270,7 +285,7 @@ class AiKitchenService {
       detailNote: 'Скановано штрих-код',
       category: PantryCategory.dairyCheese,
       daysLeft: 7,
-      addedLabel: 'Дод: сьогодні',
+      addedLabel: L10n.current.storeAddedToday,
       confidence: 0.95,
     );
   }
@@ -309,7 +324,7 @@ class AiKitchenService {
             .join(', ');
         final prompt =
             '''
-Перетвори цей реальний контент із соцмереж (${payload.source.label}) на точний кулінарний рецепт українською мовою.
+Перетвори цей реальний контент із соцмереж (${payload.source.label}) на точний кулінарний рецепт ${L10n.current.aiLanguageName}.
 
 ОПИС АВТОРА:
 ${payload.rawText.trim().isEmpty ? '(порожній)' : payload.rawText}
@@ -325,7 +340,7 @@ ${payload.onScreenText.trim().isEmpty ? '(немає)' : payload.onScreenText}
 2. Інакше — бери інгредієнти та кількості, які називаються в субтитрах.
 3. Інакше — з тексту на екрані відео.
 4. Якщо явного списку ніде немає — вияви всі продукти, згадані в кроках/тексті рецепта, і вкажи реалістичну орієнтовну кількість (prepNote: "кількість орієнтовна").
-Перекладай назви продуктів українською. Не вигадуй продуктів, яких немає в тексті. Ігноруй хештеги та жарти, що не стосуються їжі.
+Output product and ingredient names in ${L10n.current.aiLanguageName}. Не вигадуй продуктів, яких немає в тексті. Ігноруй хештеги та жарти, що не стосуються їжі.
 
 Наявні продукти користувача: $pantryKeys
 Поверни ТІЛЬКИ JSON об'єкт:
@@ -531,7 +546,7 @@ ${payload.onScreenText.trim().isEmpty ? '(немає)' : payload.onScreenText}
         final prompt =
             '''
 Ти — шеф-кухар додатку Crisper (Zero-Waste кухня).
-Створи 1 авторський домашній рецепт українською мовою ВИКЛЮЧНО з наявних продуктів користувача, першочергово рятуючи ті, де найменше днів придатності.
+Створи 1 авторський домашній рецепт ${L10n.current.aiLanguageName} ВИКЛЮЧНО з наявних продуктів користувача, першочергово рятуючи ті, де найменше днів придатності.
 Дієта: ${settings.dietMode.label}. Алергії: ${settings.allergies.join(', ')}.
 Наявні продукти: $invText
 Поверни ТІЛЬКИ JSON об'єкт за схемою Recipe:
@@ -577,9 +592,39 @@ ${payload.onScreenText.trim().isEmpty ? '(немає)' : payload.onScreenText}
     await Future<void>.delayed(const Duration(milliseconds: 1100));
 
     final usable = sorted.where((item) {
-      if (settings.dietMode == DietMode.vegetarian &&
-          item.category == PantryCategory.meatFish) {
-        return false;
+      for (final allergy in settings.allergies) {
+        if (IngredientNormalizer.matchesAllergy(
+          allergy,
+          item.canonicalKey,
+          item.name,
+        )) {
+          return false;
+        }
+      }
+      switch (settings.dietMode) {
+        case DietMode.omnivore:
+          break;
+        case DietMode.vegetarian:
+          if (IngredientNormalizer.isMeat(item.canonicalKey, item.name) ||
+              IngredientNormalizer.isFishOrSeafood(
+                item.canonicalKey,
+                item.name,
+              )) {
+            return false;
+          }
+        case DietMode.pescatarian:
+          if (IngredientNormalizer.isMeat(item.canonicalKey, item.name)) {
+            return false;
+          }
+        case DietMode.glutenFree:
+          if (IngredientNormalizer.containsGluten(
+            item.canonicalKey,
+            item.name,
+          )) {
+            return false;
+          }
+        case DietMode.highProtein:
+          break;
       }
       return true;
     }).toList();

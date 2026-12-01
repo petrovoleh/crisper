@@ -10,12 +10,14 @@ import 'screens/modals/planner_and_profile_sheets.dart';
 import 'screens/modals/scanner_sheet.dart';
 import 'screens/modals/social_import_sheet.dart';
 import 'screens/recipes_screen.dart';
+import 'services/recipe_share_service.dart';
 import 'state/kitchen_store.dart';
 import 'theme/crisper_theme.dart';
 import 'widgets/crisper_chrome.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  L10n.syncWithSystem();
   final prefs = await SharedPreferences.getInstance();
   runApp(
     ProviderScope(
@@ -26,10 +28,15 @@ Future<void> main() async {
 }
 
 class CrisperApp extends ConsumerWidget {
-  const CrisperApp({super.key});
+  const CrisperApp({super.key, this.locale});
+
+  final Locale? locale;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (locale != null) {
+      L10n.setLocale(locale!);
+    }
     final themeMode = ref.watch(
       kitchenProvider.select((s) => s.settings.themeMode),
     );
@@ -49,6 +56,7 @@ class CrisperApp extends ConsumerWidget {
       theme: CrisperTheme.light,
       darkTheme: CrisperTheme.dark,
       themeMode: themeMode,
+      locale: locale,
       home: const CrisperShell(),
     );
   }
@@ -57,12 +65,6 @@ class CrisperApp extends ConsumerWidget {
 class CrisperShell extends ConsumerWidget {
   const CrisperShell({super.key});
 
-  static const _subtitles = [
-    'Fridge Inventory',
-    'Recipes Matcher',
-    'Cooking Mode Hub',
-    'Zero Waste Balance',
-  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -72,6 +74,21 @@ class CrisperShell extends ConsumerWidget {
     ) {
       if (next != null && next.isNotEmpty) {
         ref.read(kitchenProvider.notifier).clearPendingSharedUrl();
+        final sharedRecipe = RecipeShareService.tryDecodeFromText(
+          next,
+          catalog: ref.read(kitchenProvider).recipes,
+        );
+        if (sharedRecipe != null) {
+          ref.read(kitchenProvider.notifier).openSharedRecipe(sharedRecipe);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                context.l10n.importSharedRecipeOpened(sharedRecipe.title),
+              ),
+            ),
+          );
+          return;
+        }
         showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
@@ -111,7 +128,12 @@ class CrisperShell extends ConsumerWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(62),
         child: CrisperTopBar(
-          subtitle: _subtitles[activeTab],
+          subtitle: [
+            context.l10n.navSubtitleFridge,
+            context.l10n.navSubtitleRecipes,
+            context.l10n.navSubtitleCooking,
+            context.l10n.navSubtitleBalance,
+          ][activeTab],
           onImportTap: () {
             showModalBottomSheet<void>(
               context: context,

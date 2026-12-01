@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "chromeImportTooltip": "Import a recipe from TikTok / Reels / YouTube",
+  "chromeScanTooltip": "AI scan of your fridge or receipt",
+  "chromeProfileLabel": "Profile & settings",
+  "navFridge": "Fridge",
+  "navRecipes": "Recipes",
+  "navCooking": "Cooking",
+  "navBalance": "Balance",
+  "navSubtitleFridge": "Fridge Inventory",
+  "navSubtitleRecipes": "Recipe Matcher",
+  "navSubtitleCooking": "Cooking Mode Hub",
+  "navSubtitleBalance": "Zero Waste Balance"
+}

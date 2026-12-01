@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "svcDefaultProduct": "Product",
+  "svcAiScan": "AI Scan",
+  "svcBarcodeScan": "Barcode {code}",
+  "@svcBarcodeScan": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "svcDefaultImportedRecipe": "Imported recipe",
+  "svcImportedFromWeb": "Imported from a cooking website."
+}

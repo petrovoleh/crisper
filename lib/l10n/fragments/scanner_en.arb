@@ -1,0 +1,46 @@
+{
+  "@@locale": "en",
+  "scannerTitle": "AI Kitchen Scanner",
+  "scannerSubtitle": "Fridge shelf, receipt, or barcode recognition",
+  "scannerModeFridge": "Fridge",
+  "scannerModeReceipt": "Receipt",
+  "scannerModeBarcode": "Barcode",
+  "scannerBarcodeHint": "Enter or scan EAN-13 barcode (Open Food Facts)",
+  "scannerFind": "Find",
+  "scannerBarcodeDemoMilk": "Milk (4820000451123)",
+  "scannerPinMushrooms": "✓ Mushrooms 96%",
+  "scannerPinCream": "✓ Cream 93%",
+  "scannerAnalyzing": "AI is analyzing photo...",
+  "scannerScanDemoReceipt": "AI Scan demo receipt",
+  "scannerScanShelf": "AI Scan shelf",
+  "scannerCameraTooltip": "Take photo with camera",
+  "scannerGalleryTooltip": "Choose from gallery",
+  "scannerPlaceholderTitle": "Tap “AI Scan shelf”, take a photo or enter a barcode",
+  "scannerPlaceholderBody": "In a few seconds, AI will recognize products, weights, and estimated freshness.",
+  "scannerFoundProducts": "{count, plural, =1{Found 1 product} other{Found {count} products}}",
+  "@scannerFoundProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerSwipeHint": "Swipe left to remove",
+  "scannerConfirm": "Confirm?",
+  "scannerAddedSuccess": "{count, plural, =1{Added 1 product to your fridge!} other{Added {count} products to your fridge!}}",
+  "@scannerAddedSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerAddButton": "Add {count} to fridge",
+  "@scannerAddButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

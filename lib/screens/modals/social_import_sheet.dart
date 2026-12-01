@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../services/ai_kitchen_service.dart';
+import '../../services/recipe_share_service.dart';
 import '../../services/social_recipe_extractor.dart';
 import '../../state/kitchen_store.dart';
 import '../../theme/crisper_theme.dart';
+import '../../l10n/l10n.dart';
 
 class SocialImportSheet extends ConsumerStatefulWidget {
   const SocialImportSheet({super.key, this.initialUrl});
@@ -42,13 +44,30 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
     final text = _urlCtrl.text.trim();
     if (text.isEmpty) return;
 
+    final st = ref.read(kitchenProvider);
+    final sharedRecipe = RecipeShareService.tryDecodeFromText(
+      text,
+      catalog: st.recipes,
+    );
+    if (sharedRecipe != null) {
+      ref.read(kitchenProvider.notifier).openSharedRecipe(sharedRecipe);
+      Navigator.of(context).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            context.l10n.importSharedRecipeOpened(sharedRecipe.title),
+          ),
+        ),
+      );
+      return;
+    }
+
     setState(() {
       _isExtracting = true;
       _errorHint = null;
     });
 
     try {
-      final st = ref.read(kitchenProvider);
       final recipe = await AiKitchenService.importRecipeFromSocialLink(
         urlOrText: text,
         currentPantry: st.pantry,
@@ -59,7 +78,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Рецепт «${recipe.title}» успішно розібрано!'),
+          content: Text(context.l10n.importRecipeParsed(recipe.title)),
         ),
       );
     } on RecipeImportException catch (e) {
@@ -73,7 +92,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
       setState(() {
         _isExtracting = false;
         _errorHint =
-            'Не вдалося завантажити сторінку (перевірте інтернет або вставте текст рецепта прямо сюди).';
+            context.l10n.importFailedPage;
       });
     }
   }
@@ -122,11 +141,11 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Імпорт рецепта із соцмереж',
+                        context.l10n.importTitle,
                         style: CrisperTypography.headlineSm(p.ink),
                       ),
                        Text(
-                         'TikTok • Instagram Reels • YouTube Shorts • Сайти',
+                         context.l10n.importSubtitle,
                          style: CrisperTypography.bodySm(p.muted),
                        ),
                      ],
@@ -154,7 +173,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                    const SizedBox(width: 8),
                    Expanded(
                      child: Text(
-                       'Навіть без опису! Сам читає розшифровку голосу/субтитри відео й відновлює інгредієнти.',
+                       context.l10n.importSpeechFeature,
                        style: CrisperTypography.bodySm(p.ink).copyWith(
                          fontWeight: FontWeight.w500,
                        ),
@@ -174,12 +193,12 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                },
                decoration: InputDecoration(
                  hintText:
-                     'Вставте посилання з TikTok, Instagram Reels, YouTube / Shorts, кулінарного сайту або текст рецепта...',
+                     context.l10n.importInputHint,
                  hintStyle: CrisperTypography.bodySm(p.muted),
                 filled: true,
                 fillColor: p.card,
                 suffixIcon: IconButton(
-                  tooltip: 'Вставити з буфера',
+                  tooltip: context.l10n.importPasteTooltip,
                   onPressed: _pasteClipboard,
                   icon: Icon(Icons.content_paste_rounded, color: p.primary),
                 ),
@@ -218,7 +237,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
             ],
             const SizedBox(height: 12),
             Text(
-              'Швидка перевірка у 1 дотик (реальні кулінарні відео):',
+              context.l10n.importQuickCheckTitle,
               style: CrisperTypography.labelSm(p.muted),
             ),
             const SizedBox(height: 8),
@@ -235,7 +254,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                   backgroundColor: p.sageChipBg,
                   side: BorderSide.none,
                   label: Text(
-                    'TikTok: Ліниві вареники',
+                    context.l10n.importSampleLazyDumplings,
                     style: CrisperTypography.labelSm(p.sageChipText),
                   ),
                   onPressed: () {
@@ -254,7 +273,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                   backgroundColor: p.peachChipBg,
                   side: BorderSide.none,
                   label: Text(
-                    'Instagram Reels: Сирники',
+                    context.l10n.importSampleSyrnyky,
                     style: CrisperTypography.labelSm(p.peachChipText),
                   ),
                   onPressed: () {
@@ -274,7 +293,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                   backgroundColor: p.peachChipBg,
                   side: BorderSide.none,
                   label: Text(
-                    'Shorts без опису (лише голос)',
+                    context.l10n.importSampleVoiceOnly,
                     style: CrisperTypography.labelSm(p.peachChipText),
                   ),
                   onPressed: () {
@@ -294,7 +313,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                   backgroundColor: p.card,
                   side: BorderSide(color: p.border),
                   label: Text(
-                    'YouTube Shorts: Сирники',
+                    context.l10n.importSampleYoutubeSyrnyky,
                     style: CrisperTypography.labelSm(p.ink),
                   ),
                   onPressed: () {
@@ -314,7 +333,7 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                   backgroundColor: p.card,
                   side: BorderSide(color: p.border),
                   label: Text(
-                    'Текст рецепта',
+                    context.l10n.importSampleRecipeText,
                     style: CrisperTypography.labelSm(p.ink),
                   ),
                   onPressed: () {
@@ -356,8 +375,8 @@ class _SocialImportSheetState extends ConsumerState<SocialImportSheet> {
                     : const Icon(Icons.auto_awesome_rounded, size: 18),
                 label: Text(
                   _isExtracting
-                      ? 'Завантажуємо опис та розбираємо рецепт...'
-                      : 'Розібрати рецепт та звірити з холодильником',
+                      ? context.l10n.importLoading
+                      : context.l10n.importParseButton,
                   textAlign: TextAlign.center,
                   style: CrisperTypography.labelLg(p.onPrimary),
                 ),

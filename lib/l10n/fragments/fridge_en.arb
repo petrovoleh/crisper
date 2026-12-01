@@ -1,0 +1,56 @@
+{
+  "@@locale": "en",
+  "fridgeSortTitle": "Sort ingredients",
+  "fridgeZeroWasteBadge": "Zero waste • {count, plural, =1{1 product} other{{count} products}} in stock",
+  "@fridgeZeroWasteBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fridgeHeadline": "Cook with what you have.",
+  "fridgeHeadlineItalic": "Nothing wasted.",
+  "fridgeImportBannerTitle": "Spotted a tasty recipe on TikTok?",
+  "fridgeImportBannerBody": "Paste the link — Crisper will extract the ingredients, amounts and steps and match them with your fridge.",
+  "fridgeImportBannerButton": "Import a recipe from TikTok / Reels",
+  "fridgeUseSoon": "USE SOON",
+  "fridgeItemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@fridgeItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fridgeFindRescueRecipe": "Find a recipe with them ({count, plural, =1{1 dish} other{{count} dishes}})",
+  "@fridgeFindRescueRecipe": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fridgeSearchHint": "Search your ingredients...",
+  "fridgeSortTooltip": "Sort",
+  "fridgeAll": "All",
+  "fridgeHumidity": "Optimal humidity 85%",
+  "fridgeShelves": "Fridge shelves",
+  "fridgeShelfCount": "{count} items",
+  "@fridgeShelfCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fridgeItemRemoved": "“{name}” removed from the fridge",
+  "@fridgeItemRemoved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "fridgeAdd": "Add",
+  "fridgeAddList": "As list",
+  "fridgeReceiptPhoto": "Receipt / Photo"
+}

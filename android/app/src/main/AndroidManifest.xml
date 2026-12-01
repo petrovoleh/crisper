@@ -29,6 +29,15 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="text/plain"/>
             </intent-filter>
+            <!-- Open public Crisper recipe links directly -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="crisper.app" android:pathPrefix="/recipe"/>
+                <data android:scheme="http" android:host="crisper.app" android:pathPrefix="/recipe"/>
+                <data android:scheme="crisper" android:host="recipe"/>
+            </intent-filter>
         </activity>
 
         <!-- Crisper Android Home Screen Widget ("Що псується скоро" + Скан полиці + TikTok рецепт) -->

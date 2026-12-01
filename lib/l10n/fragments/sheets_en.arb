@@ -1,0 +1,109 @@
+{
+  "@@locale": "en",
+  "sheetsAddedItems": "{count, plural, =1{Added 1 item to fridge with smart freshness dates!} other{Added {count} items to fridge with smart freshness dates!}}",
+  "@sheetsAddedItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsHomeSupply": "Home supply",
+  "sheetsAddProductTitle": "Add product to fridge",
+  "sheetsEditProductTitle": "Edit ingredient",
+  "sheetsDeleteFromFridge": "Delete from fridge",
+  "sheetsSingleProduct": "Single product",
+  "sheetsAsListVoice": "List / Voice",
+  "sheetsVoiceHint": "Dictate using keyboard or write separated by comma — Crisper will parse quantities, shelves and shelf life.",
+  "sheetsVoiceExample": "E.g.: milk 1L, two avocados, feta cheese 180g, 300g chicken fillet",
+  "sheetsSampleText": "Example: milk 1L, two avocados, feta cheese 180g",
+  "sheetsParseAndAdd": "Parse and add to fridge",
+  "sheetsProductName": "Product name",
+  "sheetsProductNameHint": "E.g.: Cream 20% or Avocado",
+  "sheetsQuantity": "Quantity",
+  "sheetsUnit": "Unit",
+  "sheetsStorageZone": "Storage zone",
+  "sheetsFreshnessTerm": "Freshness period:",
+  "sheetsUseToday": "Use today",
+  "sheetsDaysShort": "{count} d.",
+  "@sheetsDaysShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsNoteOptional": "Note (optional)",
+  "sheetsNoteHint": "Jar, bunch, farm fresh...",
+  "sheetsSaveProduct": "Save product",
+  "sheetsChooseDishForSlot": "Choose a dish for {slot}",
+  "@sheetsChooseDishForSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "sheetsMatchMeta": "{percent}% match • {minutes} min",
+  "@sheetsMatchMeta": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsPlannerTitle": "Weekly Meal Planner",
+  "sheetsPlannerSubtitle": "Zero-Waste schedule",
+  "sheetsWeekPlanned": "Week automatically planned from items in the fridge!",
+  "sheetsAutoPlan": "Auto-plan",
+  "sheetsCooked": "Cooked!",
+  "sheetsMarkCooked": "Mark as cooked",
+  "sheetsAddDishForSlot": "Add dish for {slot}",
+  "@sheetsAddDishForSlot": {
+    "placeholders": {
+      "slot": {}
+    }
+  },
+  "sheetsRecipePlanMeta": "{minutes} min • {percent}% ingredients at home",
+  "@sheetsRecipePlanMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsCook": "Cook",
+  "sheetsAddedMissing": "{count, plural, =1{Added 1 missing ingredient to Smart shopping list!} other{Added {count} missing ingredients to Smart shopping list!}}",
+  "@sheetsAddedMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetsAllIngredientsInFridge": "All ingredients for the weekly plan are already in your fridge!",
+  "sheetsGenerateWeeklyShopping": "Generate weekly delta shopping list",
+  "sheetsProfileTitle": "Profile & Crisper Kitchen",
+  "sheetsGuestMode": "Guest offline mode • Data protected locally",
+  "sheetsThemeSection": "Visual theme (Warm Culinary Editorial)",
+  "sheetsThemeLight": "Light",
+  "sheetsThemeDark": "Dark",
+  "sheetsThemeAuto": "Auto",
+  "sheetsDietPreferences": "Dietary preferences",
+  "sheetsAllergiesSection": "Allergies & dietary exclusions",
+  "sheetsAllergyLactose": "Lactose-free",
+  "sheetsAllergyGluten": "Gluten-free",
+  "sheetsAllergyEggs": "Egg-free",
+  "sheetsAllergyNuts": "Nut-free",
+  "sheetsAllergySeafood": "Seafood-free",
+  "sheetsServingsFamily": "Base servings for household",
+  "sheetsGeminiApiKeyLabel": "Gemini 2.5 Flash API Key (optional)",
+  "sheetsGeminiApiKeySub": "Without a key, Crisper’s built-in local AI engine is used.",
+  "sheetsDemoRestored": "Kitchen demo data successfully restored!",
+  "sheetsResetDemo": "Reset demo data",
+  "sheetsDone": "Done"
+}

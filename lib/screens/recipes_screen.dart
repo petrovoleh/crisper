@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import '../models/kitchen_models.dart';
 import '../services/ai_kitchen_service.dart';
+import '../services/recipe_share_service.dart';
 import '../state/kitchen_store.dart';
 import '../theme/crisper_theme.dart';
 import '../widgets/crisper_chrome.dart';
 import 'modals/planner_and_profile_sheets.dart';
 import 'modals/social_import_sheet.dart';
+import '../l10n/l10n.dart';
 
 class RecipesScreen extends ConsumerStatefulWidget {
   const RecipesScreen({super.key});
@@ -31,7 +34,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     ref.read(kitchenProvider.notifier).addNewRecipe(recipe);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('AI-сушеф створив для вас: «${recipe.title}»!'),
+        content: Text(context.l10n.recipesAiCreated(recipe.title)),
       ),
     );
   }
@@ -47,10 +50,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
         // Top Smart Selection Header
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
                   width: 22,
@@ -66,17 +73,30 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                   ),
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  'РОЗУМНИЙ ПІДБІР',
-                  style: CrisperTypography.labelSm(p.primary),
+                Flexible(
+                  child: Text(
+                    context.l10n.recipesSmartMatch,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: CrisperTypography.labelSm(p.primary),
+                  ),
                 ),
               ],
             ),
-            Row(
+            Wrap(
+              spacing: 4,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 TextButton.icon(
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: () {
                     showModalBottomSheet<void>(
@@ -85,12 +105,18 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       builder: (_) => const WeeklyMealPlannerSheet(),
                     );
                   },
-                  icon: const Icon(Icons.calendar_month_outlined, size: 16),
-                  label: const Text('План'),
+                  icon: const Icon(Icons.calendar_month_outlined, size: 15),
+                  label: Text(context.l10n.recipesPlan),
                 ),
                 TextButton.icon(
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: () {
                     showModalBottomSheet<void>(
@@ -99,7 +125,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       builder: (_) => const SocialImportSheet(),
                     );
                   },
-                  icon: const Icon(Icons.add_link_rounded, size: 17),
+                  icon: const Icon(Icons.add_link_rounded, size: 16),
                   label: const Text('TikTok / URL'),
                 ),
               ],
@@ -108,12 +134,12 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Що приготувати сьогодні?',
+          context.l10n.recipesHeadline,
           style: CrisperTypography.headlineLg(p.ink),
         ),
         const SizedBox(height: 4),
         Text(
-          'Знайдено ${matches.length} рецептів із ваших ${st.pantry.length} наявних інгредієнтів.',
+          context.l10n.recipesFoundSummary(matches.length, st.pantry.length),
           style: CrisperTypography.bodyMd(p.muted),
         ),
         const SizedBox(height: 14),
@@ -156,11 +182,11 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Імпорт відео з TikTok, Reels та YouTube',
+                          context.l10n.recipesImportTitle,
                           style: CrisperTypography.titleMd(p.ink),
                         ),
                         Text(
-                          'Вставте лінк — ми перетворимо відео на покроковий рецепт',
+                          context.l10n.recipesImportSubtitle,
                           style: CrisperTypography.bodySm(p.muted),
                         ),
                       ],
@@ -189,7 +215,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                   ),
                   icon: const Icon(Icons.add_link_rounded, size: 20),
                   label: Text(
-                    'Вставити посилання з TikTok / Reels',
+                    context.l10n.recipesPasteLink,
                     style: CrisperTypography.labelLg(Colors.white),
                   ),
                 ),
@@ -229,11 +255,11 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Зверніть увагу на терміни',
+                        context.l10n.recipesWatchExpiry,
                         style: CrisperTypography.labelMd(p.terracotta),
                       ),
                       Text(
-                        '${expiring.take(2).map((e) => e.name).join(' та ')} слід використати якнайшвидше',
+                        context.l10n.recipesUseAsap(expiring.take(2).map((e) => e.name).join(context.l10n.recipesAnd)),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: CrisperTypography.bodySm(p.muted),
@@ -335,7 +361,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                        mt == suggestedNow ? '${mt.label} • Зараз' : mt.label,
+                        mt == suggestedNow ? context.l10n.recipesNow(mt.label) : mt.label,
                         style: CrisperTypography.labelSm(
                           active ? p.sageChipText : p.ink,
                         ),
@@ -356,12 +382,12 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                 Icon(Icons.menu_book_outlined, size: 36, color: p.muted),
                 const SizedBox(height: 8),
                 Text(
-                  'У цій категорії поки порожньо',
+                  context.l10n.recipesEmptyTitle,
                   style: CrisperTypography.titleMd(p.ink),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Спробуйте інший фільтр, збережіть улюблену страву або імпортуйте рецепт із TikTok / Reels.',
+                  context.l10n.recipesEmptyBody,
                   textAlign: TextAlign.center,
                   style: CrisperTypography.bodySm(p.muted),
                 ),
@@ -408,12 +434,12 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Бажаєте щось унікальне?',
+                          context.l10n.recipesUniqueTitle,
                           style: CrisperTypography.headlineSm(p.ink),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Штучний інтелект створить персональну страву суто під залишки у вашому холодильнику без необхідності йти в магазин.',
+                          context.l10n.recipesUniqueBody,
                           style: CrisperTypography.bodySm(p.muted),
                         ),
                       ],
@@ -447,8 +473,8 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                       : const Icon(Icons.auto_awesome_rounded, size: 19),
                   label: Text(
                     _isGeneratingAiRecipe
-                        ? 'AI-сушеф компонує страву...'
-                        : 'Згенерувати авторський рецепт від AI-сушефа',
+                        ? context.l10n.recipesAiComposing
+                        : context.l10n.recipesAiGenerate,
                     textAlign: TextAlign.center,
                     style: CrisperTypography.labelLg(p.onPrimary),
                   ),
@@ -457,7 +483,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
               const SizedBox(height: 8),
               Center(
                 child: Text(
-                  '⚡ Генерація триває лише 1–3 секунди',
+                  context.l10n.recipesAiSpeed,
                   style: CrisperTypography.labelSm(p.muted).copyWith(
                     fontWeight: FontWeight.w500,
                   ),
@@ -534,8 +560,8 @@ class _EditorialRecipeCard extends ConsumerWidget {
                                     Flexible(
                                       child: Text(
                                         match.isFullMatch
-                                            ? '100% з ваших продуктів'
-                                            : '${match.matchPercent}% збіг (є ${match.ownedIngredients.length} з ${recipe.ingredients.length})',
+                                            ? context.l10n.recipesFullMatch
+                                            : context.l10n.recipesPartialMatch(match.matchPercent, match.ownedIngredients.length, recipe.ingredients.length),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: CrisperTypography.labelMd(
@@ -558,7 +584,7 @@ class _EditorialRecipeCard extends ConsumerWidget {
                                     borderRadius: BorderRadius.circular(999),
                                   ),
                                   child: Text(
-                                    '⚠️ Рятує: ${match.rescuedItems.take(2).map((e) => e.name.toLowerCase()).join(', ')}',
+                                    context.l10n.recipesRescues(match.rescuedItems.take(2).map((e) => e.name.toLowerCase()).join(', ')),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: CrisperTypography.labelSm(
@@ -595,84 +621,169 @@ class _EditorialRecipeCard extends ConsumerWidget {
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            if (recipe.source != RecipeSource.curated)
-                              Padding(
-                                padding: const EdgeInsets.only(right: 6),
-                                child: Material(
-                                  color: p.card.withValues(alpha: 0.88),
-                                  shape: const CircleBorder(),
-                                  child: PopupMenuButton<String>(
-                                    tooltip: 'Дії з рецептом',
-                                    padding: EdgeInsets.zero,
-                                    icon: Padding(
-                                      padding: const EdgeInsets.all(8),
-                                      child: Icon(
-                                        Icons.more_horiz_rounded,
-                                        size: 19,
-                                        color: p.ink,
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: Material(
+                                color: p.card.withValues(alpha: 0.88),
+                                shape: const CircleBorder(),
+                                child: InkWell(
+                                  customBorder: const CircleBorder(),
+                                  onTap: () {
+                                    final url = RecipeShareService.buildShareUrl(recipe);
+                                    SharePlus.instance.share(
+                                      ShareParams(
+                                        text: context.l10n.recipesShareText(
+                                          recipe.title,
+                                          recipe.cookMinutes,
+                                          url,
+                                        ),
+                                        subject: recipe.title,
                                       ),
+                                    );
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: Icon(
+                                      Icons.share_outlined,
+                                      size: 19,
+                                      color: p.ink,
                                     ),
-                                    onSelected: (action) {
-                                      if (action == 'copy' &&
-                                          recipe.sourceUrl != null) {
-                                        Clipboard.setData(
-                                          ClipboardData(
-                                            text: recipe.sourceUrl!,
-                                          ),
-                                        );
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          const SnackBar(
-                                            content: Text(
-                                              'Посилання на оригінальне відео скопійовано!',
-                                            ),
-                                          ),
-                                        );
-                                      } else if (action == 'delete') {
-                                        ref
-                                            .read(kitchenProvider.notifier)
-                                            .removeRecipe(recipe.id);
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                              'Рецепт «${recipe.title}» видалено.',
-                                            ),
-                                          ),
-                                        );
-                                      }
-                                    },
-                                    itemBuilder: (_) => [
-                                      if (recipe.sourceUrl != null)
-                                        const PopupMenuItem(
-                                          value: 'copy',
-                                          child: Row(
-                                            children: [
-                                              Icon(Icons.link_rounded, size: 18),
-                                              SizedBox(width: 8),
-                                              Text('Скопіювати посилання'),
-                                            ],
-                                          ),
-                                        ),
-                                      const PopupMenuItem(
-                                        value: 'delete',
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.delete_outline_rounded,
-                                              size: 18,
-                                            ),
-                                            SizedBox(width: 8),
-                                            Text('Видалити рецепт'),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
                                   ),
                                 ),
                               ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: Material(
+                                color: p.card.withValues(alpha: 0.88),
+                                shape: const CircleBorder(),
+                                child: PopupMenuButton<String>(
+                                  tooltip: context.l10n.recipesActions,
+                                  padding: EdgeInsets.zero,
+                                  icon: Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: Icon(
+                                      Icons.more_horiz_rounded,
+                                      size: 19,
+                                      color: p.ink,
+                                    ),
+                                  ),
+                                  onSelected: (action) {
+                                    if (action == 'share_recipe') {
+                                      final url = RecipeShareService.buildShareUrl(recipe);
+                                      SharePlus.instance.share(
+                                        ShareParams(
+                                          text: context.l10n.recipesShareText(
+                                            recipe.title,
+                                            recipe.cookMinutes,
+                                            url,
+                                          ),
+                                          subject: recipe.title,
+                                        ),
+                                      );
+                                    } else if (action == 'copy_recipe_link') {
+                                      final url = RecipeShareService.buildShareUrl(recipe);
+                                      Clipboard.setData(ClipboardData(text: url));
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            context.l10n.recipesRecipeLinkCopied,
+                                          ),
+                                        ),
+                                      );
+                                    } else if (action == 'rate') {
+                                      _showRateDialog(context, ref, recipe);
+                                    } else if (action == 'copy' &&
+                                        recipe.sourceUrl != null) {
+                                      Clipboard.setData(
+                                        ClipboardData(
+                                          text: recipe.sourceUrl!,
+                                        ),
+                                      );
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            context.l10n.recipesLinkCopied,
+                                          ),
+                                        ),
+                                      );
+                                    } else if (action == 'delete') {
+                                      ref
+                                          .read(kitchenProvider.notifier)
+                                          .removeRecipe(recipe.id);
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            context.l10n.recipesDeleted(recipe.title),
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  itemBuilder: (_) => [
+                                    PopupMenuItem(
+                                      value: 'share_recipe',
+                                      child: Row(
+                                        children: [
+                                          const Icon(Icons.share_outlined, size: 18),
+                                          const SizedBox(width: 8),
+                                          Text(context.l10n.recipesShareRecipe),
+                                        ],
+                                      ),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'copy_recipe_link',
+                                      child: Row(
+                                        children: [
+                                          const Icon(Icons.link_rounded, size: 18),
+                                          const SizedBox(width: 8),
+                                          Text(context.l10n.recipesCopyRecipeLink),
+                                        ],
+                                      ),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'rate',
+                                      child: Row(
+                                        children: [
+                                          const Icon(Icons.star_outline_rounded, size: 18),
+                                          const SizedBox(width: 8),
+                                          Text(context.l10n.recipesRateTooltip),
+                                        ],
+                                      ),
+                                    ),
+                                    if (recipe.sourceUrl != null)
+                                      PopupMenuItem(
+                                        value: 'copy',
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.video_library_outlined, size: 18),
+                                            const SizedBox(width: 8),
+                                            Text(context.l10n.recipesCopyLink),
+                                          ],
+                                        ),
+                                      ),
+                                    if (recipe.source != RecipeSource.curated)
+                                      PopupMenuItem(
+                                        value: 'delete',
+                                        child: Row(
+                                          children: [
+                                            const Icon(
+                                              Icons.delete_outline_rounded,
+                                              size: 18,
+                                            ),
+                                            const SizedBox(width: 8),
+                                            Text(context.l10n.recipesDelete),
+                                          ],
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ),
                             Material(
                               color: p.card.withValues(alpha: 0.88),
                               shape: const CircleBorder(),
@@ -722,28 +833,68 @@ class _EditorialRecipeCard extends ConsumerWidget {
                         children: [
                           _MetaItem(
                             icon: Icons.schedule_rounded,
-                            label: '${recipe.cookMinutes} хв',
+                            label: context.l10n.modelMinutes(recipe.cookMinutes),
                           ),
                           Text('•', style: TextStyle(color: p.muted)),
                           _MetaItem(
                             icon: Icons.restaurant_menu_rounded,
-                            label: recipe.difficulty,
+                            label: recipe.localizedDifficulty,
                           ),
                           Text('•', style: TextStyle(color: p.muted)),
                           _MetaItem(
                             icon: Icons.group_outlined,
-                            label: '${recipe.defaultServings} порції',
+                            label: context.l10n.recipesServings(recipe.defaultServings),
                           ),
+                          if (recipe.userRating != null) ...[
+                            Text('•', style: TextStyle(color: p.muted)),
+                            InkWell(
+                              onTap: () => _showRateDialog(context, ref, recipe),
+                              borderRadius: BorderRadius.circular(6),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.star_rounded,
+                                    size: 15,
+                                    color: p.terracotta,
+                                  ),
+                                  const SizedBox(width: 2),
+                                  Text(
+                                    '${recipe.userRating}',
+                                    style: CrisperTypography.labelSm(p.terracotta),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),
                     if (match.isFullMatch)
                       Text(
-                        'НУЛЬ ВІДХОДІВ',
+                        context.l10n.recipesZeroWaste,
                         style: CrisperTypography.labelSm(p.primary),
                       ),
                   ],
                 ),
+                if (match.isTasteMatch) ...[
+                  const SizedBox(height: 6),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.auto_awesome_rounded,
+                        size: 14,
+                        color: p.terracotta,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        context.l10n.recipesMatchesTaste,
+                        style: CrisperTypography.labelSm(p.terracotta),
+                      ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 8),
                 Text(
                   recipe.title,
@@ -760,7 +911,7 @@ class _EditorialRecipeCard extends ConsumerWidget {
 
                 // Pantry Matrix Chips (Owned + Missing)
                 Text(
-                  'АНАЛІЗ КОМОРИ:',
+                  context.l10n.recipesPantryAnalysis,
                   style: CrisperTypography.labelSm(p.muted),
                 ),
                 const SizedBox(height: 6),
@@ -790,7 +941,7 @@ class _EditorialRecipeCard extends ConsumerWidget {
                         backgroundColor: p.peachChipBg,
                         side: BorderSide.none,
                         label: Text(
-                          '✕ ${miss.name} (+ список)',
+                          context.l10n.recipesMissingChip(miss.name),
                           style: CrisperTypography.labelSm(p.peachChipText),
                         ),
                         onPressed: () {
@@ -800,7 +951,7 @@ class _EditorialRecipeCard extends ConsumerWidget {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                '«${miss.name}» додано у Розумний список покупок!',
+                                context.l10n.recipesAddedToShopping(miss.name),
                               ),
                             ),
                           );
@@ -833,7 +984,7 @@ class _EditorialRecipeCard extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Порада AI-сушефа',
+                                context.l10n.recipesAiTip,
                                 style: CrisperTypography.labelMd(p.ink),
                               ),
                               const SizedBox(height: 2),
@@ -869,11 +1020,11 @@ class _EditorialRecipeCard extends ConsumerWidget {
                           Flexible(
                             child: Text(
                               match.isFullMatch
-                                  ? 'Усе в холодильнику'
+                                  ? context.l10n.recipesAllInFridge
                                   : (match.missingIngredients.length == 1 &&
                                         match.activeAiTip != null)
-                                  ? 'Є заміна від AI-сушефа'
-                                  : 'Докупити: ${match.missingIngredients.length} інґр.',
+                                  ? context.l10n.recipesAiSubstitute
+                                  : context.l10n.recipesToBuy(match.missingIngredients.length),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: CrisperTypography.labelMd(
@@ -904,7 +1055,7 @@ class _EditorialRecipeCard extends ConsumerWidget {
                       iconAlignment: IconAlignment.end,
                       icon: const Icon(Icons.arrow_forward_rounded, size: 17),
                       label: Text(
-                        match.isFullMatch ? 'Готувати' : 'Переглянути',
+                        match.isFullMatch ? context.l10n.recipesCook : context.l10n.recipesView,
                         style: CrisperTypography.labelMd(p.onPrimary),
                       ),
                     ),
@@ -915,6 +1066,76 @@ class _EditorialRecipeCard extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+  void _showRateDialog(BuildContext context, WidgetRef ref, Recipe recipe) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) {
+        int? selected = recipe.userRating;
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            final p = ctx.palette;
+            return AlertDialog(
+              title: Text(
+                context.l10n.cookingRateTitle,
+                style: CrisperTypography.headlineSm(p.ink),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.cookingRateSubtitle,
+                    style: CrisperTypography.bodySm(p.muted),
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: List.generate(5, (index) {
+                      final star = index + 1;
+                      final filled = selected != null && star <= selected!;
+                      return IconButton(
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () {
+                          final next = selected == star ? null : star;
+                          ref
+                              .read(kitchenProvider.notifier)
+                              .rateRecipe(recipe.id, next);
+                          setDialogState(() => selected = next);
+                          if (next != null) {
+                            Navigator.of(ctx).pop();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  context.l10n.cookingRatedToast(next),
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        icon: Icon(
+                          filled
+                              ? Icons.star_rounded
+                              : Icons.star_border_rounded,
+                          size: 32,
+                          color: filled ? p.terracotta : p.muted,
+                        ),
+                      );
+                    }),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(context.l10n.sheetsDone),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }

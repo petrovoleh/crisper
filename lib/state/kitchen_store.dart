@@ -8,37 +8,57 @@ import '../data/seed_data.dart';
 import '../models/kitchen_models.dart';
 import '../services/ingredient_normalizer.dart';
 import '../services/platform_bridge.dart';
+import '../l10n/l10n.dart';
 
 enum MealTimeFilter {
-  all('Усі прийоми', Icons.restaurant_rounded),
-  breakfast('Сніданок', Icons.wb_twilight_rounded),
-  lunch('Обід', Icons.wb_sunny_outlined),
-  dinner('Вечеря', Icons.nights_stay_outlined);
+  all(Icons.restaurant_rounded),
+  breakfast(Icons.wb_twilight_rounded),
+  lunch(Icons.wb_sunny_outlined),
+  dinner(Icons.nights_stay_outlined);
 
-  const MealTimeFilter(this.label, this.icon);
-  final String label;
+  const MealTimeFilter(this.icon);
   final IconData icon;
+
+  /// Localized display label.
+  String get label => switch (this) {
+        MealTimeFilter.all => L10n.current.storeMealAll,
+        MealTimeFilter.breakfast => L10n.current.modelSlotBreakfast,
+        MealTimeFilter.lunch => L10n.current.modelSlotLunch,
+        MealTimeFilter.dinner => L10n.current.modelSlotDinner,
+      };
 }
 
 enum RecipeFilter {
-  zeroWaste('Найвищий збіг (Zero-Waste)', Icons.eco_outlined),
-  quick('Швидкі (< 25 хв)', Icons.schedule_outlined),
-  rescue('Рятують термінові', Icons.priority_high_rounded),
-  saved('Збережені', Icons.bookmark_outline_rounded),
-  imported('Імпорт & AI', Icons.auto_awesome_outlined);
+  zeroWaste(Icons.eco_outlined),
+  quick(Icons.schedule_outlined),
+  rescue(Icons.priority_high_rounded),
+  saved(Icons.bookmark_outline_rounded),
+  imported(Icons.auto_awesome_outlined);
 
-  const RecipeFilter(this.label, this.icon);
-  final String label;
+  const RecipeFilter(this.icon);
   final IconData icon;
+
+  /// Localized display label.
+  String get label => switch (this) {
+        RecipeFilter.zeroWaste => L10n.current.storeFilterZeroWaste,
+        RecipeFilter.quick => L10n.current.storeFilterQuick,
+        RecipeFilter.rescue => L10n.current.storeFilterRescue,
+        RecipeFilter.saved => L10n.current.storeFilterSaved,
+        RecipeFilter.imported => L10n.current.storeFilterImported,
+      };
 }
 
 enum PantrySort {
-  expiry('За свіжістю (спочатку термінові)'),
-  alphabetical('За алфавітом (А–Я)'),
-  quantity('За кількістю');
+  expiry,
+  alphabetical,
+  quantity;
 
-  const PantrySort(this.label);
-  final String label;
+  /// Localized display label.
+  String get label => switch (this) {
+        PantrySort.expiry => L10n.current.storeSortExpiry,
+        PantrySort.alphabetical => L10n.current.storeSortAlpha,
+        PantrySort.quantity => L10n.current.storeSortQuantity,
+      };
 }
 
 @immutable
@@ -101,13 +121,16 @@ class KitchenState {
     if (tagSet.contains(slot.name)) return true;
     final t = r.title.toLowerCase();
     final isSweetOrEggDish = RegExp(
-      r'(?:сирник|фріттат|омлет|скрембл|вівсян|млинц|олад|вареник|банан|снідан|тост|йогурт)',
+      r'(?:сирник|фріттат|омлет|скрембл|вівсян|млинц|олад|вареник|банан|снідан|тост|йогурт|syrnyky|frittata|omelet|scramble|oat|pancake|crepe|waffle|breakfast|toast|granola)',
     ).hasMatch(t);
     return switch (slot) {
       MealTimeFilter.breakfast => isSweetOrEggDish || r.cookMinutes <= 18,
-      MealTimeFilter.lunch => !t.contains('снідан') || r.caloriesPerServing >= 300,
+      MealTimeFilter.lunch =>
+        (!t.contains('снідан') && !t.contains('breakfast')) ||
+            r.caloriesPerServing >= 300,
       MealTimeFilter.dinner =>
-        tagSet.contains('dinner') || !t.contains('сніданкова'),
+        tagSet.contains('dinner') ||
+            (!t.contains('сніданкова') && !t.contains('breakfast')),
       MealTimeFilter.all => true,
     };
   }
@@ -152,7 +175,53 @@ class KitchenState {
     );
   }
 
-  RecipeMatch matchForRecipe(Recipe recipe) {
+  /// Builds taste affinity maps from all user-rated recipes (1..5 stars).
+  ///
+  /// 5★ = +2, 4★ = +1, 3★ = 0, 2★ = -1, 1★ = -2.
+  (Map<String, int>, Map<String, double>) _buildTasteProfile() {
+    final tagAffinity = <String, int>{};
+    final ingredientAffinity = <String, double>{};
+    for (final r in recipes) {
+      final rating = r.userRating;
+      if (rating == null) continue;
+      final delta = rating - 3;
+      if (delta == 0) continue;
+      for (final tag in r.tags) {
+        tagAffinity[tag] = (tagAffinity[tag] ?? 0) + delta;
+      }
+      for (final ing in r.ingredients) {
+        ingredientAffinity[ing.canonicalKey] =
+            (ingredientAffinity[ing.canonicalKey] ?? 0) + delta * 0.6;
+      }
+    }
+    return (tagAffinity, ingredientAffinity);
+  }
+
+  int _computeTasteScore(
+    Recipe recipe,
+    Map<String, int> tagAffinity,
+    Map<String, double> ingredientAffinity,
+  ) {
+    var score = 0;
+    if (recipe.userRating != null) {
+      score += (recipe.userRating! - 3) * 6;
+    }
+    for (final tag in recipe.tags) {
+      score += (tagAffinity[tag] ?? 0) * 3;
+    }
+    var ingBoost = 0.0;
+    for (final ing in recipe.ingredients) {
+      ingBoost += ingredientAffinity[ing.canonicalKey] ?? 0.0;
+    }
+    score += ingBoost.round();
+    return score.clamp(-18, 24);
+  }
+
+  RecipeMatch matchForRecipe(
+    Recipe recipe, {
+    Map<String, int>? tagAffinity,
+    Map<String, double>? ingredientAffinity,
+  }) {
     final byKey = <String, PantryItem>{
       for (final item in pantry) item.canonicalKey: item,
     };
@@ -182,6 +251,11 @@ class KitchenState {
       pct = 92;
     }
 
+    final profile = (tagAffinity != null && ingredientAffinity != null)
+        ? (tagAffinity, ingredientAffinity)
+        : _buildTasteProfile();
+    final tasteScore = _computeTasteScore(recipe, profile.$1, profile.$2);
+
     return RecipeMatch(
       recipe: recipe,
       ownedIngredients: owned,
@@ -190,6 +264,7 @@ class KitchenState {
       matchPercent: pct.clamp(0, 100),
       activeAiTip: dynamicTip ??
           (recipe.sousChefAdvice.isNotEmpty ? recipe.sousChefAdvice : null),
+      tasteScore: tasteScore,
     );
   }
 
@@ -249,7 +324,16 @@ class KitchenState {
       return true;
     });
 
-    var matches = dietFiltered.map(matchForRecipe).toList();
+    final (tagAffinity, ingredientAffinity) = _buildTasteProfile();
+    var matches = dietFiltered
+        .map(
+          (r) => matchForRecipe(
+            r,
+            tagAffinity: tagAffinity,
+            ingredientAffinity: ingredientAffinity,
+          ),
+        )
+        .toList();
 
     switch (recipeFilter) {
       case RecipeFilter.zeroWaste:
@@ -276,8 +360,14 @@ class KitchenState {
               _recipeFitsMealTime(b.recipe, suggestedNow)
           ? 4
           : 0;
-      final scoreA = a.matchPercent + (a.rescuedItems.length * 8) + timeBoostA;
-      final scoreB = b.matchPercent + (b.rescuedItems.length * 8) + timeBoostB;
+      final scoreA = a.matchPercent +
+          (a.rescuedItems.length * 8) +
+          timeBoostA +
+          a.tasteScore;
+      final scoreB = b.matchPercent +
+          (b.rescuedItems.length * 8) +
+          timeBoostB +
+          b.tasteScore;
       return scoreB.compareTo(scoreA);
     });
     return matches;
@@ -384,7 +474,33 @@ class KitchenController extends StateNotifier<KitchenState> {
             : const KitchenSettings();
 
         if (recipes.isNotEmpty) {
-          final firstRecipe = recipes.first;
+          final seedRecipes = SeedData.initialRecipes();
+          final seedMap = {for (final r in seedRecipes) r.id: r};
+          final mergedRecipes = <Recipe>[];
+          final seenIds = <String>{};
+
+          for (final r in recipes) {
+            seenIds.add(r.id);
+            final seed = seedMap[r.id];
+            if (seed != null) {
+              // Update with seed bilingual data while preserving user rating and bookmark
+              mergedRecipes.add(seed.copyWith(
+                isBookmarked: r.isBookmarked,
+                userRating: r.userRating,
+              ));
+            } else {
+              mergedRecipes.add(r);
+            }
+          }
+
+          // Add newly added seed recipes from catalog updates
+          for (final seed in seedRecipes) {
+            if (!seenIds.contains(seed.id)) {
+              mergedRecipes.add(seed);
+            }
+          }
+
+          final firstRecipe = mergedRecipes.first;
           final initialStepIdx =
               firstRecipe.steps.length > 1 ? 1 : 0;
           final initialSec = firstRecipe.steps.isNotEmpty
@@ -392,7 +508,7 @@ class KitchenController extends StateNotifier<KitchenState> {
               : 180;
           return KitchenState(
             pantry: pantry,
-            recipes: recipes,
+            recipes: mergedRecipes,
             rescuedLogs: rescued,
             shoppingList: shopping,
             mealPlan: mealPlan,
@@ -435,7 +551,7 @@ class KitchenController extends StateNotifier<KitchenState> {
     final exp = state.expiringItems;
     final topLabel = exp.isNotEmpty
         ? '${exp.first.name} (${exp.first.daysLeftBadge})'
-        : 'Усі продукти свіжі';
+        : L10n.current.storeAllFresh;
     PlatformBridge.updateHomeWidget(
       expiringCount: exp.length,
       topUrgentLabel: topLabel,
@@ -512,17 +628,40 @@ class KitchenController extends StateNotifier<KitchenState> {
   }
 
   // --- Pantry Operations ---
+  static double? _convertAmountToUnit(
+    double amount,
+    String fromUnit,
+    String toUnit,
+  ) {
+    final from = L10n.canonicalUnit(fromUnit);
+    final to = L10n.canonicalUnit(toUnit);
+    if (from == to) return amount;
+    if (from == 'кг' && to == 'г') return amount * 1000.0;
+    if (from == 'г' && to == 'кг') return amount / 1000.0;
+    if (from == 'л' && to == 'мл') return amount * 1000.0;
+    if (from == 'мл' && to == 'л') return amount / 1000.0;
+    return null;
+  }
+
   void addOrMergePantryItems(List<PantryItem> incoming) {
     final updated = [...state.pantry];
-    for (final item in incoming) {
-      final idx = updated.indexWhere(
-        (e) =>
-            e.canonicalKey == item.canonicalKey && e.unit == item.unit,
-      );
+    for (final rawItem in incoming) {
+      final item = rawItem.copyWith(unit: L10n.canonicalUnit(rawItem.unit));
+      final idx = updated.indexWhere((e) {
+        if (e.canonicalKey != item.canonicalKey) return false;
+        return _convertAmountToUnit(1, item.unit, e.unit) != null;
+      });
       if (idx >= 0) {
         final existing = updated[idx];
+        final converted = _convertAmountToUnit(
+          item.amountGramsOrPcs,
+          item.unit,
+          existing.unit,
+        )!;
         updated[idx] = existing.copyWith(
-          amountGramsOrPcs: existing.amountGramsOrPcs + item.amountGramsOrPcs,
+          amountGramsOrPcs: double.parse(
+            (existing.amountGramsOrPcs + converted).toStringAsFixed(1),
+          ),
           daysLeft: item.daysLeft < existing.daysLeft
               ? item.daysLeft
               : existing.daysLeft,
@@ -562,6 +701,38 @@ class KitchenController extends StateNotifier<KitchenState> {
     }).toList();
     state = state.copyWith(recipes: updated);
     _persist();
+  }
+
+  /// Sets or clears the user's 1..5 star rating for [recipeId].
+  ///
+  /// Ratings feed directly into the taste profile used by [KitchenState.matchedRecipes].
+  void rateRecipe(String recipeId, int? rating) {
+    final normalized = (rating == null || rating <= 0)
+        ? null
+        : rating.clamp(1, 5);
+    final updated = state.recipes.map((r) {
+      if (r.id == recipeId) {
+        return normalized == null
+            ? r.copyWith(clearRating: true)
+            : r.copyWith(userRating: normalized);
+      }
+      return r;
+    }).toList();
+    state = state.copyWith(recipes: updated);
+    _persist();
+  }
+
+  /// Opens a recipe received via a public Crisper share link.
+  ///
+  /// If the recipe already exists in the user's catalog, it opens directly;
+  /// otherwise it is added and opened in Cooking Mode.
+  void openSharedRecipe(Recipe recipe) {
+    final existingIdx = state.recipes.indexWhere((r) => r.id == recipe.id);
+    if (existingIdx != -1) {
+      startCookingRecipe(state.recipes[existingIdx]);
+      return;
+    }
+    addNewRecipe(recipe, openImmediately: true);
   }
 
   void removeRecipe(String recipeId) {
@@ -735,19 +906,32 @@ class KitchenController extends StateNotifier<KitchenState> {
         if (p.isExpiringSoon) {
           rescuedNames.add(p.name);
         }
-        if (p.unit == matchingIng.unit) {
-          final remaining = p.amountGramsOrPcs - (matchingIng.baseAmount * factor);
-          if (remaining > 5) {
-            nextPantry.add(
-              p.copyWith(amountGramsOrPcs: remaining.roundToDouble()),
-            );
+        final canonicalPantryUnit = L10n.canonicalUnit(p.unit);
+        final usedInPantryUnit = _convertAmountToUnit(
+          matchingIng.baseAmount * factor,
+          matchingIng.unit,
+          canonicalPantryUnit,
+        );
+        if (usedInPantryUnit != null) {
+          final remaining = p.amountGramsOrPcs - usedInPantryUnit;
+          final isSmallGramOrMl =
+              canonicalPantryUnit == 'г' || canonicalPantryUnit == 'мл';
+          final minThreshold = isSmallGramOrMl ? 5.0 : 0.2;
+          if (remaining > minThreshold) {
+            final rounded = isSmallGramOrMl
+                ? remaining.roundToDouble()
+                : double.parse(remaining.toStringAsFixed(1));
+            nextPantry.add(p.copyWith(amountGramsOrPcs: rounded));
           }
         } else {
           final remaining = p.amountGramsOrPcs * 0.65;
-          if (remaining >= 1) {
-            nextPantry.add(
-              p.copyWith(amountGramsOrPcs: remaining.roundToDouble()),
-            );
+          final isSmallGramOrMl =
+              canonicalPantryUnit == 'г' || canonicalPantryUnit == 'мл';
+          if (remaining > (isSmallGramOrMl ? 5.0 : 0.4)) {
+            final rounded = isSmallGramOrMl
+                ? remaining.roundToDouble()
+                : double.parse(remaining.toStringAsFixed(1));
+            nextPantry.add(p.copyWith(amountGramsOrPcs: rounded));
           }
         }
       } else {
@@ -755,15 +939,26 @@ class KitchenController extends StateNotifier<KitchenState> {
       }
     }
 
+    // Mark matching uncooked meal plan slot as cooked
+    var markedOneSlot = false;
+    final nextMealPlan = state.mealPlan.map((entry) {
+      if (!markedOneSlot && !entry.isCooked && entry.recipeId == recipe.id) {
+        markedOneSlot = true;
+        return entry.copyWith(isCooked: true);
+      }
+      return entry;
+    }).toList();
+
     final rescuedGrams = (recipe.rescuedGrams * factor).round();
     final rescuedKgDelta = rescuedGrams / 1000.0;
+    final fallbackTitle = recipe.ingredients.isNotEmpty
+        ? recipe.ingredients.first.name
+        : recipe.title;
     final newLog = RescuedItemLog(
       id: 'res_${DateTime.now().millisecondsSinceEpoch}',
-      title: rescuedNames.isNotEmpty
-          ? rescuedNames.join(', ')
-          : recipe.ingredients.first.name,
-      dishNote: 'Приготовано: ${recipe.title}',
-      amountBadge: '$rescuedGrams г',
+      title: rescuedNames.isNotEmpty ? rescuedNames.join(', ') : fallbackTitle,
+      dishNote: L10n.current.storeCooked(recipe.title),
+      amountBadge: L10n.current.storeGrams(rescuedGrams),
       iconName: 'leaf',
     );
 
@@ -774,7 +969,8 @@ class KitchenController extends StateNotifier<KitchenState> {
       rescuedKgThisWeek: double.parse(
         (s.rescuedKgThisWeek + rescuedKgDelta).toStringAsFixed(2),
       ),
-      savedUahTotal: s.savedUahTotal + (rescuedGrams * 0.45).round().clamp(45, 220),
+      savedUahTotal:
+          s.savedUahTotal + (rescuedGrams * 0.45).round().clamp(45, 220),
       co2SavedKg:
           double.parse((s.co2SavedKg + rescuedKgDelta * 2.2).toStringAsFixed(1)),
       zeroWasteScore: (s.zeroWasteScore + 1).clamp(0, 99),
@@ -782,6 +978,7 @@ class KitchenController extends StateNotifier<KitchenState> {
 
     state = state.copyWith(
       pantry: nextPantry,
+      mealPlan: nextMealPlan,
       rescuedLogs: [newLog, ...state.rescuedLogs],
       settings: nextSettings,
       isTimerRunning: false,
@@ -795,17 +992,18 @@ class KitchenController extends StateNotifier<KitchenState> {
     final exists =
         state.shoppingList.any((s) => s.canonicalKey == ing.canonicalKey);
     if (exists) return;
+    final canonicalUnit = L10n.canonicalUnit(ing.unit);
     final amtStr = IngredientNormalizer.formatCompactAmount(ing.baseAmount);
     final item = ShoppingListItem(
       id: 'sh_${DateTime.now().millisecondsSinceEpoch}',
       name: ing.name,
       canonicalKey: ing.canonicalKey,
-      quantityBadge: '$amtStr ${ing.unit}',
+      quantityBadge: '$amtStr ${L10n.unit(canonicalUnit)}',
       numericAmount: ing.baseAmount,
-      unit: ing.unit,
-      statusHighlight: 'Відсутній у коморі',
+      unit: canonicalUnit,
+      statusHighlight: L10n.current.storeMissingInPantry,
       isUrgentLowStock: true,
-      reasonSubtitle: 'Потрібний для: $recipeTitle',
+      reasonSubtitle: L10n.current.storeNeededFor(recipeTitle),
       category: IngredientNormalizer.inferCategory(ing.canonicalKey, ing.name),
     );
     state = state.copyWith(shoppingList: [item, ...state.shoppingList]);
@@ -825,19 +1023,19 @@ class KitchenController extends StateNotifier<KitchenState> {
     required String unit,
     required PantryCategory category,
   }) {
-    final key =
-        name.trim().toLowerCase().replaceAll(RegExp(r'[^a-zа-яіїєґ0-9]+'), '_');
-    final amtStr =
-        amount == amount.roundToDouble() ? amount.toInt().toString() : '$amount';
+    final trimmed = name.trim();
+    final key = IngredientNormalizer.canonicalize(trimmed, state.pantry);
+    final canonicalUnit = L10n.canonicalUnit(unit);
+    final amtStr = IngredientNormalizer.formatCompactAmount(amount);
     final item = ShoppingListItem(
       id: 'sh_${DateTime.now().millisecondsSinceEpoch}',
-      name: name.trim(),
+      name: trimmed,
       canonicalKey: key,
-      quantityBadge: '$amtStr $unit',
+      quantityBadge: '$amtStr ${L10n.unit(canonicalUnit)}',
       numericAmount: amount,
-      unit: unit,
-      statusHighlight: 'Додано вручну',
-      reasonSubtitle: 'Для поповнення домашніх запасів',
+      unit: canonicalUnit,
+      statusHighlight: L10n.current.storeAddedManually,
+      reasonSubtitle: L10n.current.storeRestockReason,
       category: category,
     );
     state = state.copyWith(shoppingList: [item, ...state.shoppingList]);
@@ -865,13 +1063,13 @@ class KitchenController extends StateNotifier<KitchenState> {
             canonicalKey: b.canonicalKey,
             amountGramsOrPcs: b.numericAmount,
             unit: b.unit,
-            detailNote: 'Зі списку покупок',
+            detailNote: L10n.current.storeFromShoppingList,
             category: b.category,
             daysLeft: IngredientNormalizer.inferDefaultShelfDays(
               b.canonicalKey,
               b.category,
             ),
-            addedLabel: 'Дод: сьогодні',
+            addedLabel: L10n.current.storeAddedToday,
           ),
         )
         .toList();
@@ -948,41 +1146,64 @@ class KitchenController extends StateNotifier<KitchenState> {
   int syncMealPlanMissingToShopping() {
     int added = 0;
     final nextShopping = [...state.shoppingList];
-    final ownedKeys = state.pantry.map((e) => e.canonicalKey).toSet();
+    final ownedKeys = state.pantry
+        .where((e) => e.amountGramsOrPcs > 0)
+        .map((e) => e.canonicalKey)
+        .toSet();
 
     for (final entry in state.mealPlan) {
+      if (entry.isCooked) continue;
       final recipe =
           state.recipes.where((r) => r.id == entry.recipeId).firstOrNull;
       if (recipe == null) continue;
       for (final ing in recipe.ingredients) {
-        if (!ownedKeys.contains(ing.canonicalKey) &&
-            !nextShopping.any((s) => s.canonicalKey == ing.canonicalKey)) {
-          added++;
-          final amtStr = IngredientNormalizer.formatCompactAmount(
+        if (ownedKeys.contains(ing.canonicalKey)) continue;
+        final canonicalIngUnit = L10n.canonicalUnit(ing.unit);
+        final existingIdx = nextShopping.indexWhere(
+          (s) => s.canonicalKey == ing.canonicalKey,
+        );
+        if (existingIdx >= 0) {
+          final existing = nextShopping[existingIdx];
+          final converted = _convertAmountToUnit(
             ing.baseAmount,
+            canonicalIngUnit,
+            existing.unit,
           );
-          nextShopping.insert(
-            0,
-            ShoppingListItem(
-              id: 'sh_plan_${DateTime.now().millisecondsSinceEpoch}_$added',
-              name: ing.name,
-              canonicalKey: ing.canonicalKey,
-              quantityBadge: '$amtStr ${ing.unit}',
-              numericAmount: ing.baseAmount,
-              unit: ing.unit,
-              statusHighlight: 'Для тижневого меню',
-              isUrgentLowStock: true,
-              reasonSubtitle: 'Заплановано: ${recipe.title}',
-              category: IngredientNormalizer.inferCategory(
-                ing.canonicalKey,
-                ing.name,
-              ),
-            ),
-          );
+          if (converted != null) {
+            final newTotal = existing.numericAmount + converted;
+            final amtStr = IngredientNormalizer.formatCompactAmount(newTotal);
+            nextShopping[existingIdx] = existing.copyWith(
+              numericAmount: newTotal,
+              quantityBadge: '$amtStr ${L10n.unit(existing.unit)}',
+            );
+          }
+          continue;
         }
+        added++;
+        final amtStr = IngredientNormalizer.formatCompactAmount(
+          ing.baseAmount,
+        );
+        nextShopping.insert(
+          0,
+          ShoppingListItem(
+            id: 'sh_plan_${DateTime.now().millisecondsSinceEpoch}_$added',
+            name: ing.name,
+            canonicalKey: ing.canonicalKey,
+            quantityBadge: '$amtStr ${L10n.unit(canonicalIngUnit)}',
+            numericAmount: ing.baseAmount,
+            unit: canonicalIngUnit,
+            statusHighlight: L10n.current.storeForWeeklyMenu,
+            isUrgentLowStock: true,
+            reasonSubtitle: L10n.current.storePlannedFor(recipe.title),
+            category: IngredientNormalizer.inferCategory(
+              ing.canonicalKey,
+              ing.name,
+            ),
+          ),
+        );
       }
     }
-    if (added > 0) {
+    if (added > 0 || nextShopping != state.shoppingList) {
       state = state.copyWith(shoppingList: nextShopping);
       _persist();
     }
@@ -997,6 +1218,7 @@ class KitchenController extends StateNotifier<KitchenState> {
 
   Future<void> resetDemoData() async {
     _stopTimerInternal();
+    PlatformBridge.setKeepScreenOn(false);
     await _prefs.remove(_storageKey);
     state = KitchenState(
       pantry: SeedData.initialPantry(),
@@ -1006,6 +1228,7 @@ class KitchenController extends StateNotifier<KitchenState> {
       mealPlan: SeedData.initialMealPlan(),
       settings: state.settings,
     );
+    _syncHomeWidget();
   }
 
   @override

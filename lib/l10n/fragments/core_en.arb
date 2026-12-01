@@ -4,5 +4,13 @@
   "aiLanguageName": "English (US)",
   "@aiLanguageName": {
     "description": "Name of this language, written in English, used to instruct the AI model which language to respond in."
-  }
+  },
+  "unitG": "g",
+  "unitKg": "kg",
+  "unitMl": "ml",
+  "unitL": "l",
+  "unitPcs": "pcs",
+  "unitPack": "pack",
+  "unitTbsp": "tbsp",
+  "unitTsp": "tsp"
 }

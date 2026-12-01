@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "importRecipeParsed": "Recipe “{title}” successfully parsed!",
+  "@importRecipeParsed": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "importFailedPage": "Could not load page (check internet or paste recipe text directly here).",
+  "importTitle": "Import recipe from social media",
+  "importSubtitle": "TikTok • Instagram Reels • YouTube Shorts • Websites",
+  "importSpeechFeature": "Even without a description! Reads video voice transcription/subtitles and restores ingredients.",
+  "importInputHint": "Paste link from TikTok, Instagram Reels, YouTube / Shorts, food blog or recipe text...",
+  "importPasteTooltip": "Paste from clipboard",
+  "importQuickCheckTitle": "Quick 1-tap check (real cooking videos):",
+  "importSampleLazyDumplings": "TikTok: Lazy dumplings",
+  "importSampleSyrnyky": "Instagram Reels: Syrnyky",
+  "importSampleVoiceOnly": "Shorts voice only (no description)",
+  "importSampleYoutubeSyrnyky": "YouTube Shorts: Syrnyky",
+  "importSampleRecipeText": "Recipe text",
+  "importLoading": "Loading description and parsing recipe...",
+  "importParseButton": "Parse recipe & match with fridge"
+}

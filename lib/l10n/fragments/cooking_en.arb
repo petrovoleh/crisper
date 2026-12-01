@@ -1,0 +1,105 @@
+{
+  "@@locale": "en",
+  "cookingChooseRecipe": "Choose a recipe to cook",
+  "cookingRecipeMeta": "{minutes} min • {steps, plural, =1{1 step} other{{steps} steps}}",
+  "@cookingRecipeMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingDoneTitle": "Dish cooked! Deduct the products?",
+  "cookingDoneBody": "Crisper will automatically update your fridge stock and add +{grams} g to your Zero-Waste balance.",
+  "@cookingDoneBody": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingUsed": "Used: {amount}",
+  "@cookingUsed": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "cookingEnjoy": "Enjoy! Rescued +{grams} g of food, balance updated.",
+  "@cookingEnjoy": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingFinishUpdate": "Finish and update fridge",
+  "cookingModeActive": "Cooking Mode • Screen stays on",
+  "cookingOtherDish": "Another dish",
+  "cookingSeasonal": "Seasonal",
+  "cookingTotal": "Total",
+  "cookingKcalPerServing": "kcal / serving",
+  "cookingRescued": "Rescued",
+  "cookingLevel": "Level",
+  "cookingIngredients": "Ingredients",
+  "cookingAllPrepared": "✓ All prepared (reset)",
+  "cookingMarkPrepared": "Tick off what’s prepared • All ✓",
+  "cookingUseUrgently": "USE URGENTLY",
+  "cookingLeft": "⚠️ Left: {badge}",
+  "@cookingLeft": {
+    "placeholders": {
+      "badge": {}
+    }
+  },
+  "cookingInStock": "✓ In stock • {note}",
+  "@cookingInStock": {
+    "placeholders": {
+      "note": {}
+    }
+  },
+  "cookingCheckPantry": "Check your pantry",
+  "cookingSpiceShelf": "From the spice shelf: ",
+  "cookingSubstituteTip": "Sous-Chef’s substitution tip",
+  "cookingSmartPantry": "Smart pantry",
+  "cookingFocusStep": "FOCUS MODE : STEP {current} OF {total}",
+  "@cookingFocusStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPercentDone": "{percent}% done",
+  "@cookingPercentDone": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingTimerDone": "Timer finished!",
+  "cookingTimerEstimated": "Estimated step time (Crisper estimate)",
+  "cookingTimerRecipe": "Recommended time from the recipe",
+  "cookingPause": "Pause",
+  "cookingStart": "Start",
+  "cookingPlusMinute": "+ 1 min",
+  "cookingResetTimer": "Reset timer",
+  "cookingSwipeHint": "← Swipe the card left or right to change step →",
+  "cookingFinishDeduct": "Finish and deduct products",
+  "cookingNextStep": "Next step (Step {number}: {title})",
+  "@cookingNextStep": {
+    "placeholders": {
+      "title": {},
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPrevStep": "Previous step",
+  "cookingFinish": "Finish cooking"
+}

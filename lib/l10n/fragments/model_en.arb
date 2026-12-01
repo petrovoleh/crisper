@@ -1,0 +1,57 @@
+{
+  "@@locale": "en",
+  "modelCatCrisper": "Crisper drawer",
+  "modelCatDairy": "Dairy & Cheese",
+  "modelCatMeat": "Meat & Fish",
+  "modelCatPantry": "Pantry & Spices",
+  "modelCatFreezer": "Freezer",
+  "modelToday": "Today",
+  "modelDaysLeft": "{count, plural, =1{1 day} other{{count} days}}",
+  "@modelDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelStageBaking": "Baking",
+  "modelStageSimmering": "Simmering",
+  "modelStageBoiling": "Boiling",
+  "modelStageFrying": "Frying",
+  "modelStageShaping": "Shaping",
+  "modelStageResting": "Resting",
+  "modelStageServing": "Serving",
+  "modelStagePrep": "Prep & mixing",
+  "modelStageCooking": "Cooking",
+  "modelSeconds": "{count} sec",
+  "@modelSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelMinutes": "{count} min",
+  "@modelMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelSourceCurated": "Crisper Editorial",
+  "modelSourceAiChef": "AI Sous-Chef",
+  "modelSourceWeb": "Cooking blog",
+  "modelDefaultSpiceShelf": "Extra virgin olive oil (2 tbsp), sea salt and freshly ground pepper to taste.",
+  "modelDifficultyEasy": "Easy",
+  "modelDifficultyMedium": "Medium",
+  "modelDifficultyHard": "Hard",
+  "modelSlotBreakfast": "Breakfast",
+  "modelSlotLunch": "Lunch",
+  "modelSlotDinner": "Dinner",
+  "modelDietOmnivore": "Omnivore",
+  "modelDietVegetarian": "Vegetarian",
+  "modelDietPescatarian": "Pescatarian",
+  "modelDietGlutenFree": "Gluten-free",
+  "modelDietHighProtein": "High-protein"
+}
