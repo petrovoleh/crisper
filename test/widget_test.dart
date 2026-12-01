@@ -1,3 +1,5 @@
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:crisper/l10n/l10n.dart';
 import 'package:crisper/data/seed_data.dart';
 import 'package:crisper/main.dart';
 import 'package:crisper/models/kitchen_models.dart';
@@ -371,7 +373,7 @@ Bake in the oven at 180C for 20 minutes until golden.
       await tester.pumpWidget(
         ProviderScope(
           overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-          child: const CrisperApp(),
+          child: const CrisperApp(locale: Locale('uk')),
         ),
       );
       await tester.pumpAndSettle();
@@ -424,6 +426,14 @@ Bake in the oven at 180C for 20 minutes until golden.
         ProviderScope(
           overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
           child: MaterialApp(
+            locale: const Locale('uk'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: CrisperTheme.light,
             home: const Scaffold(body: SocialImportSheet()),
           ),
@@ -632,6 +642,14 @@ Bake in the oven at 180C for 20 minutes until golden.
         ProviderScope(
           overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
           child: MaterialApp(
+            locale: const Locale('uk'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: CrisperTheme.light,
             home: const Scaffold(body: ProfileSettingsSheet()),
           ),
@@ -648,6 +666,14 @@ Bake in the oven at 180C for 20 minutes until golden.
         ProviderScope(
           overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
           child: MaterialApp(
+            locale: const Locale('uk'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: CrisperTheme.light,
             home: const Scaffold(body: WeeklyMealPlannerSheet()),
           ),

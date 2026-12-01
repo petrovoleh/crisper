@@ -1,0 +1,37 @@
+{
+  "branch": "test/full-app",
+  "test_location": "test/",
+  "test_framework": "flutter_test",
+  "feature": "Full app test coverage (models, services, state, screens, and modals)",
+  "created_at": "2026-12-01T11:43:30+02:00",
+  "plan_approved": true,
+  "last_execution": "2026-12-01T12:27:01+02:00",
+  "total_tests": 112,
+  "passed": 112,
+  "skipped": 0,
+  "failed": 0,
+  "test_files_written": [
+    "test/models_test.dart",
+    "test/services_unit_test.dart",
+    "test/kitchen_store_test.dart",
+    "test/screens_and_modals_test.dart"
+  ],
+  "source_files": [
+    "lib/models/kitchen_models.dart",
+    "lib/services/ingredient_normalizer.dart",
+    "lib/services/social_recipe_extractor.dart",
+    "lib/services/recipe_share_service.dart",
+    "lib/services/ai_kitchen_service.dart",
+    "lib/services/platform_bridge.dart",
+    "lib/state/kitchen_store.dart",
+    "lib/screens/fridge_screen.dart",
+    "lib/screens/recipes_screen.dart",
+    "lib/screens/cooking_mode_screen.dart",
+    "lib/screens/balance_screen.dart",
+    "lib/screens/modals/planner_and_profile_sheets.dart",
+    "lib/screens/modals/scanner_sheet.dart",
+    "lib/screens/modals/social_import_sheet.dart",
+    "lib/widgets/crisper_chrome.dart",
+    "lib/main.dart"
+  ]
+}
