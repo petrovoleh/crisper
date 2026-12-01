@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:crisper/data/seed_data.dart';
 import 'package:crisper/l10n/l10n.dart';
@@ -898,6 +899,10 @@ void main() {
         await tester.tap(find.text(L10n.current.sheetsAutoPlan));
         await tester.pumpAndSettle();
 
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(CrisperShell)),
+        );
+        expect(container.read(kitchenProvider).mealPlan, isNotEmpty);
         expect(find.text(L10n.current.sheetsWeekPlanned), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
@@ -1009,6 +1014,28 @@ void main() {
         await tester.tap(find.text(L10n.current.importParseButton));
         await tester.pumpAndSettle();
 
+        expect(find.byType(SocialImportSheet), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(SocialImportSheet),
+            matching: find.byIcon(Icons.info_outline_rounded),
+          ),
+          findsOneWidget,
+        );
+
+        // Offline/unreachable URL also stays open with non-empty error feedback
+        await HttpOverrides.runZoned(
+          () async {
+            await tester.enterText(
+              inputField,
+              'https://www.tiktok.com/@chef/video/999999999999',
+            );
+            await tester.tap(find.text(L10n.current.importParseButton));
+            await tester.pumpAndSettle();
+          },
+          createHttpClient: (_) =>
+              throw const SocketException('Offline test environment'),
+        );
         expect(find.byType(SocialImportSheet), findsOneWidget);
         expect(
           find.descendant(

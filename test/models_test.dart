@@ -267,6 +267,48 @@ void main() {
       expect(inferred.timerSeconds, 300);
       expect(inferred.isTimerEstimated, isFalse);
     });
+
+    test('inferActionTitle and formatApproxMinutes cover stages and durations', () {
+      expect(
+        CookingStep.inferActionTitle('Bake in oven for 20 min', stepNumber: 1),
+        L10n.current.modelStageBaking,
+      );
+      expect(
+        CookingStep.inferActionTitle('Simmer gently', stepNumber: 2),
+        L10n.current.modelStageSimmering,
+      );
+      expect(
+        CookingStep.inferActionTitle('Boil salted water', stepNumber: 3),
+        L10n.current.modelStageBoiling,
+      );
+      expect(
+        CookingStep.inferActionTitle('Fry in skillet until golden', stepNumber: 4),
+        L10n.current.modelStageFrying,
+      );
+      expect(
+        CookingStep.inferActionTitle('Shape into patties', stepNumber: 5),
+        L10n.current.modelStageShaping,
+      );
+      expect(
+        CookingStep.inferActionTitle('Chill in fridge', stepNumber: 6),
+        L10n.current.modelStageResting,
+      );
+      expect(
+        CookingStep.inferActionTitle('Plate and serve warm', stepNumber: 7),
+        L10n.current.modelStageServing,
+      );
+      expect(
+        CookingStep.inferActionTitle('Chop herbs finely', stepNumber: 8),
+        L10n.current.modelStagePrep,
+      );
+      expect(
+        CookingStep.inferActionTitle('Finish the dish', stepNumber: 9),
+        L10n.current.modelStageCooking,
+      );
+
+      expect(CookingStep.formatApproxMinutes(45), L10n.current.modelSeconds(45));
+      expect(CookingStep.formatApproxMinutes(180), L10n.current.modelMinutes(3));
+    });
   });
 
   group('RecipeSource & Recipe', () {

@@ -322,6 +322,69 @@ void main() {
       ).filteredPantry;
       expect(byQuantity.map((e) => e.id).toList(), ['3', '1', '2']);
     });
+
+    test('expiringItems sorts daysLeft <= 2 and activeRecipe falls back to first', () {
+      final expiring = [
+        _makePantryItem(
+          id: 'p_ok',
+          name: 'Apple',
+          canonicalKey: 'apple',
+          amount: 100,
+          daysLeft: 5,
+        ),
+        _makePantryItem(
+          id: 'p_day2',
+          name: 'Spinach',
+          canonicalKey: 'spinach',
+          amount: 100,
+          daysLeft: 2,
+        ),
+        _makePantryItem(
+          id: 'p_day0',
+          name: 'Yogurt',
+          canonicalKey: 'greek_yogurt',
+          amount: 100,
+          daysLeft: 0,
+        ),
+      ];
+      final fallbackRecipe = _makeRecipe(
+        id: 'r_fallback',
+        title: 'Fallback Omelette',
+        cookMinutes: 10,
+        ingredients: const [
+          RecipeIngredient(
+            name: 'Spinach',
+            canonicalKey: 'spinach',
+            baseAmount: 100,
+            unit: 'г',
+          ),
+          RecipeIngredient(
+            name: 'Cream',
+            canonicalKey: 'heavy_cream',
+            baseAmount: 50,
+            unit: 'мл',
+            substituteKey: 'greek_yogurt',
+            substituteTip: 'Use yogurt instead of cream',
+          ),
+        ],
+      );
+      final st = KitchenState(
+        pantry: expiring,
+        recipes: [fallbackRecipe],
+        rescuedLogs: const [],
+        shoppingList: const [],
+        mealPlan: const [],
+        settings: const KitchenSettings(),
+        activeRecipeId: 'missing_id',
+      );
+
+      expect(st.expiringItems.map((e) => e.id).toList(), ['p_day0', 'p_day2']);
+      expect(st.activeRecipe.id, 'r_fallback');
+
+      final match = st.matchForRecipe(fallbackRecipe);
+      expect(match.matchPercent, 92);
+      expect(match.activeAiTip, 'Use yogurt instead of cream');
+    });
   });
 
   group('KitchenState.matchedRecipes', () {
@@ -778,6 +841,129 @@ void main() {
         );
         expect(nextState.activeRecipeId, nextState.recipes.first.id);
         expect(nextState.cookingStepIndex, 0);
+
+        // Guard: removing the last remaining recipe is a no-op
+        while (container.read(kitchenProvider).recipes.length > 1) {
+          final idToRemove = container.read(kitchenProvider).recipes.last.id;
+          controller.removeRecipe(idToRemove);
+        }
+        final lastRecipeId = container.read(kitchenProvider).recipes.single.id;
+        controller.removeRecipe(lastRecipeId);
+        expect(container.read(kitchenProvider).recipes, hasLength(1));
+      },
+    );
+
+    test(
+      'rateRecipe clamps/clears ratings and openSharedRecipe handles existing and new recipes',
+      () async {
+        final container = await createContainer();
+        final controller = container.read(kitchenProvider.notifier);
+
+        final existing = container.read(kitchenProvider).recipes.first;
+        controller.rateRecipe(existing.id, 9);
+        expect(
+          container
+              .read(kitchenProvider)
+              .recipes
+              .firstWhere((r) => r.id == existing.id)
+              .userRating,
+          5,
+        );
+        controller.rateRecipe(existing.id, 0);
+        expect(
+          container
+              .read(kitchenProvider)
+              .recipes
+              .firstWhere((r) => r.id == existing.id)
+              .userRating,
+          isNull,
+        );
+
+        controller.openSharedRecipe(existing);
+        expect(container.read(kitchenProvider).activeTab, 2);
+        expect(container.read(kitchenProvider).activeRecipeId, existing.id);
+
+        final sharedNew = _makeRecipe(
+          id: 'r_shared_new',
+          title: 'Shared Bowl',
+          cookMinutes: 12,
+          source: RecipeSource.tiktok,
+          ingredients: const [
+            RecipeIngredient(
+              name: 'Eggs',
+              canonicalKey: 'eggs',
+              baseAmount: 2,
+              unit: 'шт',
+            ),
+          ],
+        );
+        controller.openSharedRecipe(sharedNew);
+        expect(container.read(kitchenProvider).activeRecipeId, 'r_shared_new');
+        expect(
+          container
+              .read(kitchenProvider)
+              .recipes
+              .any((r) => r.id == 'r_shared_new'),
+          isTrue,
+        );
+      },
+    );
+
+    test(
+      'navigation, filters, sort, and pending clear methods update state and keepScreenOn',
+      () async {
+        final container = await createContainer();
+        final controller = container.read(kitchenProvider.notifier);
+
+        controller.setTab(2);
+        expect(container.read(kitchenProvider).activeTab, 2);
+        expect(
+          platformCalls.any(
+            (c) =>
+                c.method == 'setKeepScreenOn' &&
+                (c.arguments as Map?)?['enabled'] == true,
+          ),
+          isTrue,
+        );
+
+        controller.setTab(0);
+        expect(container.read(kitchenProvider).activeTab, 0);
+        expect(
+          platformCalls.any(
+            (c) =>
+                c.method == 'setKeepScreenOn' &&
+                (c.arguments as Map?)?['enabled'] == false,
+          ),
+          isTrue,
+        );
+
+        controller.openRescueRecipes();
+        expect(container.read(kitchenProvider).activeTab, 1);
+        expect(
+          container.read(kitchenProvider).recipeFilter,
+          RecipeFilter.rescue,
+        );
+
+        controller.setPantrySearch('spinach');
+        controller.setCategoryFilter(PantryCategory.crisperDrawer);
+        controller.setPantrySort(PantrySort.alphabetical);
+        controller.setRecipeFilter(RecipeFilter.quick);
+        controller.setMealTimeFilter(MealTimeFilter.breakfast);
+        var state = container.read(kitchenProvider);
+        expect(state.pantrySearch, 'spinach');
+        expect(state.selectedCategory, PantryCategory.crisperDrawer);
+        expect(state.pantrySort, PantrySort.alphabetical);
+        expect(state.recipeFilter, RecipeFilter.quick);
+        expect(state.mealTimeFilter, MealTimeFilter.breakfast);
+
+        controller.setCategoryFilter(null);
+        expect(container.read(kitchenProvider).selectedCategory, isNull);
+
+        controller.clearPendingSharedUrl();
+        controller.clearPendingQuickAction();
+        state = container.read(kitchenProvider);
+        expect(state.pendingSharedUrl, isNull);
+        expect(state.pendingQuickAction, isNull);
       },
     );
   });
@@ -863,6 +1049,32 @@ void main() {
             .effectiveTimerSeconds;
         expect(state.timerSecondsLeft, expectedStepSec);
         expect(state.isTimerRunning, isFalse);
+
+        // Countdown completion to 0 and restart from 0
+        final oneSecRecipe = _makeRecipe(
+          id: 'r_one_sec',
+          title: 'Quick Timer',
+          cookMinutes: 1,
+          steps: const [
+            CookingStep(
+              shortTitle: 'Tick',
+              instruction: 'Wait 1 sec',
+              detailTip: '',
+              timerSeconds: 1,
+            ),
+          ],
+        );
+        controller.addNewRecipe(oneSecRecipe, openImmediately: true);
+        expect(container.read(kitchenProvider).timerSecondsLeft, 1);
+        controller.toggleTimer();
+        await Future<void>.delayed(const Duration(milliseconds: 1150));
+        expect(container.read(kitchenProvider).timerSecondsLeft, 0);
+        expect(container.read(kitchenProvider).isTimerRunning, isFalse);
+
+        controller.toggleTimer();
+        expect(container.read(kitchenProvider).isTimerRunning, isTrue);
+        expect(container.read(kitchenProvider).timerSecondsLeft, 1);
+        controller.toggleTimer();
       },
     );
 
@@ -1102,6 +1314,37 @@ void main() {
           7,
         );
         expect(filled.where((e) => e.slot == MealSlot.dinner).length, 7);
+
+        expect(controller.moveCheckedShoppingToPantry(), 0);
+        controller.addCustomShoppingItem(
+          name: 'Огірок',
+          amount: 2,
+          unit: 'шт',
+          category: PantryCategory.crisperDrawer,
+        );
+        final addedItem = container
+            .read(kitchenProvider)
+            .shoppingList
+            .firstWhere((e) => e.canonicalKey == 'cucumber');
+        controller.toggleShoppingChecked(addedItem.id);
+        expect(controller.moveCheckedShoppingToPantry(), 1);
+        expect(
+          container
+              .read(kitchenProvider)
+              .shoppingList
+              .any((e) => e.id == addedItem.id),
+          isFalse,
+        );
+        expect(
+          container
+              .read(kitchenProvider)
+              .pantry
+              .any((e) => e.canonicalKey == 'cucumber'),
+          isTrue,
+        );
+
+        final addedMissingCount = controller.syncMealPlanMissingToShopping();
+        expect(addedMissingCount, greaterThanOrEqualTo(0));
       },
     );
 

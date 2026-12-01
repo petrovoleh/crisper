@@ -733,6 +733,31 @@ Whisk with 100 ml milk
         );
       },
     );
+
+    test(
+      'hasIngredientSignal distinguishes recipe captions from non-food chatter',
+      () {
+        expect(SocialRecipeExtractor.hasIngredientSignal('   '), isFalse);
+        expect(
+          SocialRecipeExtractor.hasIngredientSignal(
+            'Follow for more lifestyle tips #fyp #daily',
+          ),
+          isFalse,
+        );
+        expect(
+          SocialRecipeExtractor.hasIngredientSignal(
+            '• 200 г сиру\n• 2 яйця',
+          ),
+          isTrue,
+        );
+        expect(
+          SocialRecipeExtractor.hasIngredientSignal(
+            'Змішайте яйця, додайте шпинат та трохи фети на сніданок #quick',
+          ),
+          isTrue,
+        );
+      },
+    );
   });
 
   group('RecipeShareService', () {
@@ -770,6 +795,12 @@ Whisk with 100 ml milk
         final decodedCurated = RecipeShareService.tryDecodeFromText(curatedUrl);
         expect(decodedCurated, isNotNull);
         expect(decodedCurated!.id, curated.id);
+
+        final customSchemeDecoded = RecipeShareService.tryDecodeFromText(
+          'crisper://recipe/${curated.id}',
+        );
+        expect(customSchemeDecoded, isNotNull);
+        expect(customSchemeDecoded!.id, curated.id);
 
         const customRecipe = Recipe(
           id: 'custom_share_1',
