@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Frigo",
+  "widgetUrgentBadge": "{count} urgenti",
+  "widgetFreshBadge": "Fresco",
+  "widgetSubtitle": "In dispensa: {count} prodotti • Zero-Waste",
+  "widgetBtnScan": "📷 Scansiona ripiano",
+  "widgetBtnImport": "▶ Ricetta social",
+  "sheetsDailyReminderTitle": "Promemoria scadenza giornaliero",
+  "sheetsDailyReminderSub": "Avvisa alle 09:00 quando resta ≤ 1 giorno",
+  "notifTimerChannelName": "Timer di cottura",
+  "notifTimerDoneTitle": "Timer terminato!",
+  "notifTimerDoneBody": "{step} — {recipe} è pronto per il passo successivo.",
+  "notifExpiryChannelName": "Promemoria freschezza frigo",
+  "notifExpiryTitle": "Usa presto prima che scada",
+  "notifExpiryBody": "{item} ({count} prodotti urgenti con ≤ 1 giorno)."
 }

@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • 냉장고",
+  "widgetUrgentBadge": "임박 {count}",
+  "widgetFreshBadge": "신선",
+  "widgetSubtitle": "보유: {count}개 재료 • 제로 웨이스트",
+  "widgetBtnScan": "📷 선반 스캔",
+  "widgetBtnImport": "▶ 소셜 레시피",
+  "sheetsDailyReminderTitle": "매일 소비기한 알림",
+  "sheetsDailyReminderSub": "남은 기한이 ≤ 1일일 때 09:00에 알림",
+  "notifTimerChannelName": "요리 타이머",
+  "notifTimerDoneTitle": "타이머 완료!",
+  "notifTimerDoneBody": "{step} — {recipe} 다음 단계를 진행하세요.",
+  "notifExpiryChannelName": "냉장고 신선도 알림",
+  "notifExpiryTitle": "상하기 전에 빨리 사용하세요",
+  "notifExpiryBody": "{item} (≤ 1일 남은 임박 재료 {count}개)."
 }

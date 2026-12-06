@@ -1179,4 +1179,55 @@ class AppLocalizationsEl extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Ψυγείο';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count επείγον';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Φρέσκα';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'Σε απόθεμα: $count είδη • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Σάρωση ραφιού';
+
+  @override
+  String get widgetBtnImport => '▶ Συνταγή social';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Καθημερινή ειδοποίηση λήξης';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'Ειδοποίηση στις 09:00 όταν απομένει ≤ 1 ημέρα';
+
+  @override
+  String get notifTimerChannelName => 'Χρονόμετρο μαγειρέματος';
+
+  @override
+  String get notifTimerDoneTitle => 'Ο χρόνος έληξε!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe είναι έτοιμο για το επόμενο βήμα.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Υπενθυμίσεις φρεσκάδας ψυγείου';
+
+  @override
+  String get notifExpiryTitle => 'Χρησιμοποιήστε το πριν χαλάσει';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count επείγοντα είδη με ≤ 1 ημέρα).';
+  }
 }

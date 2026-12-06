@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Frigider",
+  "widgetUrgentBadge": "{count} urgent",
+  "widgetFreshBadge": "Proaspăt",
+  "widgetSubtitle": "În stoc: {count} produse • Zero-Waste",
+  "widgetBtnScan": "📷 Scanează raft",
+  "widgetBtnImport": "▶ Rețetă socială",
+  "sheetsDailyReminderTitle": "Notificare zilnică de expirare",
+  "sheetsDailyReminderSub": "Anunță la 09:00 când mai rămâne ≤ 1 zi",
+  "notifTimerChannelName": "Cronometru de gătit",
+  "notifTimerDoneTitle": "Cronometru expirat!",
+  "notifTimerDoneBody": "{step} — {recipe} este gata pentru pasul următor.",
+  "notifExpiryChannelName": "Mementouri prospețime frigider",
+  "notifExpiryTitle": "Folosește curând înainte să se strice",
+  "notifExpiryBody": "{item} ({count} produse urgente cu ≤ 1 zi)."
 }

@@ -1172,4 +1172,54 @@ class AppLocalizationsTr extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Buzdolabı';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count acil';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Taze';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'Stokta: $count ürün • Sıfır Atık';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Rafı tara';
+
+  @override
+  String get widgetBtnImport => '▶ Sosyal tarif';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Günlük son kullanma uyarısı';
+
+  @override
+  String get sheetsDailyReminderSub => '≤ 1 gün kaldığında 09:00’da bildir';
+
+  @override
+  String get notifTimerChannelName => 'Pişirme Zamanlayıcısı';
+
+  @override
+  String get notifTimerDoneTitle => 'Zamanlayıcı bitti!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe sonraki adım için hazır.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Buzdolabı Tazelik Hatırlatıcısı';
+
+  @override
+  String get notifExpiryTitle => 'Bozulmadan önce kullanın';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item (≤ 1 gün kalan $count acil ürün).';
+  }
 }

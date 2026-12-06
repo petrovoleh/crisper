@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • الثلاجة",
+  "widgetUrgentBadge": "{count} عاجل",
+  "widgetFreshBadge": "طازج",
+  "widgetSubtitle": "المتوفر: {count} منتجات • بدون هدر",
+  "widgetBtnScan": "📷 مسح الرف",
+  "widgetBtnImport": "▶ وصفة اجتماعية",
+  "sheetsDailyReminderTitle": "تذكير يومي بالصلاحية",
+  "sheetsDailyReminderSub": "إشعار الساعة 09:00 عند بقاء ≤ يوم واحد للمنتجات",
+  "notifTimerChannelName": "مؤقت الطهي",
+  "notifTimerDoneTitle": "انتهى المؤقت!",
+  "notifTimerDoneBody": "{step} — {recipe} جاهز للخطوة التالية.",
+  "notifExpiryChannelName": "تذكيرات طزاجة الثلاجة",
+  "notifExpiryTitle": "استخدمه قبل أن يفسد",
+  "notifExpiryBody": "{item} ({count} عنصر عاجل متبقٍ له ≤ يوم واحد)."
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Crisper • Свіжість продуктів</string>
+    <string name="widget_description">Контроль свіжості холодильника, AI-сканер полиці та імпорт рецептів.</string>
+    <string name="widget_header_title">Crisper • Холодильник</string>
+    <string name="widget_badge_default">Свіже</string>
+    <string name="widget_urgent_default">Усі продукти свіжі</string>
+    <string name="widget_subtitle_default">Кулінарний баланс • Zero-Waste</string>
+    <string name="widget_btn_scan">📷 Скан полиці</string>
+    <string name="widget_btn_import">▶ TikTok рецепт</string>
+</resources>

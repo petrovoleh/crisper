@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Скопіювати посилання на рецепт",
   "recipesRecipeLinkCopied": "Посилання на рецепт скопійовано",
   "recipesShareText": "Приготуй «{title}» ({minutes} хв) у Crisper:\n{url}",
-  "importSharedRecipeOpened": "Відкрито спільний рецепт: «{title}»"
+  "importSharedRecipeOpened": "Відкрито спільний рецепт: «{title}»",
+  "widgetHeaderTitle": "Crisper • Холодильник",
+  "widgetUrgentBadge": "{count} термінові",
+  "widgetFreshBadge": "Свіже",
+  "widgetSubtitle": "У наявності: {count} продуктів • Zero-Waste",
+  "widgetBtnScan": "📷 Скан полиці",
+  "widgetBtnImport": "▶ TikTok рецепт",
+  "sheetsDailyReminderTitle": "Щоденне нагадування про свіжість",
+  "sheetsDailyReminderSub": "Сповіщати о 09:00, коли продуктам залишився ≤ 1 день",
+  "notifTimerChannelName": "Кухонний таймер",
+  "notifTimerDoneTitle": "Таймер завершено!",
+  "notifTimerDoneBody": "{step} — «{recipe}» готово до наступного кроку.",
+  "notifExpiryChannelName": "Нагадування про свіжість продуктів",
+  "notifExpiryTitle": "Використайте продукти вчасно",
+  "notifExpiryBody": "{item} (усього термінових ≤ 1 день: {count})."
 }

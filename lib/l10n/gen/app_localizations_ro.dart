@@ -1192,4 +1192,54 @@ class AppLocalizationsRo extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Frigider';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count urgent';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Proaspăt';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'În stoc: $count produse • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Scanează raft';
+
+  @override
+  String get widgetBtnImport => '▶ Rețetă socială';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Notificare zilnică de expirare';
+
+  @override
+  String get sheetsDailyReminderSub => 'Anunță la 09:00 când mai rămâne ≤ 1 zi';
+
+  @override
+  String get notifTimerChannelName => 'Cronometru de gătit';
+
+  @override
+  String get notifTimerDoneTitle => 'Cronometru expirat!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe este gata pentru pasul următor.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Mementouri prospețime frigider';
+
+  @override
+  String get notifExpiryTitle => 'Folosește curând înainte să se strice';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count produse urgente cu ≤ 1 zi).';
+  }
 }

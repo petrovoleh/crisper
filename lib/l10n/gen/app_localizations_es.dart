@@ -1179,4 +1179,54 @@ class AppLocalizationsEs extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Nevera';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count urgente';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Fresco';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'En stock: $count artículos • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Escanear balda';
+
+  @override
+  String get widgetBtnImport => '▶ Receta social';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Aviso diario de caducidad';
+
+  @override
+  String get sheetsDailyReminderSub => 'Avisar a las 09:00 si queda ≤ 1 día';
+
+  @override
+  String get notifTimerChannelName => 'Temporizador de cocina';
+
+  @override
+  String get notifTimerDoneTitle => '¡Tiempo terminado!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe está listo para el siguiente paso.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Recordatorios de frescura';
+
+  @override
+  String get notifExpiryTitle => 'Úsalo pronto antes de que se estropee';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count producto(s) urgente(s) con ≤ 1 día).';
+  }
 }

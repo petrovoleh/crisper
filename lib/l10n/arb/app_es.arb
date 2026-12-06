@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Nevera",
+  "widgetUrgentBadge": "{count} urgente",
+  "widgetFreshBadge": "Fresco",
+  "widgetSubtitle": "En stock: {count} artículos • Zero-Waste",
+  "widgetBtnScan": "📷 Escanear balda",
+  "widgetBtnImport": "▶ Receta social",
+  "sheetsDailyReminderTitle": "Aviso diario de caducidad",
+  "sheetsDailyReminderSub": "Avisar a las 09:00 si queda ≤ 1 día",
+  "notifTimerChannelName": "Temporizador de cocina",
+  "notifTimerDoneTitle": "¡Tiempo terminado!",
+  "notifTimerDoneBody": "{step} — {recipe} está listo para el siguiente paso.",
+  "notifExpiryChannelName": "Recordatorios de frescura",
+  "notifExpiryTitle": "Úsalo pronto antes de que se estropee",
+  "notifExpiryBody": "{item} ({count} producto(s) urgente(s) con ≤ 1 día)."
 }

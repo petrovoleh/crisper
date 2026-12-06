@@ -1153,4 +1153,54 @@ class AppLocalizationsKo extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • 냉장고';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '임박 $count';
+  }
+
+  @override
+  String get widgetFreshBadge => '신선';
+
+  @override
+  String widgetSubtitle(int count) {
+    return '보유: $count개 재료 • 제로 웨이스트';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 선반 스캔';
+
+  @override
+  String get widgetBtnImport => '▶ 소셜 레시피';
+
+  @override
+  String get sheetsDailyReminderTitle => '매일 소비기한 알림';
+
+  @override
+  String get sheetsDailyReminderSub => '남은 기한이 ≤ 1일일 때 09:00에 알림';
+
+  @override
+  String get notifTimerChannelName => '요리 타이머';
+
+  @override
+  String get notifTimerDoneTitle => '타이머 완료!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe 다음 단계를 진행하세요.';
+  }
+
+  @override
+  String get notifExpiryChannelName => '냉장고 신선도 알림';
+
+  @override
+  String get notifExpiryTitle => '상하기 전에 빨리 사용하세요';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item (≤ 1일 남은 임박 재료 $count개).';
+  }
 }

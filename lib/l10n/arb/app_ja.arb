@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • 冷蔵庫",
+  "widgetUrgentBadge": "期限間近 {count}",
+  "widgetFreshBadge": "新鮮",
+  "widgetSubtitle": "在庫: {count}品 • ゼロウェイスト",
+  "widgetBtnScan": "📷 棚をスキャン",
+  "widgetBtnImport": "▶ SNSレシピ",
+  "sheetsDailyReminderTitle": "毎日の期限リマインダー",
+  "sheetsDailyReminderSub": "残り1日以下の食材がある時09:00に通知",
+  "notifTimerChannelName": "調理タイマー",
+  "notifTimerDoneTitle": "タイマー終了！",
+  "notifTimerDoneBody": "{step} — {recipe} の次の手順へ進めます。",
+  "notifExpiryChannelName": "冷蔵庫の鮮度リマインダー",
+  "notifExpiryTitle": "傷む前に使い切りましょう",
+  "notifExpiryBody": "{item}（残り1日以下の食材 {count}件）。"
 }

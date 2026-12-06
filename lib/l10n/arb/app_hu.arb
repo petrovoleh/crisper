@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Hűtő",
+  "widgetUrgentBadge": "{count} sürgős",
+  "widgetFreshBadge": "Friss",
+  "widgetSubtitle": "Készleten: {count} tétel • Zero-Waste",
+  "widgetBtnScan": "📷 Polc szkennelése",
+  "widgetBtnImport": "▶ Közösségi recept",
+  "sheetsDailyReminderTitle": "Napi lejárati értesítő",
+  "sheetsDailyReminderSub": "Értesítés 09:00-kor, ha ≤ 1 nap maradt",
+  "notifTimerChannelName": "Főzési időzítő",
+  "notifTimerDoneTitle": "Lejárt az időzítő!",
+  "notifTimerDoneBody": "{step} — {recipe} készen áll a következő lépésre.",
+  "notifExpiryChannelName": "Hűtő frissességi emlékeztetők",
+  "notifExpiryTitle": "Használd fel, mielőtt megromlik",
+  "notifExpiryBody": "{item} ({count} sürgős tétel ≤ 1 nappal)."
 }

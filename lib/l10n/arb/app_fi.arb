@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Jääkaappi",
+  "widgetUrgentBadge": "{count} kiireellistä",
+  "widgetFreshBadge": "Tuore",
+  "widgetSubtitle": "Varastossa: {count} tuotetta • Zero-Waste",
+  "widgetBtnScan": "📷 Skannaa hylly",
+  "widgetBtnImport": "▶ Someresepti",
+  "sheetsDailyReminderTitle": "Päivittäinen hävikkimuistutus",
+  "sheetsDailyReminderSub": "Ilmoita klo 09:00, kun aikaa on ≤ 1 päivä",
+  "notifTimerChannelName": "Keittiöajastin",
+  "notifTimerDoneTitle": "Ajastin valmis!",
+  "notifTimerDoneBody": "{step} — {recipe} on valmis seuraavaan vaiheeseen.",
+  "notifExpiryChannelName": "Jääkaapin tuoreusmuistutukset",
+  "notifExpiryTitle": "Käytä pian ennen pilaantumista",
+  "notifExpiryBody": "{item} ({count} kiireellistä tuotetta, ≤ 1 päivä jäljellä)."
 }

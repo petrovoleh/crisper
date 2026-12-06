@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • מקרר",
+  "widgetUrgentBadge": "{count} דחוף",
+  "widgetFreshBadge": "טרי",
+  "widgetSubtitle": "במלאי: {count} פריטים • אפס בזבוז",
+  "widgetBtnScan": "📷 סריקת מדף",
+  "widgetBtnImport": "▶ מתכון מרשתות",
+  "sheetsDailyReminderTitle": "תזכורת תפוגה יומית",
+  "sheetsDailyReminderSub": "התראה ב-09:00 כשנותר ≤ יום אחד",
+  "notifTimerChannelName": "טיימר בישול",
+  "notifTimerDoneTitle": "הטיימר הסתיים!",
+  "notifTimerDoneBody": "{step} — {recipe} מוכן לשלב הבא.",
+  "notifExpiryChannelName": "תזכורות טריות למקרר",
+  "notifExpiryTitle": "השתמשו בקרוב לפני שיתקלקל",
+  "notifExpiryBody": "{item} ({count} פריטים דחופים עם ≤ יום אחד)."
 }

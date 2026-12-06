@@ -682,5 +682,53 @@
     "placeholders": {
       "title": {}
     }
+  },
+  "widgetHeaderTitle": "Crisper • Fridge",
+  "widgetUrgentBadge": "{count} urgent",
+  "@widgetUrgentBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetFreshBadge": "Fresh",
+  "widgetSubtitle": "In stock: {count} items • Zero-Waste",
+  "@widgetSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetBtnScan": "📷 Scan shelf",
+  "widgetBtnImport": "▶ Social recipe",
+  "sheetsDailyReminderTitle": "Daily expiry nudge",
+  "sheetsDailyReminderSub": "Notify at 09:00 when fridge items have ≤ 1 day left",
+  "notifTimerChannelName": "Cooking Timer",
+  "notifTimerDoneTitle": "Timer finished!",
+  "notifTimerDoneBody": "{step} — {recipe} is ready for the next step.",
+  "@notifTimerDoneBody": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "notifExpiryChannelName": "Fridge Freshness Reminders",
+  "notifExpiryTitle": "Use soon before it spoils",
+  "notifExpiryBody": "{item} ({count} urgent item(s) with ≤ 1 day left).",
+  "@notifExpiryBody": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

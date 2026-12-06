@@ -72,12 +72,22 @@ class PlatformBridge {
     required int expiringCount,
     required String topUrgentLabel,
     required int pantryCount,
+    String? headerTitle,
+    String? badgeLabel,
+    String? subtitleLabel,
+    String? scanButtonLabel,
+    String? importButtonLabel,
   }) async {
     try {
       await _channel.invokeMethod<bool>('updateHomeWidget', {
         'expiringCount': expiringCount,
         'topUrgentLabel': topUrgentLabel,
         'pantryCount': pantryCount,
+        'headerTitle': ?headerTitle,
+        'badgeLabel': ?badgeLabel,
+        'subtitleLabel': ?subtitleLabel,
+        'scanButtonLabel': ?scanButtonLabel,
+        'importButtonLabel': ?importButtonLabel,
       });
     } on MissingPluginException {
       // Ignored in tests.

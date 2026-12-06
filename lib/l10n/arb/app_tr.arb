@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Buzdolabı",
+  "widgetUrgentBadge": "{count} acil",
+  "widgetFreshBadge": "Taze",
+  "widgetSubtitle": "Stokta: {count} ürün • Sıfır Atık",
+  "widgetBtnScan": "📷 Rafı tara",
+  "widgetBtnImport": "▶ Sosyal tarif",
+  "sheetsDailyReminderTitle": "Günlük son kullanma uyarısı",
+  "sheetsDailyReminderSub": "≤ 1 gün kaldığında 09:00’da bildir",
+  "notifTimerChannelName": "Pişirme Zamanlayıcısı",
+  "notifTimerDoneTitle": "Zamanlayıcı bitti!",
+  "notifTimerDoneBody": "{step} — {recipe} sonraki adım için hazır.",
+  "notifExpiryChannelName": "Buzdolabı Tazelik Hatırlatıcısı",
+  "notifExpiryTitle": "Bozulmadan önce kullanın",
+  "notifExpiryBody": "{item} (≤ 1 gün kalan {count} acil ürün)."
 }

@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • फ्रिज",
+  "widgetUrgentBadge": "{count} जरूरी",
+  "widgetFreshBadge": "ताज़ा",
+  "widgetSubtitle": "स्टॉक में: {count} आइटम • जीरो-वेस्ट",
+  "widgetBtnScan": "📷 शेल्फ स्कैन",
+  "widgetBtnImport": "▶ सोशल रेसिपी",
+  "sheetsDailyReminderTitle": "दैनिक समाप्ति सूचना",
+  "sheetsDailyReminderSub": "≤ 1 दिन बचने पर सुबह 09:00 बजे सूचित करें",
+  "notifTimerChannelName": "कुकिंग टाइमर",
+  "notifTimerDoneTitle": "टाइमर पूरा हुआ!",
+  "notifTimerDoneBody": "{step} — {recipe} अगले चरण के लिए तैयार है।",
+  "notifExpiryChannelName": "फ्रिज ताज़गी रिमाइंडर",
+  "notifExpiryTitle": "खराब होने से पहले उपयोग करें",
+  "notifExpiryBody": "{item} ({count} जरूरी आइटम में ≤ 1 दिन बचा है)।"
 }

@@ -1148,4 +1148,54 @@ class AppLocalizationsJa extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • 冷蔵庫';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '期限間近 $count';
+  }
+
+  @override
+  String get widgetFreshBadge => '新鮮';
+
+  @override
+  String widgetSubtitle(int count) {
+    return '在庫: $count品 • ゼロウェイスト';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 棚をスキャン';
+
+  @override
+  String get widgetBtnImport => '▶ SNSレシピ';
+
+  @override
+  String get sheetsDailyReminderTitle => '毎日の期限リマインダー';
+
+  @override
+  String get sheetsDailyReminderSub => '残り1日以下の食材がある時09:00に通知';
+
+  @override
+  String get notifTimerChannelName => '調理タイマー';
+
+  @override
+  String get notifTimerDoneTitle => 'タイマー終了！';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe の次の手順へ進めます。';
+  }
+
+  @override
+  String get notifExpiryChannelName => '冷蔵庫の鮮度リマインダー';
+
+  @override
+  String get notifExpiryTitle => '傷む前に使い切りましょう';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item（残り1日以下の食材 $count件）。';
+  }
 }

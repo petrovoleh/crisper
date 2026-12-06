@@ -1176,4 +1176,55 @@ class AppLocalizationsDa extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Køleskab';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count haster';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Frisk';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'På lager: $count varer • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Scan hylde';
+
+  @override
+  String get widgetBtnImport => '▶ Social opskrift';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Daglig udløbspåmindelse';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'Giv besked kl. 09:00 når varer har ≤ 1 dag tilbage';
+
+  @override
+  String get notifTimerChannelName => 'Madlavningstimer';
+
+  @override
+  String get notifTimerDoneTitle => 'Timeren er færdig!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe er klar til næste trin.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Påmindelser om friskhed';
+
+  @override
+  String get notifExpiryTitle => 'Brug snart før det bliver dårligt';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count vare(r) med ≤ 1 dag tilbage).';
+  }
 }

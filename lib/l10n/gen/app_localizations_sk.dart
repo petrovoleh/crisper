@@ -1202,4 +1202,54 @@ class AppLocalizationsSk extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Chladnička';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count súrne';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Čerstvé';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'Na sklade: $count položiek • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Sken police';
+
+  @override
+  String get widgetBtnImport => '▶ Recept zo sietí';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Denné upozornenie na záruku';
+
+  @override
+  String get sheetsDailyReminderSub => 'Upozorniť o 09:00, keď zostáva ≤ 1 deň';
+
+  @override
+  String get notifTimerChannelName => 'Kuchynský časovač';
+
+  @override
+  String get notifTimerDoneTitle => 'Časovač skončil!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe je pripravené na ďalší krok.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Pripomienky čerstvosti';
+
+  @override
+  String get notifExpiryTitle => 'Spotrebujte skôr, než sa pokazí';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count súrnych položiek s ≤ 1 dňom).';
+  }
 }

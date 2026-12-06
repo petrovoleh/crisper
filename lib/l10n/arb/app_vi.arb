@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Tủ lạnh",
+  "widgetUrgentBadge": "{count} gấp",
+  "widgetFreshBadge": "Tươi",
+  "widgetSubtitle": "Hiện có: {count} món • Không lãng phí",
+  "widgetBtnScan": "📷 Quét kệ",
+  "widgetBtnImport": "▶ Công thức MXH",
+  "sheetsDailyReminderTitle": "Nhắc hạn dùng hằng ngày",
+  "sheetsDailyReminderSub": "Báo lúc 09:00 khi thực phẩm còn ≤ 1 ngày",
+  "notifTimerChannelName": "Hẹn giờ nấu ăn",
+  "notifTimerDoneTitle": "Hết giờ!",
+  "notifTimerDoneBody": "{step} — {recipe} đã sẵn sàng cho bước tiếp theo.",
+  "notifExpiryChannelName": "Nhắc độ tươi tủ lạnh",
+  "notifExpiryTitle": "Dùng sớm trước khi hỏng",
+  "notifExpiryBody": "{item} ({count} món gấp còn ≤ 1 ngày)."
 }

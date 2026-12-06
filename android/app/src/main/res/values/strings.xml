@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Crisper • Fridge Freshness</string>
+    <string name="widget_description">Track expiring fridge items, scan shelves, and import social recipes.</string>
+    <string name="widget_header_title">Crisper • Fridge</string>
+    <string name="widget_badge_default">Fresh</string>
+    <string name="widget_urgent_default">All ingredients are fresh</string>
+    <string name="widget_subtitle_default">Zero-Waste kitchen companion</string>
+    <string name="widget_btn_scan">📷 Scan shelf</string>
+    <string name="widget_btn_import">▶ Social recipe</string>
+</resources>

@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Kylskåp",
+  "widgetUrgentBadge": "{count} brådskande",
+  "widgetFreshBadge": "Färskt",
+  "widgetSubtitle": "I lager: {count} varor • Zero-Waste",
+  "widgetBtnScan": "📷 Skanna hylla",
+  "widgetBtnImport": "▶ Socialt recept",
+  "sheetsDailyReminderTitle": "Daglig utgångspåminnelse",
+  "sheetsDailyReminderSub": "Meddela kl. 09:00 när varor har ≤ 1 dag kvar",
+  "notifTimerChannelName": "Matlagningstimer",
+  "notifTimerDoneTitle": "Timern är klar!",
+  "notifTimerDoneBody": "{step} — {recipe} är redo för nästa steg.",
+  "notifExpiryChannelName": "Påminnelser om färskhet",
+  "notifExpiryTitle": "Använd snart innan det blir dåligt",
+  "notifExpiryBody": "{item} ({count} brådskande varor med ≤ 1 dag kvar)."
 }

@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Lodówka",
+  "widgetUrgentBadge": "{count} pilne",
+  "widgetFreshBadge": "Świeże",
+  "widgetSubtitle": "W lodówce: {count} produktów • Zero-Waste",
+  "widgetBtnScan": "📷 Skan półki",
+  "widgetBtnImport": "▶ Przepis z sieci",
+  "sheetsDailyReminderTitle": "Codzienne przypomnienie",
+  "sheetsDailyReminderSub": "Powiadom o 09:00, gdy zostanie ≤ 1 dzień",
+  "notifTimerChannelName": "Minutnik kuchenny",
+  "notifTimerDoneTitle": "Minutnik zakończony!",
+  "notifTimerDoneBody": "{step} — {recipe} jest gotowe do kolejnego kroku.",
+  "notifExpiryChannelName": "Przypomnienia o świeżości",
+  "notifExpiryTitle": "Zużyj zanim się zepsuje",
+  "notifExpiryBody": "{item} ({count} pilnych produktów z ≤ 1 dniem)."
 }

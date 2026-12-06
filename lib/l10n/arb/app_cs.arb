@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Lednice",
+  "widgetUrgentBadge": "{count} spěchá",
+  "widgetFreshBadge": "Čerstvé",
+  "widgetSubtitle": "Skladem: {count} položek • Zero-Waste",
+  "widgetBtnScan": "📷 Sken police",
+  "widgetBtnImport": "▶ Recept ze sítí",
+  "sheetsDailyReminderTitle": "Denní připomínka čerstvosti",
+  "sheetsDailyReminderSub": "Upozornit v 09:00, když zbývá ≤ 1 den",
+  "notifTimerChannelName": "Kuchyňský časovač",
+  "notifTimerDoneTitle": "Časovač vypršel!",
+  "notifTimerDoneBody": "{step} — {recipe} je připraveno na další krok.",
+  "notifExpiryChannelName": "Připomínky čerstvosti lednice",
+  "notifExpiryTitle": "Spotřebujte dřív, než se zkazí",
+  "notifExpiryBody": "{item} ({count} urgentních položek s ≤ 1 dnem)."
 }

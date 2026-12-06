@@ -9,6 +9,10 @@ from tool.data_breakfasts import BREAKFAST_RECIPES
 from tool.data_soups import SOUP_RECIPES
 from tool.data_mains import MAIN_RECIPES
 from tool.data_salads import SALAD_AND_SIDE_RECIPES
+from tool.data_extras import EXTRA_RECIPES
+from tool.data_ukrainian import UKRAINIAN_RECIPES
+from tool.data_world import WORLD_RECIPES
+from tool.data_desserts import DESSERT_RECIPES
 
 OUT_DIR = os.path.join(os.path.dirname(__file__), '..', 'lib', 'data', 'curated_recipes')
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -108,7 +112,7 @@ def format_recipe(r):
         f"    caloriesPerServing: {r['caloriesPerServing']},",
         f"    rescuedGrams: {r['rescuedGrams']},",
         f"    imageAsset: {escape_dart_str(r['imageAsset'])},",
-        f"    tags: const [{tags_str}],",
+        f"    tags: [{tags_str}],",
         f"    authorHandle: {escape_dart_str(r.get('authorHandle', 'klopotenko.com'))},",
         f"    sourceUrl: {escape_dart_str(r.get('sourceUrl', 'https://klopotenko.com'))},",
     ]
@@ -116,11 +120,11 @@ def format_recipe(r):
         lines.append(f"    sousChefAdvice: {escape_dart_str(r['sousChefAdvice'])},")
     if r.get('sousChefAdviceEn'):
         lines.append(f"    sousChefAdviceEn: {escape_dart_str(r['sousChefAdviceEn'])},")
-    lines.append("    ingredients: const [")
+    lines.append("    ingredients: [")
     for ing in r['ingredients']:
         lines.append(format_ingredient(ing))
     lines.append("    ],")
-    lines.append("    steps: const [")
+    lines.append("    steps: [")
     for step in r['steps']:
         lines.append(format_step(step))
     lines.append("    ],")
@@ -149,14 +153,22 @@ import 'breakfast_recipes.dart';
 import 'soup_recipes.dart';
 import 'main_recipes.dart';
 import 'side_and_salad_recipes.dart';
+import 'extra_recipes.dart';
+import 'ukrainian_recipes.dart';
+import 'world_recipes.dart';
+import 'dessert_recipes.dart';
 
-/// Top-tier curated offline catalog of 100+ authentic Ukrainian and international
+/// Top-tier curated offline catalog of 140+ authentic Ukrainian and international
 /// zero-waste recipes in both Ukrainian and English.
 final List<Recipe> curatedCatalog = [
   ...breakfastRecipes,
   ...soupRecipes,
   ...mainRecipes,
   ...sideAndSaladRecipes,
+  ...extraRecipes,
+  ...ukrainianRecipes,
+  ...worldRecipes,
+  ...dessertRecipes,
 ];
 """)
     print(f"Written curated catalog to {path}")
@@ -166,5 +178,9 @@ if __name__ == '__main__':
     generate_file('soup_recipes.dart', 'soupRecipes', SOUP_RECIPES)
     generate_file('main_recipes.dart', 'mainRecipes', MAIN_RECIPES)
     generate_file('side_and_salad_recipes.dart', 'sideAndSaladRecipes', SALAD_AND_SIDE_RECIPES)
+    generate_file('extra_recipes.dart', 'extraRecipes', EXTRA_RECIPES)
+    generate_file('ukrainian_recipes.dart', 'ukrainianRecipes', UKRAINIAN_RECIPES)
+    generate_file('world_recipes.dart', 'worldRecipes', WORLD_RECIPES)
+    generate_file('dessert_recipes.dart', 'dessertRecipes', DESSERT_RECIPES)
     generate_catalog_file()
     print("Catalog generation complete!")

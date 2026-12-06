@@ -1174,4 +1174,54 @@ class AppLocalizationsHu extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Hűtő';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count sürgős';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Friss';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'Készleten: $count tétel • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Polc szkennelése';
+
+  @override
+  String get widgetBtnImport => '▶ Közösségi recept';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Napi lejárati értesítő';
+
+  @override
+  String get sheetsDailyReminderSub => 'Értesítés 09:00-kor, ha ≤ 1 nap maradt';
+
+  @override
+  String get notifTimerChannelName => 'Főzési időzítő';
+
+  @override
+  String get notifTimerDoneTitle => 'Lejárt az időzítő!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe készen áll a következő lépésre.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Hűtő frissességi emlékeztetők';
+
+  @override
+  String get notifExpiryTitle => 'Használd fel, mielőtt megromlik';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count sürgős tétel ≤ 1 nappal).';
+  }
 }

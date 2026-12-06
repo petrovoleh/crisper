@@ -2,15 +2,16 @@ import 'dart:convert';
 import '../data/seed_data.dart';
 import '../models/kitchen_models.dart';
 
-/// Builds and decodes public Crisper recipe links (`https://crisper.app/recipe/...`
+/// Builds and decodes public Crisper recipe links
+/// (`https://petrovoleh.github.io/crisper/recipe/...`, legacy `https://crisper.app/recipe/...`,
 /// and `crisper://recipe/...`) so any catalog or imported recipe can be shared
 /// directly with another person.
 class RecipeShareService {
   const RecipeShareService._();
 
-  static const String _webBase = 'https://crisper.app/recipe/';
+  static const String _webBase = 'https://petrovoleh.github.io/crisper/recipe/';
   static final RegExp _linkRegex = RegExp(
-    r'(?:https?://(?:www\.)?crisper\.app/recipe/[^\s]+|crisper://recipe/[^\s]+)',
+    r'(?:https?://(?:(?:www\.)?crisper\.app|petrovoleh\.github\.io/crisper)/recipe/[^\s]+|crisper://recipe/[^\s]+)',
     caseSensitive: false,
   );
 

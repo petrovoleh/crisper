@@ -78,9 +78,20 @@ class MainActivity : FlutterActivity() {
                     }
                     "updateHomeWidget" -> {
                         val exp = call.argument<Int>("expiringCount") ?: 0
-                        val label = call.argument<String>("topUrgentLabel") ?: "Усі продукти свіжі"
+                        val label = call.argument<String>("topUrgentLabel")
+                            ?: getString(R.string.widget_urgent_default)
                         val total = call.argument<Int>("pantryCount") ?: 0
-                        CrisperWidgetProvider.saveAndRefresh(applicationContext, exp, label, total)
+                        CrisperWidgetProvider.saveAndRefresh(
+                            applicationContext,
+                            exp,
+                            label,
+                            total,
+                            headerTitle = call.argument<String>("headerTitle"),
+                            badgeLabel = call.argument<String>("badgeLabel"),
+                            subtitleLabel = call.argument<String>("subtitleLabel"),
+                            scanButtonLabel = call.argument<String>("scanButtonLabel"),
+                            importButtonLabel = call.argument<String>("importButtonLabel")
+                        )
                         result.success(true)
                     }
                     else -> result.notImplemented()

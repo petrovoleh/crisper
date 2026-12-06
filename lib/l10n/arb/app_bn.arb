@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • ফ্রিজ",
+  "widgetUrgentBadge": "{count} জরুরি",
+  "widgetFreshBadge": "তাজা",
+  "widgetSubtitle": "মজুত: {count}টি পণ্য • জিরো-ওয়েস্ট",
+  "widgetBtnScan": "📷 তাক স্ক্যান",
+  "widgetBtnImport": "▶ সোশ্যাল রেসিপি",
+  "sheetsDailyReminderTitle": "দৈনিক মেয়াদ সতর্কতা",
+  "sheetsDailyReminderSub": "≤ ১ দিন বাকি থাকলে ০৯:০০-টায় জানান",
+  "notifTimerChannelName": "রান্নার টাইমার",
+  "notifTimerDoneTitle": "টাইমার শেষ!",
+  "notifTimerDoneBody": "{step} — {recipe} পরবর্তী ধাপের জন্য প্রস্তুত।",
+  "notifExpiryChannelName": "ফ্রিজ সতেজতা রিমাইন্ডার",
+  "notifExpiryTitle": "নষ্ট হওয়ার আগেই ব্যবহার করুন",
+  "notifExpiryBody": "{item} (≤ ১ দিন বাকি এমন {count}টি জরুরি পণ্য)।"
 }

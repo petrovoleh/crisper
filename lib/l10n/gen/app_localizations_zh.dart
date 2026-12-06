@@ -1145,4 +1145,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • 冰箱';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count 项临期';
+  }
+
+  @override
+  String get widgetFreshBadge => '新鲜';
+
+  @override
+  String widgetSubtitle(int count) {
+    return '库存：$count 项食材 • 零浪费';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 扫描层架';
+
+  @override
+  String get widgetBtnImport => '▶ 社交食谱';
+
+  @override
+  String get sheetsDailyReminderTitle => '每日临期提醒';
+
+  @override
+  String get sheetsDailyReminderSub => '食材剩余 ≤ 1 天时于 09:00 提醒';
+
+  @override
+  String get notifTimerChannelName => '烹饪计时器';
+
+  @override
+  String get notifTimerDoneTitle => '计时结束！';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe 已准备好进入下一步。';
+  }
+
+  @override
+  String get notifExpiryChannelName => '冰箱保鲜提醒';
+
+  @override
+  String get notifExpiryTitle => '请尽快使用以免变质';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item（共 $count 项临期食材剩余 ≤ 1 天）。';
+  }
 }

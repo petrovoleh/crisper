@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Kulkas",
+  "widgetUrgentBadge": "{count} mendesak",
+  "widgetFreshBadge": "Segar",
+  "widgetSubtitle": "Stok: {count} bahan • Zero-Waste",
+  "widgetBtnScan": "📷 Pindai rak",
+  "widgetBtnImport": "▶ Resep sosial",
+  "sheetsDailyReminderTitle": "Pengingat kedaluwarsa harian",
+  "sheetsDailyReminderSub": "Ingatkan pukul 09:00 jika tersisa ≤ 1 hari",
+  "notifTimerChannelName": "Timer Memasak",
+  "notifTimerDoneTitle": "Timer selesai!",
+  "notifTimerDoneBody": "{step} — {recipe} siap untuk langkah berikutnya.",
+  "notifExpiryChannelName": "Pengingat Kesegaran Kulkas",
+  "notifExpiryTitle": "Segera gunakan sebelum basi",
+  "notifExpiryBody": "{item} ({count} bahan mendesak tersisa ≤ 1 hari)."
 }

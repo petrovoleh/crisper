@@ -20,11 +20,12 @@
             android:src="@mipmap/ic_launcher" />
 
         <TextView
+            android:id="@+id/widget_header_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:text="Crisper • Холодильник"
+            android:text="@string/widget_header_title"
             android:textColor="#144227"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -33,7 +34,7 @@
             android:id="@+id/widget_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="3 термінові"
+            android:text="@string/widget_badge_default"
             android:textColor="#B33B1A"
             android:textSize="11sp"
             android:textStyle="bold" />
@@ -46,7 +47,7 @@
         android:layout_marginTop="6dp"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Шпинат молодий (1 день)"
+        android:text="@string/widget_urgent_default"
         android:textColor="#1C1917"
         android:textSize="15sp"
         android:textStyle="bold" />
@@ -56,7 +57,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:text="У наявності: 14 продуктів • Zero-Waste"
+        android:text="@string/widget_subtitle_default"
         android:textColor="#6B655E"
         android:textSize="11sp" />
 
@@ -73,7 +74,7 @@
             android:layout_weight="1"
             android:background="@drawable/widget_btn_primary"
             android:gravity="center"
-            android:text="📷 Скан полиці"
+            android:text="@string/widget_btn_scan"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -86,7 +87,7 @@
             android:layout_weight="1"
             android:background="@drawable/widget_btn_accent"
             android:gravity="center"
-            android:text="▶ TikTok рецепт"
+            android:text="@string/widget_btn_import"
             android:textColor="#B33B1A"
             android:textSize="12sp"
             android:textStyle="bold" />

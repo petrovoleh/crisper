@@ -27,14 +27,24 @@ class CrisperWidgetProvider : AppWidgetProvider() {
             context: Context,
             expiringCount: Int,
             topUrgentLabel: String,
-            pantryCount: Int
+            pantryCount: Int,
+            headerTitle: String? = null,
+            badgeLabel: String? = null,
+            subtitleLabel: String? = null,
+            scanButtonLabel: String? = null,
+            importButtonLabel: String? = null
         ) {
-            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val editor = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .putInt("expiringCount", expiringCount)
                 .putString("topUrgentLabel", topUrgentLabel)
                 .putInt("pantryCount", pantryCount)
-                .apply()
+            if (headerTitle != null) editor.putString("headerTitle", headerTitle)
+            if (badgeLabel != null) editor.putString("badgeLabel", badgeLabel)
+            if (subtitleLabel != null) editor.putString("subtitleLabel", subtitleLabel)
+            if (scanButtonLabel != null) editor.putString("scanButtonLabel", scanButtonLabel)
+            if (importButtonLabel != null) editor.putString("importButtonLabel", importButtonLabel)
+            editor.apply()
 
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(
@@ -51,21 +61,27 @@ class CrisperWidgetProvider : AppWidgetProvider() {
             appWidgetId: Int
         ) {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            val expiringCount = prefs.getInt("expiringCount", 3)
-            val topUrgent = prefs.getString("topUrgentLabel", "Шпинат молодий (1 день)")
-                ?: "Усі продукти свіжі"
-            val pantryCount = prefs.getInt("pantryCount", 14)
+            val expiringCount = prefs.getInt("expiringCount", 0)
+            val topUrgent = prefs.getString("topUrgentLabel", null)
+                ?: context.getString(R.string.widget_urgent_default)
+            val headerTitle = prefs.getString("headerTitle", null)
+                ?: context.getString(R.string.widget_header_title)
+            val badgeText = prefs.getString("badgeLabel", null)
+                ?: if (expiringCount > 0) "$expiringCount" else context.getString(R.string.widget_badge_default)
+            val subtitleText = prefs.getString("subtitleLabel", null)
+                ?: context.getString(R.string.widget_subtitle_default)
+            val scanLabel = prefs.getString("scanButtonLabel", null)
+                ?: context.getString(R.string.widget_btn_scan)
+            val importLabel = prefs.getString("importButtonLabel", null)
+                ?: context.getString(R.string.widget_btn_import)
 
             val views = RemoteViews(context.packageName, R.layout.crisper_widget)
-            views.setTextViewText(
-                R.id.widget_badge,
-                if (expiringCount > 0) "$expiringCount термінові" else "Свіже"
-            )
+            views.setTextViewText(R.id.widget_header_title, headerTitle)
+            views.setTextViewText(R.id.widget_badge, badgeText)
             views.setTextViewText(R.id.widget_urgent_item, topUrgent)
-            views.setTextViewText(
-                R.id.widget_subtitle,
-                "У наявності: $pantryCount продуктів • Zero-Waste"
-            )
+            views.setTextViewText(R.id.widget_subtitle, subtitleText)
+            views.setTextViewText(R.id.widget_btn_scan, scanLabel)
+            views.setTextViewText(R.id.widget_btn_import, importLabel)
 
             val openIntent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP

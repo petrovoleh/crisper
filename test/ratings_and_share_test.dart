@@ -124,7 +124,10 @@ void main() {
     test('curated seed recipe generates short URL and decodes back', () {
       final curated = SeedData.initialRecipes().first;
       final url = RecipeShareService.buildShareUrl(curated);
-      expect(url, 'https://crisper.app/recipe/${Uri.encodeComponent(curated.id)}');
+      expect(
+        url,
+        'https://petrovoleh.github.io/crisper/recipe/${Uri.encodeComponent(curated.id)}',
+      );
       expect(RecipeShareService.isCrisperRecipeLink(url), isTrue);
 
       final decoded = RecipeShareService.tryDecodeFromText(
@@ -169,7 +172,10 @@ void main() {
       );
 
       final url = RecipeShareService.buildShareUrl(custom);
-      expect(url, contains('https://crisper.app/recipe/custom_borscht_1?d='));
+      expect(
+        url,
+        contains('https://petrovoleh.github.io/crisper/recipe/custom_borscht_1?d='),
+      );
 
       // Decode on a device that does NOT have this custom recipe in its catalog.
       final decoded = RecipeShareService.tryDecodeFromText(url);

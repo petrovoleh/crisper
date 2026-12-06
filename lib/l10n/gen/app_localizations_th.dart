@@ -1170,4 +1170,55 @@ class AppLocalizationsTh extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • ตู้เย็น';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return 'ด่วน $count';
+  }
+
+  @override
+  String get widgetFreshBadge => 'สดใหม่';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'ในตู้เย็น: $count รายการ • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 สแกนชั้นวาง';
+
+  @override
+  String get widgetBtnImport => '▶ สูตรโซเชียล';
+
+  @override
+  String get sheetsDailyReminderTitle => 'เตือนวันหมดอายุรายวัน';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'แจ้งเตือนเวลา 09:00 น. เมื่อเหลือ ≤ 1 วัน';
+
+  @override
+  String get notifTimerChannelName => 'ตัวจับเวลาทำอาหาร';
+
+  @override
+  String get notifTimerDoneTitle => 'หมดเวลาแล้ว!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe พร้อมสำหรับขั้นตอนถัดไปแล้ว';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'เตือนความสดของวัตถุดิบ';
+
+  @override
+  String get notifExpiryTitle => 'รีบใช้ก่อนจะเสีย';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item (รายการด่วนที่เหลือ ≤ 1 วัน: $count รายการ)';
+  }
 }

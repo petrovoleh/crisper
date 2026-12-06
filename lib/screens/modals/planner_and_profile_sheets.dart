@@ -1061,6 +1061,36 @@ class _ProfileSettingsSheetState extends ConsumerState<ProfileSettingsSheet> {
               ],
             ),
             const SizedBox(height: 12),
+            Material(
+              color: p.card,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: BorderSide(color: p.border),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: SwitchListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 2,
+                ),
+                activeThumbColor: p.primaryAction,
+                title: Text(
+                  context.l10n.sheetsDailyReminderTitle,
+                  style: CrisperTypography.labelMd(p.ink),
+                ),
+                subtitle: Text(
+                  context.l10n.sheetsDailyReminderSub,
+                  style: CrisperTypography.bodySm(p.muted),
+                ),
+                value: s.dailyExpiryNotifications,
+                onChanged: (val) {
+                  ref.read(kitchenProvider.notifier).updateSettings(
+                        s.copyWith(dailyExpiryNotifications: val),
+                      );
+                },
+              ),
+            ),
+            const SizedBox(height: 12),
             TextField(
               controller: _apiKeyCtrl,
               obscureText: true,

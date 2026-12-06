@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Crisper Recipe — Zero-Waste Kitchen Companion</title>
+  <style>
+    :root {
+      --bg-light: #FCF9F4;
+      --surface-light: #FFFFFF;
+      --ink-light: #1C1917;
+      --muted-light: #6B655E;
+      --primary-light: #144227;
+      --on-primary-light: #FFFFFF;
+      --accent-light: #B33B1A;
+      --chip-bg-light: #F3ECE0;
+      --border-light: #E6DFD3;
+
+      --bg-dark: #161311;
+      --surface-dark: #211E1B;
+      --ink-dark: #F4EFEA;
+      --muted-dark: #A8A098;
+      --primary-dark: #68B884;
+      --on-primary-dark: #0F2316;
+      --accent-dark: #E07A5F;
+      --chip-bg-dark: #2E2924;
+      --border-dark: #35302B;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --primary: var(--primary-light);
+      --on-primary: var(--on-primary-light);
+      --accent: var(--accent-light);
+      --chip-bg: var(--chip-bg-light);
+      --border: var(--border-light);
+
+      color-scheme: light dark;
+      accent-color: var(--primary);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --primary: var(--primary-dark);
+        --on-primary: var(--on-primary-dark);
+        --accent: var(--accent-dark);
+        --chip-bg: var(--chip-bg-dark);
+        --border: var(--border-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --primary: light-dark(var(--primary-light), var(--primary-dark));
+        --on-primary: light-dark(var(--on-primary-light), var(--on-primary-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --chip-bg: light-dark(var(--chip-bg-light), var(--chip-bg-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3.5vw, 2.1rem);
+      line-height: 1.18;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      margin: 0 0 12px;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 16px;
+      font-size: 0.98rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .servings-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    ul.ingredients, ol.steps {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ul.ingredients li, ol.steps li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul.ingredients li:last-child, ol.steps li:last-child {
+      border-bottom: none;
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .step-timer {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    .footer a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="https://play.google.com/store/apps/details?id=dev.olehpetrov.crisper" rel="noopener">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Crisper</span>
+      </a>
+      <a class="btn btn-secondary" href="https://petrovoleh.github.io/crisper/privacy_policy.html">Privacy Policy</a>
+    </header>
+
+    <section class="card" id="hero-card">
+      <span class="eyebrow" id="recipe-badge">Shared Crisper Recipe</span>
+      <h1 id="recipe-title">Loading recipe…</h1>
+      <p class="subtitle" id="recipe-description"></p>
+      <div class="meta-row" id="recipe-meta"></div>
+      <div class="actions">
+        <a class="btn btn-primary" id="open-app-btn" href="crisper://recipe/">Open in Crisper App</a>
+        <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=dev.olehpetrov.crisper" rel="noopener">Get Crisper on Google Play</a>
+      </div>
+    </section>
+
+    <section class="card" id="ingredients-card" hidden>
+      <div class="servings-bar">
+        <h2>Ingredients</h2>
+        <div class="seg-group" role="group" aria-label="Servings">
+          <button type="button" class="seg-btn" data-servings="1" aria-pressed="false">1x</button>
+          <button type="button" class="seg-btn" data-servings="2" aria-pressed="true">2x</button>
+          <button type="button" class="seg-btn" data-servings="4" aria-pressed="false">4x</button>
+        </div>
+      </div>
+      <ul class="ingredients" id="ingredients-list"></ul>
+    </section>
+
+    <section class="card" id="steps-card" hidden>
+      <h2>Preparation Steps</h2>
+      <ol class="steps" id="steps-list"></ol>
+    </section>
+
+    <p class="footer">
+      Crisper — Cook with what you have. Zero-Waste Kitchen Companion.
+    </p>
+  </main>
+
+  <script>
+    (() => {
+      const currentUrl = new URL(window.location.href);
+      const segments = currentUrl.pathname.split('/').filter(Boolean);
+      const recipeIdx = segments.lastIndexOf('recipe');
+      const rawId = recipeIdx !== -1 && recipeIdx + 1 < segments.length
+        ? decodeURIComponent(segments[recipeIdx + 1])
+        : '';
+      const encodedPayload = currentUrl.searchParams.get('d');
+
+      const badgeEl = document.getElementById('recipe-badge');
+      const titleEl = document.getElementById('recipe-title');
+      const descEl = document.getElementById('recipe-description');
+      const metaEl = document.getElementById('recipe-meta');
+      const openAppBtn = document.getElementById('open-app-btn');
+      const ingredientsCard = document.getElementById('ingredients-card');
+      const ingredientsList = document.getElementById('ingredients-list');
+      const stepsCard = document.getElementById('steps-card');
+      const stepsList = document.getElementById('steps-list');
+
+      const appTarget = rawId
+        ? `crisper://recipe/${encodeURIComponent(rawId)}${encodedPayload ? `?d=${encodeURIComponent(encodedPayload)}` : ''}`
+        : 'crisper://recipe/';
+      openAppBtn.setAttribute('href', appTarget);
+
+      function decodeBase64UrlJson(token) {
+        if (!token) return null;
+        try {
+          const normalized = token.replace(/-/g, '+').replace(/_/g, '/');
+          const padded = normalized.padEnd(normalized.length + ((4 - (normalized.length % 4)) % 4), '=');
+          const binary = window.atob(padded);
+          const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+          const jsonText = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+          return JSON.parse(jsonText);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function formatAmount(amount) {
+        if (typeof amount !== 'number' || Number.isNaN(amount)) return '';
+        return Math.abs(amount - Math.round(amount)) < 0.05
+          ? String(Math.round(amount))
+          : amount.toFixed(1);
+      }
+
+      function addPill(text) {
+        if (!text) return;
+        const span = document.createElement('span');
+        span.className = 'pill';
+        span.textContent = text;
+        metaEl.appendChild(span);
+      }
+
+      const recipe = decodeBase64UrlJson(encodedPayload);
+
+      if (!recipe) {
+        const prettySlug = rawId ? rawId.replace(/[_-]+/g, ' ').trim() : 'Curated Recipe';
+        badgeEl.textContent = 'Crisper App Link';
+        titleEl.textContent = prettySlug || 'Crisper Recipe';
+        descEl.textContent = rawId
+          ? 'This curated Crisper catalog recipe opens directly inside the Crisper Android app with live fridge matching and step timers.'
+          : 'Open this link on Android with Crisper installed to import or cook the recipe.';
+        if (rawId) addPill(`ID: ${rawId}`);
+        addPill('Zero-Waste Cooking');
+        return;
+      }
+
+      const defaultServings = Number(recipe.defaultServings) > 0 ? Number(recipe.defaultServings) : 2;
+      let activeServings = defaultServings;
+
+      badgeEl.textContent = recipe.authorHandle ? `Shared by ${recipe.authorHandle}` : 'Shared Crisper Recipe';
+      titleEl.textContent = recipe.titleEn || recipe.title || 'Crisper Recipe';
+      descEl.textContent = recipe.descriptionEn || recipe.description || '';
+
+      metaEl.replaceChildren();
+      if (recipe.cookMinutes) addPill(`${recipe.cookMinutes} min`);
+      if (recipe.difficulty) addPill(String(recipe.difficulty));
+      if (recipe.caloriesPerServing) addPill(`${recipe.caloriesPerServing} kcal / serving`);
+      if (recipe.rescuedGrams) addPill(`Rescues ~${recipe.rescuedGrams} g`);
+
+      function renderIngredients() {
+        const items = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+        const nodes = items.map((ing) => {
+          const li = document.createElement('li');
+          const name = ing.nameEn || ing.name || ing.canonicalKey || 'Ingredient';
+          const base = Number(ing.baseAmount) || 0;
+          const scaled = base * (activeServings / defaultServings);
+          const unit = ing.unit || '';
+          const prep = ing.prepNoteEn || ing.prepNote || '';
+          const amountText = scaled > 0 ? `${formatAmount(scaled)} ${unit}`.trim() : unit;
+          li.textContent = [name, amountText ? `— ${amountText}` : '', prep ? `(${prep})` : '']
+            .filter(Boolean)
+            .join(' ');
+          return li;
+        });
+        ingredientsList.replaceChildren(...nodes);
+        ingredientsCard.hidden = nodes.length === 0;
+      }
+
+      const segButtons = Array.from(document.querySelectorAll('.seg-btn'));
+      function updateServingButtons() {
+        for (const btn of segButtons) {
+          const val = Number(btn.getAttribute('data-servings'));
+          btn.setAttribute('aria-pressed', String(val === activeServings));
+        }
+      }
+      for (const btn of segButtons) {
+        btn.addEventListener('click', () => {
+          activeServings = Number(btn.getAttribute('data-servings')) || defaultServings;
+          updateServingButtons();
+          renderIngredients();
+        });
+      }
+
+      updateServingButtons();
+      renderIngredients();
+
+      const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+      const stepNodes = steps.map((step) => {
+        const li = document.createElement('li');
+        const heading = document.createElement('span');
+        heading.className = 'step-title';
+        heading.textContent = step.shortTitleEn || step.shortTitle || 'Step';
+        const body = document.createElement('span');
+        body.textContent = step.instructionEn || step.instruction || '';
+        li.appendChild(heading);
+        li.appendChild(body);
+        const timerSec = Number(step.timerSeconds) || 0;
+        if (timerSec > 0) {
+          const timer = document.createElement('span');
+          timer.className = 'step-timer';
+          timer.textContent = timerSec >= 60
+            ? `Timer: ~${Math.round(timerSec / 60)} min`
+            : `Timer: ${timerSec} sec`;
+          li.appendChild(document.createElement('br'));
+          li.appendChild(timer);
+        }
+        return li;
+      });
+      stepsList.replaceChildren(...stepNodes);
+      stepsCard.hidden = stepNodes.length === 0;
+    })();
+  </script>
+</body>
+</html>

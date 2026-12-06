@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Chladnička",
+  "widgetUrgentBadge": "{count} súrne",
+  "widgetFreshBadge": "Čerstvé",
+  "widgetSubtitle": "Na sklade: {count} položiek • Zero-Waste",
+  "widgetBtnScan": "📷 Sken police",
+  "widgetBtnImport": "▶ Recept zo sietí",
+  "sheetsDailyReminderTitle": "Denné upozornenie na záruku",
+  "sheetsDailyReminderSub": "Upozorniť o 09:00, keď zostáva ≤ 1 deň",
+  "notifTimerChannelName": "Kuchynský časovač",
+  "notifTimerDoneTitle": "Časovač skončil!",
+  "notifTimerDoneBody": "{step} — {recipe} je pripravené na ďalší krok.",
+  "notifExpiryChannelName": "Pripomienky čerstvosti",
+  "notifExpiryTitle": "Spotrebujte skôr, než sa pokazí",
+  "notifExpiryBody": "{item} ({count} súrnych položiek s ≤ 1 dňom)."
 }

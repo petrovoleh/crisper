@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/seed_data.dart';
 import '../models/kitchen_models.dart';
 import '../services/ingredient_normalizer.dart';
+import '../services/notification_service.dart';
 import '../services/platform_bridge.dart';
 import '../l10n/l10n.dart';
 
@@ -546,6 +547,9 @@ class KitchenController extends StateNotifier<KitchenState> {
     _syncHomeWidget();
   }
 
+  /// Syncs the Android Home Screen widget and OS expiry reminders with current state & locale.
+  void syncPlatformIntegrations() => _syncHomeWidget();
+
   void _syncHomeWidget() {
     if (!mounted) return;
     final exp = state.expiringItems;
@@ -556,6 +560,21 @@ class KitchenController extends StateNotifier<KitchenState> {
       expiringCount: exp.length,
       topUrgentLabel: topLabel,
       pantryCount: state.pantry.length,
+      headerTitle: L10n.current.widgetHeaderTitle,
+      badgeLabel: exp.isNotEmpty
+          ? L10n.current.widgetUrgentBadge(exp.length)
+          : L10n.current.widgetFreshBadge,
+      subtitleLabel: L10n.current.widgetSubtitle(state.pantry.length),
+      scanButtonLabel: L10n.current.widgetBtnScan,
+      importButtonLabel: L10n.current.widgetBtnImport,
+    );
+    NotificationService.syncDailyExpiryReminder(
+      enabled: state.settings.dailyExpiryNotifications,
+      pantry: state.pantry,
+      channelName: L10n.current.notifExpiryChannelName,
+      title: L10n.current.notifExpiryTitle,
+      bodyBuilder: (topItem, count) =>
+          L10n.current.notifExpiryBody(topItem, count),
     );
   }
 
@@ -834,6 +853,17 @@ class KitchenController extends StateNotifier<KitchenState> {
   }
 
   // --- Kitchen Countdown Timer ---
+  void _scheduleTimerNotification(int secondsLeft) {
+    final recipe = state.activeRecipe;
+    final step = recipe.steps[state.cookingStepIndex];
+    NotificationService.scheduleCookingTimer(
+      secondsFromNow: secondsLeft,
+      channelName: L10n.current.notifTimerChannelName,
+      title: L10n.current.notifTimerDoneTitle,
+      body: L10n.current.notifTimerDoneBody(step.shortTitle, recipe.title),
+    );
+  }
+
   void toggleTimer() {
     if (state.isTimerRunning) {
       _stopTimerInternal();
@@ -848,6 +878,7 @@ class KitchenController extends StateNotifier<KitchenState> {
       state = state.copyWith(timerSecondsLeft: defaultSec);
     }
     state = state.copyWith(isTimerRunning: true);
+    _scheduleTimerNotification(state.timerSecondsLeft);
     _countdownTimer?.cancel();
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) {
@@ -856,9 +887,21 @@ class KitchenController extends StateNotifier<KitchenState> {
       }
       if (state.timerSecondsLeft <= 1) {
         timer.cancel();
+        final recipe = state.activeRecipe;
+        final step = recipe.steps[state.cookingStepIndex];
         state = state.copyWith(timerSecondsLeft: 0, isTimerRunning: false);
         HapticFeedback.heavyImpact();
         SystemSound.play(SystemSoundType.alert);
+        final lifecycle = WidgetsBinding.instance.lifecycleState;
+        if (lifecycle != null && lifecycle != AppLifecycleState.resumed) {
+          NotificationService.showCookingTimerFinished(
+            channelName: L10n.current.notifTimerChannelName,
+            title: L10n.current.notifTimerDoneTitle,
+            body: L10n.current.notifTimerDoneBody(step.shortTitle, recipe.title),
+          );
+        } else {
+          NotificationService.cancelCookingTimer();
+        }
       } else {
         state = state.copyWith(timerSecondsLeft: state.timerSecondsLeft - 1);
       }
@@ -866,7 +909,11 @@ class KitchenController extends StateNotifier<KitchenState> {
   }
 
   void addOneMinuteToTimer() {
-    state = state.copyWith(timerSecondsLeft: state.timerSecondsLeft + 60);
+    final nextSec = state.timerSecondsLeft + 60;
+    state = state.copyWith(timerSecondsLeft: nextSec);
+    if (state.isTimerRunning) {
+      _scheduleTimerNotification(nextSec);
+    }
   }
 
   void resetStepTimer() {
@@ -881,6 +928,7 @@ class KitchenController extends StateNotifier<KitchenState> {
   void _stopTimerInternal() {
     _countdownTimer?.cancel();
     _countdownTimer = null;
+    NotificationService.cancelCookingTimer();
   }
 
   /// Auto-deducts cooked ingredients from fridge inventory & updates Zero-Waste Eco Balance.

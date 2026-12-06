@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • ตู้เย็น",
+  "widgetUrgentBadge": "ด่วน {count}",
+  "widgetFreshBadge": "สดใหม่",
+  "widgetSubtitle": "ในตู้เย็น: {count} รายการ • Zero-Waste",
+  "widgetBtnScan": "📷 สแกนชั้นวาง",
+  "widgetBtnImport": "▶ สูตรโซเชียล",
+  "sheetsDailyReminderTitle": "เตือนวันหมดอายุรายวัน",
+  "sheetsDailyReminderSub": "แจ้งเตือนเวลา 09:00 น. เมื่อเหลือ ≤ 1 วัน",
+  "notifTimerChannelName": "ตัวจับเวลาทำอาหาร",
+  "notifTimerDoneTitle": "หมดเวลาแล้ว!",
+  "notifTimerDoneBody": "{step} — {recipe} พร้อมสำหรับขั้นตอนถัดไปแล้ว",
+  "notifExpiryChannelName": "เตือนความสดของวัตถุดิบ",
+  "notifExpiryTitle": "รีบใช้ก่อนจะเสีย",
+  "notifExpiryBody": "{item} (รายการด่วนที่เหลือ ≤ 1 วัน: {count} รายการ)"
 }

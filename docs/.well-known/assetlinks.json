@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.olehpetrov.crisper",
+      "sha256_cert_fingerprints": [
+        "3E:0F:EB:AF:75:B2:5F:7A:11:F9:EC:37:5C:CB:F3:25:44:2A:0B:D0:9F:31:9B:0F:0E:8C:EE:05:B9:99:69:C8",
+        "E0:F1:50:E4:E0:1A:C9:5A:DE:F5:8F:E7:B1:E8:70:D8:29:63:1C:E2:2E:93:14:79:AC:0E:D0:BB:84:6C:02:2B"
+      ]
+    }
+  }
+]

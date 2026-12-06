@@ -10,6 +10,7 @@ import 'screens/modals/planner_and_profile_sheets.dart';
 import 'screens/modals/scanner_sheet.dart';
 import 'screens/modals/social_import_sheet.dart';
 import 'screens/recipes_screen.dart';
+import 'services/notification_service.dart';
 import 'services/recipe_share_service.dart';
 import 'state/kitchen_store.dart';
 import 'theme/crisper_theme.dart';
@@ -18,6 +19,7 @@ import 'widgets/crisper_chrome.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   L10n.syncWithSystem();
+  await NotificationService.init();
   final prefs = await SharedPreferences.getInstance();
   runApp(
     ProviderScope(
@@ -37,6 +39,11 @@ class CrisperApp extends ConsumerWidget {
     if (locale != null) {
       L10n.setLocale(locale!);
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (context.mounted) {
+        ref.read(kitchenProvider.notifier).syncPlatformIntegrations();
+      }
+    });
     final themeMode = ref.watch(
       kitchenProvider.select((s) => s.settings.themeMode),
     );

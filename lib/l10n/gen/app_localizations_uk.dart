@@ -1185,4 +1185,55 @@ class AppLocalizationsUk extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Відкрито спільний рецепт: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Холодильник';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count термінові';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Свіже';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'У наявності: $count продуктів • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Скан полиці';
+
+  @override
+  String get widgetBtnImport => '▶ TikTok рецепт';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Щоденне нагадування про свіжість';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'Сповіщати о 09:00, коли продуктам залишився ≤ 1 день';
+
+  @override
+  String get notifTimerChannelName => 'Кухонний таймер';
+
+  @override
+  String get notifTimerDoneTitle => 'Таймер завершено!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — «$recipe» готово до наступного кроку.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Нагадування про свіжість продуктів';
+
+  @override
+  String get notifExpiryTitle => 'Використайте продукти вчасно';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item (усього термінових ≤ 1 день: $count).';
+  }
 }

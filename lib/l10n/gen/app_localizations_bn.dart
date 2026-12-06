@@ -1173,4 +1173,54 @@ class AppLocalizationsBn extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • ফ্রিজ';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count জরুরি';
+  }
+
+  @override
+  String get widgetFreshBadge => 'তাজা';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'মজুত: $countটি পণ্য • জিরো-ওয়েস্ট';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 তাক স্ক্যান';
+
+  @override
+  String get widgetBtnImport => '▶ সোশ্যাল রেসিপি';
+
+  @override
+  String get sheetsDailyReminderTitle => 'দৈনিক মেয়াদ সতর্কতা';
+
+  @override
+  String get sheetsDailyReminderSub => '≤ ১ দিন বাকি থাকলে ০৯:০০-টায় জানান';
+
+  @override
+  String get notifTimerChannelName => 'রান্নার টাইমার';
+
+  @override
+  String get notifTimerDoneTitle => 'টাইমার শেষ!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe পরবর্তী ধাপের জন্য প্রস্তুত।';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'ফ্রিজ সতেজতা রিমাইন্ডার';
+
+  @override
+  String get notifExpiryTitle => 'নষ্ট হওয়ার আগেই ব্যবহার করুন';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item (≤ ১ দিন বাকি এমন $countটি জরুরি পণ্য)।';
+  }
 }

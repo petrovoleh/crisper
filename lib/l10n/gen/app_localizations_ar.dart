@@ -1220,4 +1220,55 @@ class AppLocalizationsAr extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • الثلاجة';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count عاجل';
+  }
+
+  @override
+  String get widgetFreshBadge => 'طازج';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'المتوفر: $count منتجات • بدون هدر';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 مسح الرف';
+
+  @override
+  String get widgetBtnImport => '▶ وصفة اجتماعية';
+
+  @override
+  String get sheetsDailyReminderTitle => 'تذكير يومي بالصلاحية';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'إشعار الساعة 09:00 عند بقاء ≤ يوم واحد للمنتجات';
+
+  @override
+  String get notifTimerChannelName => 'مؤقت الطهي';
+
+  @override
+  String get notifTimerDoneTitle => 'انتهى المؤقت!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe جاهز للخطوة التالية.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'تذكيرات طزاجة الثلاجة';
+
+  @override
+  String get notifExpiryTitle => 'استخدمه قبل أن يفسد';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count عنصر عاجل متبقٍ له ≤ يوم واحد).';
+  }
 }

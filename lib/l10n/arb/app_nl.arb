@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Koelkast",
+  "widgetUrgentBadge": "{count} urgent",
+  "widgetFreshBadge": "Vers",
+  "widgetSubtitle": "Op voorraad: {count} items • Zero-Waste",
+  "widgetBtnScan": "📷 Scan plank",
+  "widgetBtnImport": "▶ Social recept",
+  "sheetsDailyReminderTitle": "Dagelijkse houdbaarheidstip",
+  "sheetsDailyReminderSub": "Meld om 09:00 als producten ≤ 1 dag hebben",
+  "notifTimerChannelName": "Kookwekker",
+  "notifTimerDoneTitle": "Wekker afgelopen!",
+  "notifTimerDoneBody": "{step} — {recipe} is klaar voor de volgende stap.",
+  "notifExpiryChannelName": "Koelkast versheidsherinneringen",
+  "notifExpiryTitle": "Gebruik snel voordat het bederft",
+  "notifExpiryBody": "{item} ({count} urgente items met ≤ 1 dag)."
 }

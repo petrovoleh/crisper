@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • 冰箱",
+  "widgetUrgentBadge": "{count} 项临期",
+  "widgetFreshBadge": "新鲜",
+  "widgetSubtitle": "库存：{count} 项食材 • 零浪费",
+  "widgetBtnScan": "📷 扫描层架",
+  "widgetBtnImport": "▶ 社交食谱",
+  "sheetsDailyReminderTitle": "每日临期提醒",
+  "sheetsDailyReminderSub": "食材剩余 ≤ 1 天时于 09:00 提醒",
+  "notifTimerChannelName": "烹饪计时器",
+  "notifTimerDoneTitle": "计时结束！",
+  "notifTimerDoneBody": "{step} — {recipe} 已准备好进入下一步。",
+  "notifExpiryChannelName": "冰箱保鲜提醒",
+  "notifExpiryTitle": "请尽快使用以免变质",
+  "notifExpiryBody": "{item}（共 {count} 项临期食材剩余 ≤ 1 天）。"
 }

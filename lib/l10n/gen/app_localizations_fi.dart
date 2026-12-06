@@ -1174,4 +1174,55 @@ class AppLocalizationsFi extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Jääkaappi';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count kiireellistä';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Tuore';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'Varastossa: $count tuotetta • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Skannaa hylly';
+
+  @override
+  String get widgetBtnImport => '▶ Someresepti';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Päivittäinen hävikkimuistutus';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'Ilmoita klo 09:00, kun aikaa on ≤ 1 päivä';
+
+  @override
+  String get notifTimerChannelName => 'Keittiöajastin';
+
+  @override
+  String get notifTimerDoneTitle => 'Ajastin valmis!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe on valmis seuraavaan vaiheeseen.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Jääkaapin tuoreusmuistutukset';
+
+  @override
+  String get notifExpiryTitle => 'Käytä pian ennen pilaantumista';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count kiireellistä tuotetta, ≤ 1 päivä jäljellä).';
+  }
 }

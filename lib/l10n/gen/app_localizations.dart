@@ -2047,6 +2047,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opened shared recipe: «{title}»'**
   String importSharedRecipeOpened(Object title);
+
+  /// No description provided for @widgetHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crisper • Fridge'**
+  String get widgetHeaderTitle;
+
+  /// No description provided for @widgetUrgentBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} urgent'**
+  String widgetUrgentBadge(int count);
+
+  /// No description provided for @widgetFreshBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh'**
+  String get widgetFreshBadge;
+
+  /// No description provided for @widgetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock: {count} items • Zero-Waste'**
+  String widgetSubtitle(int count);
+
+  /// No description provided for @widgetBtnScan.
+  ///
+  /// In en, this message translates to:
+  /// **'📷 Scan shelf'**
+  String get widgetBtnScan;
+
+  /// No description provided for @widgetBtnImport.
+  ///
+  /// In en, this message translates to:
+  /// **'▶ Social recipe'**
+  String get widgetBtnImport;
+
+  /// No description provided for @sheetsDailyReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily expiry nudge'**
+  String get sheetsDailyReminderTitle;
+
+  /// No description provided for @sheetsDailyReminderSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify at 09:00 when fridge items have ≤ 1 day left'**
+  String get sheetsDailyReminderSub;
+
+  /// No description provided for @notifTimerChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking Timer'**
+  String get notifTimerChannelName;
+
+  /// No description provided for @notifTimerDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer finished!'**
+  String get notifTimerDoneTitle;
+
+  /// No description provided for @notifTimerDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} — {recipe} is ready for the next step.'**
+  String notifTimerDoneBody(String step, String recipe);
+
+  /// No description provided for @notifExpiryChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Fridge Freshness Reminders'**
+  String get notifExpiryChannelName;
+
+  /// No description provided for @notifExpiryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use soon before it spoils'**
+  String get notifExpiryTitle;
+
+  /// No description provided for @notifExpiryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} ({count} urgent item(s) with ≤ 1 day left).'**
+  String notifExpiryBody(String item, int count);
 }
 
 class _AppLocalizationsDelegate

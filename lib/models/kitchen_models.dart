@@ -1105,6 +1105,7 @@ class KitchenSettings {
     this.allergies = const <String>[],
     this.householdSize = 2,
     this.geminiApiKey = '',
+    this.dailyExpiryNotifications = true,
     this.rescuedKgTotal = 14.2,
     this.rescuedKgThisWeek = 3.4,
     this.savedUahTotal = 1850,
@@ -1117,6 +1118,7 @@ class KitchenSettings {
   final List<String> allergies;
   final int householdSize;
   final String geminiApiKey;
+  final bool dailyExpiryNotifications;
   final double rescuedKgTotal;
   final double rescuedKgThisWeek;
   final int savedUahTotal;
@@ -1129,6 +1131,7 @@ class KitchenSettings {
     List<String>? allergies,
     int? householdSize,
     String? geminiApiKey,
+    bool? dailyExpiryNotifications,
     double? rescuedKgTotal,
     double? rescuedKgThisWeek,
     int? savedUahTotal,
@@ -1141,6 +1144,8 @@ class KitchenSettings {
       allergies: allergies ?? this.allergies,
       householdSize: householdSize ?? this.householdSize,
       geminiApiKey: geminiApiKey ?? this.geminiApiKey,
+      dailyExpiryNotifications:
+          dailyExpiryNotifications ?? this.dailyExpiryNotifications,
       rescuedKgTotal: rescuedKgTotal ?? this.rescuedKgTotal,
       rescuedKgThisWeek: rescuedKgThisWeek ?? this.rescuedKgThisWeek,
       savedUahTotal: savedUahTotal ?? this.savedUahTotal,
@@ -1155,6 +1160,7 @@ class KitchenSettings {
     'allergies': allergies,
     'householdSize': householdSize,
     'geminiApiKey': geminiApiKey,
+    'dailyExpiryNotifications': dailyExpiryNotifications,
     'rescuedKgTotal': rescuedKgTotal,
     'rescuedKgThisWeek': rescuedKgThisWeek,
     'savedUahTotal': savedUahTotal,
@@ -1175,6 +1181,8 @@ class KitchenSettings {
       allergies: ((json['allergies'] as List<dynamic>?) ?? []).cast<String>(),
       householdSize: (json['householdSize'] as num?)?.toInt() ?? 2,
       geminiApiKey: (json['geminiApiKey'] as String?) ?? '',
+      dailyExpiryNotifications:
+          (json['dailyExpiryNotifications'] as bool?) ?? true,
       rescuedKgTotal: (json['rescuedKgTotal'] as num?)?.toDouble() ?? 14.2,
       rescuedKgThisWeek: (json['rescuedKgThisWeek'] as num?)?.toDouble() ?? 3.4,
       savedUahTotal: (json['savedUahTotal'] as num?)?.toInt() ?? 1850,

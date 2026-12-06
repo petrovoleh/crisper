@@ -315,5 +315,19 @@
   "recipesCopyRecipeLink": "Copy recipe link",
   "recipesRecipeLinkCopied": "Recipe link copied to clipboard",
   "recipesShareText": "Cook {title} ({minutes} min) with Crisper:\n{url}",
-  "importSharedRecipeOpened": "Opened shared recipe: «{title}»"
+  "importSharedRecipeOpened": "Opened shared recipe: «{title}»",
+  "widgetHeaderTitle": "Crisper • Ψυγείο",
+  "widgetUrgentBadge": "{count} επείγον",
+  "widgetFreshBadge": "Φρέσκα",
+  "widgetSubtitle": "Σε απόθεμα: {count} είδη • Zero-Waste",
+  "widgetBtnScan": "📷 Σάρωση ραφιού",
+  "widgetBtnImport": "▶ Συνταγή social",
+  "sheetsDailyReminderTitle": "Καθημερινή ειδοποίηση λήξης",
+  "sheetsDailyReminderSub": "Ειδοποίηση στις 09:00 όταν απομένει ≤ 1 ημέρα",
+  "notifTimerChannelName": "Χρονόμετρο μαγειρέματος",
+  "notifTimerDoneTitle": "Ο χρόνος έληξε!",
+  "notifTimerDoneBody": "{step} — {recipe} είναι έτοιμο για το επόμενο βήμα.",
+  "notifExpiryChannelName": "Υπενθυμίσεις φρεσκάδας ψυγείου",
+  "notifExpiryTitle": "Χρησιμοποιήστε το πριν χαλάσει",
+  "notifExpiryBody": "{item} ({count} επείγοντα είδη με ≤ 1 ημέρα)."
 }

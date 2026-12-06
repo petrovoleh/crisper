@@ -1170,4 +1170,55 @@ class AppLocalizationsId extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Kulkas';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count mendesak';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Segar';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'Stok: $count bahan • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Pindai rak';
+
+  @override
+  String get widgetBtnImport => '▶ Resep sosial';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Pengingat kedaluwarsa harian';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'Ingatkan pukul 09:00 jika tersisa ≤ 1 hari';
+
+  @override
+  String get notifTimerChannelName => 'Timer Memasak';
+
+  @override
+  String get notifTimerDoneTitle => 'Timer selesai!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe siap untuk langkah berikutnya.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Pengingat Kesegaran Kulkas';
+
+  @override
+  String get notifExpiryTitle => 'Segera gunakan sebelum basi';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count bahan mendesak tersisa ≤ 1 hari).';
+  }
 }

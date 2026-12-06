@@ -1171,4 +1171,55 @@ class AppLocalizationsVi extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Tủ lạnh';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count gấp';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Tươi';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'Hiện có: $count món • Không lãng phí';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Quét kệ';
+
+  @override
+  String get widgetBtnImport => '▶ Công thức MXH';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Nhắc hạn dùng hằng ngày';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'Báo lúc 09:00 khi thực phẩm còn ≤ 1 ngày';
+
+  @override
+  String get notifTimerChannelName => 'Hẹn giờ nấu ăn';
+
+  @override
+  String get notifTimerDoneTitle => 'Hết giờ!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe đã sẵn sàng cho bước tiếp theo.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Nhắc độ tươi tủ lạnh';
+
+  @override
+  String get notifExpiryTitle => 'Dùng sớm trước khi hỏng';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count món gấp còn ≤ 1 ngày).';
+  }
 }

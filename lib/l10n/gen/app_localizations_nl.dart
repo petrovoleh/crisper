@@ -1174,4 +1174,55 @@ class AppLocalizationsNl extends AppLocalizations {
   String importSharedRecipeOpened(Object title) {
     return 'Opened shared recipe: «$title»';
   }
+
+  @override
+  String get widgetHeaderTitle => 'Crisper • Koelkast';
+
+  @override
+  String widgetUrgentBadge(int count) {
+    return '$count urgent';
+  }
+
+  @override
+  String get widgetFreshBadge => 'Vers';
+
+  @override
+  String widgetSubtitle(int count) {
+    return 'Op voorraad: $count items • Zero-Waste';
+  }
+
+  @override
+  String get widgetBtnScan => '📷 Scan plank';
+
+  @override
+  String get widgetBtnImport => '▶ Social recept';
+
+  @override
+  String get sheetsDailyReminderTitle => 'Dagelijkse houdbaarheidstip';
+
+  @override
+  String get sheetsDailyReminderSub =>
+      'Meld om 09:00 als producten ≤ 1 dag hebben';
+
+  @override
+  String get notifTimerChannelName => 'Kookwekker';
+
+  @override
+  String get notifTimerDoneTitle => 'Wekker afgelopen!';
+
+  @override
+  String notifTimerDoneBody(String step, String recipe) {
+    return '$step — $recipe is klaar voor de volgende stap.';
+  }
+
+  @override
+  String get notifExpiryChannelName => 'Koelkast versheidsherinneringen';
+
+  @override
+  String get notifExpiryTitle => 'Gebruik snel voordat het bederft';
+
+  @override
+  String notifExpiryBody(String item, int count) {
+    return '$item ($count urgente items met ≤ 1 dag).';
+  }
 }

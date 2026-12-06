@@ -6,11 +6,11 @@ import 'package:crisper/l10n/l10n.dart';
 
 void main() {
   group('Curated Bilingual Catalog Tests', () {
-    test('Curated catalog has at least 100 recipes and valid metadata', () {
-      expect(curatedCatalog.length, greaterThanOrEqualTo(100));
+    test('Curated catalog has at least 148 recipes and valid metadata', () {
+      expect(curatedCatalog.length, greaterThanOrEqualTo(148));
 
       final allRecipes = SeedData.initialRecipes();
-      expect(allRecipes.length, greaterThanOrEqualTo(104));
+      expect(allRecipes.length, greaterThanOrEqualTo(152));
 
       final ids = <String>{};
       for (final r in allRecipes) {

@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
 
     <application
         android:label="Crisper"
@@ -19,6 +23,10 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false"
+              />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -29,28 +37,49 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="text/plain"/>
             </intent-filter>
-            <!-- Open public Crisper recipe links directly -->
+            <!-- Open verified HTTPS/HTTP Crisper recipe App Links directly -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="petrovoleh.github.io" android:pathPrefix="/crisper/recipe"/>
+                <data android:scheme="http" android:host="petrovoleh.github.io" android:pathPrefix="/crisper/recipe"/>
+            </intent-filter>
+            <!-- Custom scheme fallback for offline/local recipe sharing -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="crisper.app" android:pathPrefix="/recipe"/>
-                <data android:scheme="http" android:host="crisper.app" android:pathPrefix="/recipe"/>
                 <data android:scheme="crisper" android:host="recipe"/>
             </intent-filter>
         </activity>
 
-        <!-- Crisper Android Home Screen Widget ("Що псується скоро" + Скан полиці + TikTok рецепт) -->
+        <!-- Crisper Android Home Screen Widget -->
         <receiver
             android:name=".CrisperWidgetProvider"
             android:exported="true"
-            android:label="Crisper • Свіжість продуктів">
+            android:label="@string/widget_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/crisper_widget_info" />
+        </receiver>
+
+        <!-- Scheduled notification receivers for cooking timer & daily freshness reminders -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
         </receiver>
 
         <meta-data
